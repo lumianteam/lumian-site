@@ -11,7 +11,7 @@ export default function StatsStrip() {
   const { t } = useLang();
 
   return (
-    <section className="relative px-6 pb-4 pt-10 sm:pt-16">
+    <section className="relative px-6 pb-2 pt-2 sm:pb-4 sm:pt-16">
       <motion.div
         initial={{ opacity: 0, y: 26 }}
         whileInView={{ opacity: 1, y: 0 }}

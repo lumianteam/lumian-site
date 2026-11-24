@@ -83,6 +83,18 @@ export default function HomeHero() {
     <section className="hx">
       <div className="mx-auto w-full max-w-[1240px] px-6">
         <div ref={stageRef} className="hx__stage">
+          {/* phones only: a big wordmark above the scene (the full headline
+              stays in the h1 below for search engines and screen readers) */}
+          <motion.p
+            className="hx__wordmark"
+            aria-hidden
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease }}
+          >
+            sudo studio<span className="hx__cursor" />
+          </motion.p>
+
           {/* ---------------- headline ---------------- */}
           <h1 className="hx__title">
             <span className="hx__line">

@@ -1571,3 +1571,32 @@ html.theme-switching *::after {
     padding-block: 3.5rem;
   }
 }
+
+/* ---- phones: the numbers become one slim row, no box ---- */
+@media (max-width: 639px) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    background: none;
+    border: 0;
+    border-block: 1px solid var(--hairline);
+    border-radius: 0;
+    overflow: visible;
+  }
+  .stats__cell {
+    padding: 0.95rem 0.2rem;
+    background: none;
+    backdrop-filter: none;
+  }
+  .stats__cell + .stats__cell {
+    border-inline-start: 1px solid var(--hairline);
+  }
+  .stats__value {
+    font-size: 1.35rem;
+  }
+  .stats__label {
+    margin-top: 0.35rem;
+    font-size: 0.64rem;
+    line-height: 1.3;
+  }
+}
