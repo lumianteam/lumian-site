@@ -6,7 +6,7 @@ import { BRAND_NAME } from "@/lib/constants";
 
 export default function Header() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-background/60 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-foreground/5 bg-background/60 backdrop-blur-xl">
       <Container>
         <div className="flex h-16 items-center justify-between">
           <Link

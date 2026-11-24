@@ -11,6 +11,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useLang } from "@/i18n/LanguageProvider";
 import LanguageSwitcher from "./LanguageSwitcher";
+import ThemeToggle from "@/components/theme/ThemeToggle";
 import LogoMark from "@/components/ui/LogoMark";
 
 /**
@@ -47,8 +48,8 @@ function CTAButton({ className }: { className?: string }) {
       href="/#contact"
       className={cn(
         "relative z-20 inline-flex items-center justify-center rounded-full px-5 py-2 text-sm font-semibold",
-        "bg-white text-[#0a0908]",
-        "shadow-[0_2px_12px_rgba(0,0,0,0.35)] transition-transform hover:-translate-y-0.5 hover:bg-white/90",
+        "bg-foreground text-background",
+        "shadow-[0_2px_12px_rgb(var(--shadow)/var(--shadow-strength))] transition-transform hover:-translate-y-0.5 hover:bg-foreground/90",
         className,
       )}
     >
@@ -80,13 +81,14 @@ export default function ResizableNavbar() {
         className={cn(
           "relative z-[60] mx-auto hidden max-w-7xl items-center justify-between lg:flex",
           scrolled
-            ? "rounded-full border border-white/10 bg-[rgba(16,14,12,0.72)] px-4 py-2.5 backdrop-blur-xl shadow-[0_8px_40px_rgba(0,0,0,0.45)]"
+            ? "rounded-full border border-foreground/10 bg-background/72 px-4 py-2.5 backdrop-blur-xl shadow-[0_8px_40px_rgb(var(--shadow)/var(--shadow-strength))]"
             : "border-0 bg-transparent px-6 py-5",
         )}
       >
         <Logo />
         <NavLinks />
         <div className="flex items-center gap-3">
+          <ThemeToggle />
           <LanguageSwitcher />
           <CTAButton />
         </div>
@@ -97,17 +99,18 @@ export default function ResizableNavbar() {
         className={cn(
           "mx-3 mt-3 flex items-center justify-between rounded-2xl px-4 py-3 lg:hidden",
           scrolled
-            ? "border border-white/10 bg-[rgba(16,14,12,0.75)] backdrop-blur-xl"
+            ? "border border-foreground/10 bg-background/75 backdrop-blur-xl"
             : "border border-transparent bg-transparent",
         )}
       >
         <Logo />
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <LanguageSwitcher />
           <button
             aria-label="Toggle menu"
             onClick={() => setOpen((v) => !v)}
-            className="relative z-20 flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-foreground"
+            className="relative z-20 flex h-9 w-9 items-center justify-center rounded-lg border border-foreground/10 bg-foreground/[0.04] text-foreground"
           >
             <span className="text-lg leading-none">{open ? "✕" : "≡"}</span>
           </button>
@@ -119,14 +122,14 @@ export default function ResizableNavbar() {
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              className="absolute inset-x-3 top-16 z-50 flex flex-col gap-1 rounded-2xl border border-white/10 bg-[rgba(16,14,12,0.96)] p-3 backdrop-blur-xl"
+              className="absolute inset-x-3 top-16 z-50 flex flex-col gap-1 rounded-2xl border border-foreground/10 bg-background/96 p-3 backdrop-blur-xl"
             >
               {NAV_ITEMS.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-xl px-4 py-3 text-sm text-muted transition-colors hover:bg-white/5 hover:text-foreground"
+                  className="rounded-xl px-4 py-3 text-sm text-muted transition-colors hover:bg-foreground/5 hover:text-foreground"
                 >
                   {t.nav[item.key]}
                 </Link>
@@ -159,7 +162,7 @@ function NavLinks() {
           {hovered === i && (
             <motion.span
               layoutId="nav-hover"
-              className="absolute inset-0 -z-10 rounded-full bg-white/[0.06]"
+              className="absolute inset-0 -z-10 rounded-full bg-foreground/[0.06]"
               transition={{ type: "spring", stiffness: 350, damping: 30 }}
             />
           )}

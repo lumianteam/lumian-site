@@ -7,7 +7,7 @@ export default function ContactSection() {
     <section id="contact" className="relative py-28">
       <Container>
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-surface px-8 py-20 text-center sm:px-16">
+          <div className="relative overflow-hidden rounded-3xl border border-foreground/10 bg-surface px-8 py-20 text-center sm:px-16">
             {/* glow */}
             <div
               aria-hidden

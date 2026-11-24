@@ -13,7 +13,7 @@ type Ctx = { lang: Lang; t: Dict; setLang: (l: Lang) => void; toggle: () => void
 
 const LanguageContext = createContext<Ctx | null>(null);
 
-const STORAGE_KEY = "lumian-lang";
+const STORAGE_KEY = "lumian-lang"; // kept so returning visitors keep their language
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");

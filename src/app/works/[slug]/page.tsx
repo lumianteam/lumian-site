@@ -4,6 +4,7 @@ import { LanguageProvider } from "@/i18n/LanguageProvider";
 import ResizableNavbar from "@/components/nav/ResizableNavbar";
 import SiteFooter from "@/components/layout/SiteFooter";
 import ProjectDetail from "@/components/work/ProjectDetail";
+import AmbientBackground from "@/components/ui/AmbientBackground";
 import { getPortfolioProject, portfolioProjects } from "@/data/portfolio";
 
 type ProjectPageProps = {
@@ -25,10 +26,10 @@ export async function generateMetadata({
   if (!project) return {};
 
   return {
-    title: `${project.name.fa} — نمونه‌کار لومیان`,
+    title: `${project.name.fa} — نمونه‌کار سودو استودیو`,
     description: project.summary.fa,
     openGraph: {
-      title: `${project.name.fa} — Lumian`,
+      title: `${project.name.fa} — sudo studio`,
       description: project.summary.fa,
     },
   };
@@ -42,10 +43,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-[#0a0908] text-foreground">
+      <div className="relative min-h-screen bg-background text-foreground">
+        <AmbientBackground />
         <ResizableNavbar />
-        <ProjectDetail project={project} />
-        <SiteFooter />
+        <div className="relative z-[2]">
+          <ProjectDetail project={project} />
+        </div>
+        <div className="relative z-[2]">
+          <SiteFooter />
+        </div>
       </div>
     </LanguageProvider>
   );

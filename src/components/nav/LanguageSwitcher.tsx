@@ -9,7 +9,7 @@ export default function LanguageSwitcher({ className }: { className?: string }) 
   return (
     <div
       className={cn(
-        "inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] p-0.5 text-xs",
+        "inline-flex items-center rounded-full border border-foreground/10 bg-foreground/[0.04] p-0.5 text-xs",
         className,
       )}
     >
@@ -19,7 +19,7 @@ export default function LanguageSwitcher({ className }: { className?: string }) 
         className={cn(
           "rounded-full px-2.5 py-1 font-medium transition-colors",
           lang === "en"
-            ? "bg-white text-[#0a0908]"
+            ? "bg-foreground text-background"
             : "text-muted hover:text-foreground",
         )}
         aria-pressed={lang === "en"}
@@ -32,7 +32,7 @@ export default function LanguageSwitcher({ className }: { className?: string }) 
         className={cn(
           "rounded-full px-2.5 py-1 font-medium transition-colors",
           lang === "fa"
-            ? "bg-white text-[#0a0908]"
+            ? "bg-foreground text-background"
             : "text-muted hover:text-foreground",
         )}
         aria-pressed={lang === "fa"}

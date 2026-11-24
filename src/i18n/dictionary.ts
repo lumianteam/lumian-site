@@ -2,7 +2,7 @@ export type Lang = "en" | "fa";
 
 export const dictionary = {
   en: {
-    brand: "Lumian",
+    brand: "sudo studio",
     nav: {
       services: "Services",
       work: "Work",
@@ -12,7 +12,7 @@ export const dictionary = {
     },
     hero: {
       badge: "Web design · Development · Digital services",
-      title1: "Lumian design",
+      title1: "sudo studio design",
       title2: "& development.",
       subtitle:
         "We build websites, online stores, custom tools, and technical solutions that help your business look more professional, work better, and grow online.",
@@ -41,7 +41,7 @@ export const dictionary = {
     features: {
       eyebrow: "Services",
       more: "Talk to us",
-      title: "What we do at Lumian",
+      title: "What we do at sudo studio",
       lead: "Every business is different — so before we build, we study what you actually need, then propose something genuinely usable, scalable, and right for your budget.",
       items: [
         {
@@ -60,7 +60,7 @@ export const dictionary = {
     },
     team: {
       eyebrow: "The team",
-      title: "The Lumian design & dev team.",
+      title: "The sudo studio design & dev team.",
       lead: "Small and senior on purpose — the person who builds your project is the person you talk to, with no layers in between.",
       cta: "Meet the team",
       disciplines: ["Frontend", "Backend", "UI/UX", "Automation"],
@@ -75,7 +75,7 @@ export const dictionary = {
     },
     teamPage: {
       eyebrow: "The team",
-      title: "Meet Lumian.",
+      title: "Meet sudo studio.",
       lead: "A small, senior team. Everyone here designs, builds, and ships — and stays close to your project from the first call to launch.",
       back: "Back to home",
       bios: [
@@ -108,8 +108,113 @@ export const dictionary = {
       linkedin: "LinkedIn",
       trusted: "Trusted by growing businesses",
     },
+    home: {
+      title1: "Web development,",
+      title2: "the easy way.",
+      descPre: "sudo studio has everything you need to take your business online — ",
+      descAccent: "design, build and launch",
+      descPost: " in one small, senior team.",
+      tabs: ["Your team", "Our stack", "What we build"],
+      events: [
+        "6 builders, one studio — on your project",
+        "Modern, proven technologies",
+        "Stores, CRMs, platforms and bots",
+      ],
+      team: {
+        title: "Your team",
+        sub: "6 builders · one studio",
+        roles: ["UI/UX & brand", "Frontend & motion", "Backend & APIs"],
+      },
+      stack: {
+        frontend: "Frontend",
+        rows: [
+          ["React · Next.js", "Web apps"],
+          ["Vue · Nuxt", "Websites"],
+        ],
+        backendTitle: "Backend & APIs",
+        backendSub: "Python · Django · Laravel",
+        checks: ["TypeScript", "PostgreSQL & Redis", "Docker & Linux"],
+        alertTitle: "New integration",
+        alertSub: "Payments · SMS · Telegram API",
+      },
+      products: {
+        hub: "sudo studio",
+        items: ["Online store", "CRM & sales", "Booking platform", "Admin dashboard", "Telegram bot"],
+      },
+    },
+    tabs: {
+      status: { done: "Done", active: "In progress", todo: "To do" },
+      items: [
+        {
+          label: "Startups",
+          points: [
+            { title: "Launch an MVP fast", desc: "Go from idea to a working product in weeks, not months — scoped tightly so you can test with real users early." },
+            { title: "Grow without rewrites", desc: "Clean, scalable architecture from day one, so the code keeps up as your users and features grow." },
+            { title: "One team, end to end", desc: "Design, frontend, backend, and deployment under one roof — no hand-offs between agencies." },
+          ],
+          mock: {
+            window: "MVP · Sprint 3",
+            rows: ["Discovery & scope", "UI design", "Core features", "Beta launch"],
+            card: "Ready to launch",
+            steps: ["Tests passing", "Domain connected", "Analytics set up"],
+            button: "Deploy to production",
+          },
+        },
+        {
+          label: "Businesses",
+          points: [
+            { title: "A site that earns trust", desc: "A professional company site — fast on every device and structured for SEO from the start." },
+            { title: "Panels that save hours", desc: "Admin panels, dashboards, and online forms built around the way your team actually works." },
+            { title: "Support that answers", desc: "Hosting, domains, business email, and day-to-day fixes — handled by the people who built it." },
+          ],
+          mock: {
+            window: "Company website",
+            rows: ["Brand & homepage", "Service pages", "Contact & lead forms", "SEO setup"],
+            card: "New lead received",
+            steps: ["Form submitted", "Saved to panel", "Team notified"],
+            button: "Open in panel",
+          },
+        },
+        {
+          label: "Online stores",
+          points: [
+            { title: "A store that sells", desc: "Clear product pages, a smooth checkout, and payment gateway integration that just works." },
+            { title: "Orders under control", desc: "Orders, stock, and customers in one panel — with reports that show what is selling." },
+            { title: "Built for mobile buyers", desc: "Most of your customers shop on their phones, so every store we build is mobile-first." },
+          ],
+          mock: {
+            window: "Online store",
+            rows: ["Product catalogue", "Cart & checkout", "Payment gateway", "Order panel"],
+            card: "Order #1042",
+            steps: ["Payment confirmed", "Stock updated", "Invoice sent"],
+            button: "Ship order",
+          },
+        },
+        {
+          label: "Automation",
+          points: [
+            { title: "Drop the repetitive work", desc: "Bots, scripts, and integrations that take over the copy-paste tasks eating your team's day." },
+            { title: "Connect your tools", desc: "API integrations that let your site, CRM, spreadsheets, and messengers talk to each other." },
+            { title: "Data you can act on", desc: "Dashboards and reports that turn scattered data into clear decisions." },
+          ],
+          mock: {
+            window: "Workflows",
+            rows: ["Form → spreadsheet", "Telegram bot alerts", "Weekly sales report", "CRM sync"],
+            card: "Automation available",
+            steps: ["Trigger: new order", "Action: update sheet", "Action: notify team"],
+            button: "Automate task",
+          },
+        },
+      ],
+    },
+    everything: {
+      title: "Everything you need",
+      pre: "sudo studio makes ",
+      accent: "going digital easy",
+      post: " for you and your team.",
+    },
     footer: {
-      desc: "Lumian — a team for web design, software development, and digital services, for businesses that want to look more professional and work better.",
+      desc: "sudo studio — a team for web design, software development, and digital services, for businesses that want to look more professional and work better.",
       services: "Services",
       studio: "Studio",
       legal: "Legal",
@@ -130,7 +235,7 @@ export const dictionary = {
   },
 
   fa: {
-    brand: "لومیان",
+    brand: "sudo studio",
     nav: {
       services: "خدمات",
       work: "نمونه‌کارها",
@@ -141,7 +246,7 @@ export const dictionary = {
     hero: {
       badge: "طراحی سایت · توسعه · خدمات دیجیتال",
       title1: "تیم طراحی توسعه",
-      title2: "لومیان",
+      title2: "سودو استودیو",
       subtitle:
         "ما سایت، فروشگاه اینترنتی، ابزارهای اختصاصی و راهکارهای فنی می‌سازیم تا کسب‌وکار شما حرفه‌ای‌تر دیده شود، بهتر کار کند و آنلاین رشد کند.",
       worksWith: "ساخته‌شده با",
@@ -169,7 +274,7 @@ export const dictionary = {
     features: {
       eyebrow: "خدمات",
       more: "مشورت بگیرید",
-      title: "کارهایی که در لومیان انجام می‌دهیم",
+      title: "کارهایی که در سودو استودیو انجام می‌دهیم",
       lead: "نیاز هر کسب‌وکار متفاوت است؛ برای همین قبل از اجرا، نیازتان را دقیق بررسی می‌کنیم و بعد راهکاری پیشنهاد می‌دهیم که واقعاً قابل استفاده، قابل توسعه و مناسب بودجه شما باشد.",
       items: [
         {
@@ -188,7 +293,7 @@ export const dictionary = {
     },
     team: {
       eyebrow: "تیم",
-      title: "تیم طراحی توسعه لومیان",
+      title: "تیم طراحی توسعه سودو استودیو",
       lead: "تیمی کوچک و حرفه‌ای؛ همان کسی که پروژه را می‌سازد، همان کسی است که با او حرف می‌زنید — بدون واسطه.",
       cta: "آشنایی با تیم",
       disciplines: ["فرانت‌اند", "بک‌اند", "طراحی UI/UX", "اتوماسیون"],
@@ -203,7 +308,7 @@ export const dictionary = {
     },
     teamPage: {
       eyebrow: "تیم",
-      title: "با لومیان آشنا شوید.",
+      title: "با سودو استودیو آشنا شوید.",
       lead: "تیمی کوچک و کاربلد؛ اینجا همه طراحی می‌کنند، می‌سازند و تحویل می‌دهند و از اولین تماس تا لحظه انتشار کنار پروژه می‌مانند.",
       back: "بازگشت به خانه",
       bios: [
@@ -236,8 +341,113 @@ export const dictionary = {
       linkedin: "لینکدین",
       trusted: "همراه کسب‌وکارها",
     },
+    home: {
+      title1: "طراحی و توسعه وب،",
+      title2: "به ساده‌ترین شکل.",
+      descPre: "سودو استودیو هر چیزی که برای آنلاین شدن کسب‌وکارتان لازم دارید را دارد؛ ",
+      descAccent: "طراحی، ساخت و انتشار",
+      descPost: " در یک تیم کوچک و کاربلد.",
+      tabs: ["تیم شما", "تکنولوژی‌ها", "چه می‌سازیم"],
+      events: [
+        "۶ متخصص، یک استودیو؛ روی پروژه شما",
+        "تکنولوژی‌های مدرن و امتحان‌پس‌داده",
+        "فروشگاه، CRM، پلتفرم و ربات",
+      ],
+      team: {
+        title: "تیم شما",
+        sub: "۶ متخصص · یک استودیو",
+        roles: ["طراحی UI/UX و برند", "فرانت‌اند و موشن", "بک‌اند و API"],
+      },
+      stack: {
+        frontend: "فرانت‌اند",
+        rows: [
+          ["React · Next.js", "وب‌اپلیکیشن"],
+          ["Vue · Nuxt", "وب‌سایت"],
+        ],
+        backendTitle: "بک‌اند و API",
+        backendSub: "Python · Django · Laravel",
+        checks: ["TypeScript", "PostgreSQL و Redis", "Docker و Linux"],
+        alertTitle: "اتصال جدید",
+        alertSub: "پرداخت · پیامک · API تلگرام",
+      },
+      products: {
+        hub: "sudo studio",
+        items: ["فروشگاه اینترنتی", "CRM و فروش", "پلتفرم رزرو", "داشبورد مدیریت", "ربات تلگرام"],
+      },
+    },
+    tabs: {
+      status: { done: "انجام شد", active: "در حال انجام", todo: "در صف" },
+      items: [
+        {
+          label: "استارتاپ‌ها",
+          points: [
+            { title: "MVP را سریع منتشر کنید", desc: "از ایده تا محصول قابل استفاده در چند هفته، نه چند ماه؛ با دامنه‌ای دقیق تا زود با کاربر واقعی تست کنید." },
+            { title: "رشد بدون بازنویسی", desc: "معماری تمیز و قابل توسعه از روز اول، تا کد با رشد کاربران و قابلیت‌ها همراه شود." },
+            { title: "یک تیم، از صفر تا صد", desc: "طراحی، فرانت‌اند، بک‌اند و استقرار زیر یک سقف؛ بدون پاس‌کاری بین چند شرکت." },
+          ],
+          mock: {
+            window: "MVP · اسپرینت ۳",
+            rows: ["کشف نیاز و دامنه", "طراحی رابط کاربری", "قابلیت‌های اصلی", "انتشار نسخه بتا"],
+            card: "آماده انتشار",
+            steps: ["تست‌ها پاس شد", "دامنه متصل شد", "آنالیتیکس فعال شد"],
+            button: "انتشار نهایی",
+          },
+        },
+        {
+          label: "کسب‌وکارها",
+          points: [
+            { title: "سایتی که اعتماد می‌سازد", desc: "سایت شرکتی حرفه‌ای؛ سریع روی همه دستگاه‌ها و با ساختار درست برای سئو از همان ابتدا." },
+            { title: "پنل‌هایی که وقت آزاد می‌کنند", desc: "پنل مدیریت، داشبورد و فرم آنلاین، دقیقاً مطابق روشی که تیم شما کار می‌کند." },
+            { title: "پشتیبانی که جواب می‌دهد", desc: "هاست، دامنه، ایمیل سازمانی و رفع مشکلات روزمره؛ توسط همان کسانی که آن را ساخته‌اند." },
+          ],
+          mock: {
+            window: "سایت شرکتی",
+            rows: ["برند و صفحه اصلی", "صفحات خدمات", "فرم تماس و جذب مشتری", "تنظیمات سئو"],
+            card: "درخواست جدید رسید",
+            steps: ["فرم ثبت شد", "در پنل ذخیره شد", "به تیم اطلاع داده شد"],
+            button: "مشاهده در پنل",
+          },
+        },
+        {
+          label: "فروشگاه‌ها",
+          points: [
+            { title: "فروشگاهی که می‌فروشد", desc: "صفحه محصول شفاف، پرداخت روان و اتصال درگاه پرداخت که بی‌دردسر کار می‌کند." },
+            { title: "سفارش‌ها زیر کنترل", desc: "سفارش، موجودی و مشتری در یک پنل؛ با گزارش‌هایی که نشان می‌دهد چه چیزی می‌فروشد." },
+            { title: "ساخته‌شده برای موبایل", desc: "بیشتر مشتری‌ها با گوشی خرید می‌کنند؛ برای همین هر فروشگاه را اول برای موبایل می‌سازیم." },
+          ],
+          mock: {
+            window: "فروشگاه اینترنتی",
+            rows: ["کاتالوگ محصولات", "سبد خرید و پرداخت", "درگاه پرداخت", "پنل سفارش‌ها"],
+            card: "سفارش #۱۰۴۲",
+            steps: ["پرداخت تأیید شد", "موجودی به‌روز شد", "فاکتور ارسال شد"],
+            button: "ارسال سفارش",
+          },
+        },
+        {
+          label: "اتوماسیون",
+          points: [
+            { title: "خداحافظی با کار تکراری", desc: "ربات، اسکریپت و اتصال‌هایی که کارهای کپی‌پیستی و وقت‌گیر تیمتان را به عهده می‌گیرند." },
+            { title: "ابزارهایتان را به هم وصل کنید", desc: "اتصال API تا سایت، CRM، شیت‌ها و پیام‌رسان‌هایتان با هم حرف بزنند." },
+            { title: "داده‌ای که به کار می‌آید", desc: "داشبورد و گزارش‌هایی که داده‌های پراکنده را به تصمیم روشن تبدیل می‌کنند." },
+          ],
+          mock: {
+            window: "گردش‌کارها",
+            rows: ["فرم ← شیت", "هشدار ربات تلگرام", "گزارش فروش هفتگی", "همگام‌سازی CRM"],
+            card: "اتوماسیون آماده است",
+            steps: ["محرک: سفارش جدید", "اقدام: به‌روزرسانی شیت", "اقدام: اطلاع به تیم"],
+            button: "خودکارسازی",
+          },
+        },
+      ],
+    },
+    everything: {
+      title: "هر چیزی که نیاز دارید",
+      pre: "سودو استودیو ",
+      accent: "دیجیتالی شدن را ساده",
+      post: " می‌کند؛ برای شما و تیمتان.",
+    },
     footer: {
-      desc: "لومیان، تیم طراحی سایت، توسعه نرم‌افزار و خدمات دیجیتال برای کسب‌وکارهایی که می‌خواهند حرفه‌ای‌تر دیده شوند و بهتر کار کنند.",
+      desc: "سودو استودیو، تیم طراحی سایت، توسعه نرم‌افزار و خدمات دیجیتال برای کسب‌وکارهایی که می‌خواهند حرفه‌ای‌تر دیده شوند و بهتر کار کنند.",
       services: "خدمات",
       studio: "استودیو",
       legal: "حقوقی",

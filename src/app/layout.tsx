@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
+import InlineScript from "@/components/theme/InlineScript";
 import "./globals.css";
 
 const inter = Inter({
@@ -24,10 +25,12 @@ const iranSans = localFont({
   display: "swap",
 });
 
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+
 export const metadata: Metadata = {
-  title: "Lumian — Software & Data Studio",
+  title: "sudo studio — Web Design & Development",
   description:
-    "Lumian is a software & data studio. We build fast websites and apps, turn raw data into insight, and run reliable web-scraping & automation — end to end.",
+    "sudo studio designs and builds websites, online stores, admin panels, and automation tools — end to end, by one small senior team.",
   // Renders <meta name="enamad" content="19901651" /> for eNamad verification.
   other: {
     enamad: "19901651",
@@ -42,8 +45,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="dark"
       className={`${inter.variable} ${spaceGrotesk.variable} ${iranSans.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Apply the saved (or system) theme before first paint — no flash. */}
+        <InlineScript html={THEME_SCRIPT} />
+      </head>
       {/* Browser extensions inject attributes onto <body> before hydration
           (ColorZilla's cz-shortcut-listen, Grammarly's data-gr-*, …). Those
           are outside our control and harmless, so keep the DOM's version

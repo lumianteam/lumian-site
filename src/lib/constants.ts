@@ -1,4 +1,4 @@
-export const BRAND_NAME = "Lumian";
+export const BRAND_NAME = "sudo studio";
 
 export const BRAND_COLORS = {
   deepBlack: "#050505",

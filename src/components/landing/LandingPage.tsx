@@ -1,46 +1,44 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { MotionConfig, useReducedMotion } from "framer-motion";
+import { MotionConfig } from "framer-motion";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import ResizableNavbar from "@/components/nav/ResizableNavbar";
 import AmbientBackground from "@/components/ui/AmbientBackground";
-import Hero from "@/components/hero/Hero";
+import HomeHero from "@/components/home/HomeHero";
 import StatsStrip from "@/components/sections/StatsStrip";
-import WorkShowcaseSection from "@/components/work/WorkShowcaseSection";
-import FeaturesSection from "@/components/sections/FeaturesSection";
-import TeamSection from "@/components/sections/TeamSection";
-import CTASection from "@/components/sections/CTASection";
+import EverythingSection from "@/components/sections/EverythingSection";
+import AudienceTabs from "@/components/home/AudienceTabs";
+import TechStack from "@/components/sections/TechStack";
+import ProjectsRail from "@/components/sections/ProjectsRail";
+import TeamLines from "@/components/sections/TeamLines";
+import CTAFlow from "@/components/sections/CTAFlow";
+import SideRails from "@/components/sections/SideRails";
 import SiteFooter from "@/components/layout/SiteFooter";
 import "./landing.css";
 
-// Fixed full-page particle field — client only.
-const ParticleBackground = dynamic(
-  () => import("@/components/three/ParticleBackground"),
-  { ssr: false },
-);
-
 export default function LandingPage() {
-  const prefersReduced = useReducedMotion() ?? false;
-
   return (
     <LanguageProvider>
       <MotionConfig reducedMotion="user">
         <div className="landing">
-          {/* backdrop: CSS aurora first, then the WebGL particle field on top */}
+          {/* calm backdrop: theme colour, a warm glow up top, a faint dot grid */}
           <AmbientBackground />
-          <ParticleBackground reduced={prefersReduced} />
 
-          {/* resizable, scroll-aware navbar */}
           <ResizableNavbar />
 
           <main className="landing__main">
-            <Hero />
+            <HomeHero />
             <StatsStrip />
-            <FeaturesSection />
-            <WorkShowcaseSection />
-            <TeamSection />
-            <CTASection />
+            {/* below the hero, thin rails run down both page edges and draw
+                themselves in as you scroll */}
+            <SideRails>
+              <EverythingSection />
+              <AudienceTabs />
+              <TechStack />
+              <ProjectsRail />
+              <TeamLines />
+              <CTAFlow />
+            </SideRails>
           </main>
 
           <SiteFooter />

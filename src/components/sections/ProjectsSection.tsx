@@ -6,18 +6,18 @@ import ThreeDMarquee, { type MarqueeTile } from "@/components/ui/ThreeDMarquee";
 import { projects } from "@/data/projects";
 
 const showcase: MarqueeTile[] = [
-  { title: "Nexus Platform", tag: "SaaS · Web App", accent: "from-white/12 to-white/5" },
-  { title: "Pulse Analytics", tag: "Data Visualization", accent: "from-white/8 to-white/3" },
-  { title: "Vertex Commerce", tag: "E-commerce", accent: "from-white/14 to-white/6" },
-  { title: "Atlas Dashboard", tag: "Data Analysis", accent: "from-white/6 to-white/2" },
-  { title: "Orbit CRM", tag: "Web Platform", accent: "from-white/10 to-white/4" },
-  { title: "Lumen AI", tag: "AI · Automation", accent: "from-white/13 to-white/5" },
-  { title: "Forge API", tag: "Backend · Cloud", accent: "from-white/7 to-white/3" },
-  { title: "Halo Design", tag: "Design System", accent: "from-white/11 to-white/4" },
-  { title: "Quanta", tag: "Realtime Data", accent: "from-white/9 to-white/3" },
-  { title: "Strato", tag: "Infrastructure", accent: "from-white/12 to-white/5" },
-  { title: "Mosaic", tag: "Web Design", accent: "from-white/8 to-white/3" },
-  { title: "Beacon", tag: "Analytics Suite", accent: "from-white/10 to-white/4" },
+  { title: "Nexus Platform", tag: "SaaS · Web App", accent: "from-foreground/12 to-foreground/5" },
+  { title: "Pulse Analytics", tag: "Data Visualization", accent: "from-foreground/8 to-foreground/3" },
+  { title: "Vertex Commerce", tag: "E-commerce", accent: "from-foreground/14 to-foreground/6" },
+  { title: "Atlas Dashboard", tag: "Data Analysis", accent: "from-foreground/6 to-foreground/2" },
+  { title: "Orbit CRM", tag: "Web Platform", accent: "from-foreground/10 to-foreground/4" },
+  { title: "Lumen AI", tag: "AI · Automation", accent: "from-foreground/13 to-foreground/5" },
+  { title: "Forge API", tag: "Backend · Cloud", accent: "from-foreground/7 to-foreground/3" },
+  { title: "Halo Design", tag: "Design System", accent: "from-foreground/11 to-foreground/4" },
+  { title: "Quanta", tag: "Realtime Data", accent: "from-foreground/9 to-foreground/3" },
+  { title: "Strato", tag: "Infrastructure", accent: "from-foreground/12 to-foreground/5" },
+  { title: "Mosaic", tag: "Web Design", accent: "from-foreground/8 to-foreground/3" },
+  { title: "Beacon", tag: "Analytics Suite", accent: "from-foreground/10 to-foreground/4" },
 ];
 
 export default function ProjectsSection() {
@@ -54,7 +54,7 @@ export default function ProjectsSection() {
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-muted"
+                        className="rounded-full border border-foreground/10 bg-foreground/5 px-3 py-1 text-xs text-muted"
                       >
                         {tag}
                       </span>

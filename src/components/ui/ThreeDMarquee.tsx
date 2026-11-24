@@ -54,7 +54,7 @@ export default function ThreeDMarquee({
             {[...col, ...col].map((tile, i) => (
               <article
                 key={`${tile.title}-${i}`}
-                className="group relative overflow-hidden rounded-xl border border-white/10 bg-surface-2"
+                className="group relative overflow-hidden rounded-xl border border-foreground/10 bg-surface-2"
               >
                 <div
                   className={cn(
@@ -64,22 +64,22 @@ export default function ThreeDMarquee({
                 >
                   {/* faux window chrome */}
                   <div className="flex items-center gap-1.5 p-3">
-                    <span className="h-2 w-2 rounded-full bg-white/40" />
-                    <span className="h-2 w-2 rounded-full bg-white/25" />
-                    <span className="h-2 w-2 rounded-full bg-white/15" />
+                    <span className="h-2 w-2 rounded-full bg-foreground/40" />
+                    <span className="h-2 w-2 rounded-full bg-foreground/25" />
+                    <span className="h-2 w-2 rounded-full bg-foreground/15" />
                   </div>
                   {/* faux data viz */}
                   <div className="flex h-1/2 items-end gap-1 px-4 pb-4">
                     {[40, 70, 55, 90, 65, 80, 50].map((h, b) => (
                       <span
                         key={b}
-                        className="flex-1 rounded-sm bg-white/25"
+                        className="flex-1 rounded-sm bg-foreground/25"
                         style={{ height: `${h}%` }}
                       />
                     ))}
                   </div>
                 </div>
-                <div className="border-t border-white/5 bg-surface px-4 py-3">
+                <div className="border-t border-foreground/5 bg-surface px-4 py-3">
                   <p className="text-sm font-semibold text-foreground">
                     {tile.title}
                   </p>

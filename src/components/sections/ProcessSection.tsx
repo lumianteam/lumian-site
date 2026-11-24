@@ -33,11 +33,11 @@ export default function ProcessSection() {
         </Reveal>
         <div className="relative grid gap-8 sm:grid-cols-3">
           {/* connecting line */}
-          <div className="absolute left-0 right-0 top-6 hidden h-px bg-gradient-to-r from-transparent via-white/10 to-transparent sm:block" />
+          <div className="absolute left-0 right-0 top-6 hidden h-px bg-gradient-to-r from-transparent via-foreground/10 to-transparent sm:block" />
           {steps.map((step, index) => (
             <Reveal key={step.title} delay={index * 0.12}>
               <div className="relative">
-                <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-surface font-display text-sm font-semibold text-primary">
+                <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-foreground/10 bg-surface font-display text-sm font-semibold text-primary">
                   0{index + 1}
                 </span>
                 <h3 className="mt-6 font-display text-xl font-semibold text-foreground">

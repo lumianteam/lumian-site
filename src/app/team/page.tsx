@@ -6,15 +6,15 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import AmbientBackground from "@/components/ui/AmbientBackground";
 
 export const metadata: Metadata = {
-  title: "Team — Lumian",
+  title: "Team — sudo studio",
   description:
-    "Meet Lumian — a senior, hands-on software & data studio. The people who design and build your project are the people you talk to.",
+    "Meet sudo studio — a senior, hands-on software & data studio. The people who design and build your project are the people you talk to.",
 };
 
 export default function TeamPage() {
   return (
     <LanguageProvider>
-      <div className="relative min-h-screen bg-[#07070a] text-foreground">
+      <div className="relative min-h-screen bg-background text-foreground">
         <AmbientBackground />
         <ResizableNavbar />
         <main className="relative z-[2]">

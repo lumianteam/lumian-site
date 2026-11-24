@@ -59,7 +59,7 @@ export default function AnimatedTooltip({ items }: { items: TooltipItem[] }) {
                 }}
                 exit={{ opacity: 0, y: 16, scale: 0.6 }}
                 style={{ translateX, rotate, whiteSpace: "nowrap" }}
-                className="absolute -top-16 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center rounded-xl border border-white/10 bg-[#161310]/90 px-4 py-2 text-center shadow-[0_8px_30px_rgba(0,0,0,0.5)] backdrop-blur-md"
+                className="absolute -top-16 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center rounded-xl border border-foreground/10 bg-surface/90 px-4 py-2 text-center shadow-[0_8px_30px_rgb(var(--shadow)/var(--shadow-strength))] backdrop-blur-md"
               >
                 <div className="absolute inset-x-1/4 -bottom-px h-px bg-gradient-to-r from-transparent via-[#FFA63D] to-transparent" />
                 <div className="text-sm font-semibold text-foreground">
@@ -71,7 +71,7 @@ export default function AnimatedTooltip({ items }: { items: TooltipItem[] }) {
           </AnimatePresence>
 
           <span
-            className="relative grid h-14 w-14 place-items-center overflow-hidden rounded-full border-2 border-[#0a0908] bg-gradient-to-br from-white/25 to-white/[0.06] font-[var(--font-display)] text-sm font-bold text-foreground transition-transform duration-300 group-hover:z-30 group-hover:scale-105"
+            className="relative grid h-14 w-14 place-items-center overflow-hidden rounded-full border-2 border-background bg-gradient-to-br from-foreground/25 to-foreground/[0.06] font-[var(--font-display)] text-sm font-bold text-foreground transition-transform duration-300 group-hover:z-30 group-hover:scale-105"
           >
             {item.image ? (
               <Image

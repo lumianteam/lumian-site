@@ -22,7 +22,7 @@ const CHIP_SLOTS: Omit<Chip, "label">[] = [
 ];
 
 /**
- * The team, orbiting the Lumian mark — the visual anchor of the team section.
+ * The team, orbiting the sudo studio mark — the visual anchor of the team section.
  *
  * The first four people ride the outer ring, the rest the inner one, spinning
  * in opposite directions. Each face sits inside a counter-rotating wrapper so

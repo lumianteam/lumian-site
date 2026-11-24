@@ -1,16 +1,57 @@
 @import "tailwindcss";
 
-:root {
-  /* Monochrome palette (unabyss-style) */
-  --background: #0f0f0f;
-  --foreground: #fafafa;
-  --surface: #171717; /* card */
-  --surface-2: #1d1d1d;
-  --muted: #a1a1a1; /* muted text */
-  --border: #262626;
-  --primary: #fafafa; /* primary = white */
-  --secondary: #262626;
-  --accent: #f59e0b; /* the single warm accent — the hero "sun" */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* Theme tokens — every surface, line and text colour reads from these, so
+     flipping data-theme on <html> re-skins the whole site. */
+  --background: #0b0b0d;
+  --bg-rgb: 11 11 13;
+  --foreground: #f4f4f2;
+  --fg-rgb: 244 244 242;
+  --surface: #141416; /* solid card */
+  --surface-rgb: 20 20 22;
+  --surface-2: #1b1b1e;
+  --muted: #a1a1a8; /* muted text */
+  --border: #26262a;
+  --primary: var(--foreground);
+  --secondary: #26262a;
+  --accent: #ffa63d;
+  /* amber for small text — the bright brand amber on dark, a deeper burnt
+     amber on light so labels keep their contrast */
+  --amber-ink: #ffa63d;
+
+  --title-from: #ffffff;
+  --title-to: #9d9daa;
+  --btn-from: #ffffff;
+  --btn-to: #e4e4e8;
+  --btn-text: #120d06;
+  --shadow: 0 0 0; /* rgb of drop shadows */
+  --shadow-strength: 0.45;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #f6f5f1;
+  --bg-rgb: 246 245 241;
+  --foreground: #151515;
+  --fg-rgb: 21 21 21;
+  --surface: #ffffff;
+  --surface-rgb: 255 255 255;
+  --surface-2: #efeee9;
+  --muted: #64635e;
+  --border: #e2e1db;
+  --secondary: #e2e1db;
+  --accent: #f28a12;
+  --amber-ink: #b85f00;
+
+  --title-from: #151515;
+  --title-to: #5f5f66;
+  --btn-from: #1d1d1f;
+  --btn-to: #050505;
+  --btn-text: #ffffff;
+  --shadow: 40 30 10;
+  --shadow-strength: 0.14;
 }
 
 @theme inline {
@@ -23,6 +64,7 @@
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);
   --color-accent: var(--accent);
+  --color-amber-ink: var(--amber-ink);
 
   --font-sans: var(--font-sans), system-ui, sans-serif;
   --font-display: var(--font-display), system-ui, sans-serif;
@@ -78,8 +120,8 @@ body {
 }
 
 ::selection {
-  background: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
+  background: rgba(255, 166, 61, 0.28);
+  color: var(--foreground);
 }
 
 ::-webkit-scrollbar {
@@ -89,7 +131,7 @@ body {
   background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2e2e2e;
+  background: var(--border);
   border-radius: 999px;
   border: 2px solid var(--background);
 }
@@ -98,7 +140,7 @@ body {
 
 /* Subtle white→grey gradient for emphasis text */
 .text-gradient {
-  background: linear-gradient(180deg, #ffffff 0%, #8a8a8a 130%);
+  background: linear-gradient(180deg, var(--title-from) 0%, var(--title-to) 130%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -121,8 +163,8 @@ body {
   padding: 1px;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.4),
-    rgba(255, 255, 255, 0)
+    rgb(var(--fg-rgb) / 0.4),
+    rgb(var(--fg-rgb) / 0)
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -139,8 +181,8 @@ body {
 
 /* Faint grid backdrop */
 .bg-grid {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-image: linear-gradient(rgb(var(--fg-rgb) / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--fg-rgb) / 0.035) 1px, transparent 1px);
   background-size: 56px 56px;
   -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 40%, transparent 100%);
   mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 40%, transparent 100%);
@@ -174,10 +216,10 @@ body {
   --indigo-soft: rgba(124, 92, 255, 0.12);
 
   /* Hairlines & glass — one scale used by every surface on the site. */
-  --hairline: rgba(255, 255, 255, 0.09);
-  --hairline-strong: rgba(255, 255, 255, 0.16);
-  --glass-1: rgba(255, 255, 255, 0.025);
-  --glass-2: rgba(255, 255, 255, 0.05);
+  --hairline: rgb(var(--fg-rgb) / 0.09);
+  --hairline-strong: rgb(var(--fg-rgb) / 0.16);
+  --glass-1: rgb(var(--fg-rgb) / 0.025);
+  --glass-2: rgb(var(--fg-rgb) / 0.05);
 
   /* Shared easing: the "expo-out" curve every entrance animation uses. */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
@@ -199,15 +241,15 @@ body {
   border: 1px solid var(--hairline);
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.07),
-    rgba(255, 255, 255, 0.02)
+    rgb(var(--fg-rgb) / 0.07),
+    rgb(var(--fg-rgb) / 0.02)
   );
   backdrop-filter: blur(10px);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgb(var(--fg-rgb) / 0.72);
   white-space: nowrap;
 }
 .eyebrow-pill__dot {
@@ -246,7 +288,7 @@ body {
   letter-spacing: -0.03em;
   line-height: 1.06;
   text-wrap: balance;
-  background: linear-gradient(176deg, #ffffff 18%, #9d9daa 118%);
+  background: linear-gradient(176deg, var(--title-from) 18%, var(--title-to) 118%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -259,8 +301,8 @@ body {
   border: 1px solid var(--hairline);
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.045),
-    rgba(255, 255, 255, 0.012)
+    rgb(var(--fg-rgb) / 0.045),
+    rgb(var(--fg-rgb) / 0.012)
   );
   backdrop-filter: blur(18px) saturate(130%);
   overflow: hidden;
@@ -274,10 +316,25 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.35) 25%,
-    rgba(255, 255, 255, 0.35) 75%,
+    rgb(var(--fg-rgb) / 0.35) 25%,
+    rgb(var(--fg-rgb) / 0.35) 75%,
     transparent
   );
+}
+/* On paper the dark "glass" tint reads as a grey smudge — light panels are
+   near-white cards lifted by a soft warm shadow, with a white top sheen. */
+[data-theme="light"] .panel {
+  background: linear-gradient(
+    180deg,
+    rgb(var(--surface-rgb) / 0.92),
+    rgb(var(--surface-rgb) / 0.7)
+  );
+  border-color: rgb(var(--fg-rgb) / 0.08);
+  box-shadow: 0 1px 2px rgb(var(--shadow) / 0.06),
+    0 12px 32px -12px rgb(var(--shadow) / var(--shadow-strength));
+}
+[data-theme="light"] .panel::before {
+  background: linear-gradient(90deg, transparent, #fff 25%, #fff 75%, transparent);
 }
 
 /* ---- Cursor spotlight, driven by --mx/--my set on pointer move ---- */
@@ -309,18 +366,18 @@ body {
   border-radius: 999px;
   font-size: 0.92rem;
   font-weight: 600;
-  color: #120d06;
+  color: var(--btn-text);
   text-decoration: none;
-  background: linear-gradient(180deg, #ffffff, #e4e4e8);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset,
-    0 10px 30px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(180deg, var(--btn-from), var(--btn-to));
+  box-shadow: 0 1px 0 rgb(var(--fg-rgb) / 0.6) inset,
+    0 10px 30px rgb(var(--shadow) / var(--shadow-strength));
   transition: transform 0.25s var(--ease-out-expo),
     box-shadow 0.25s var(--ease-out-expo);
   overflow: hidden;
 }
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset,
+  box-shadow: 0 1px 0 rgb(var(--fg-rgb) / 0.6) inset,
     0 16px 40px rgba(255, 166, 61, 0.28);
 }
 /* a light sweep that crosses the button on hover */
@@ -350,7 +407,7 @@ body {
   border-radius: 999px;
   font-size: 0.92rem;
   font-weight: 500;
-  color: #ececf2;
+  color: var(--foreground);
   text-decoration: none;
   border: 1px solid var(--hairline-strong);
   background: var(--glass-1);
@@ -379,104 +436,31 @@ body {
 }
 
 /* ============================================================
-   AMBIENT BACKGROUND — aurora beams + grid + grain
-   Fixed behind every page; pure CSS so it costs no WebGL context.
+   AMBIENT BACKGROUND — calm and flat, Mosey-style:
+   the theme colour, one soft warm glow up top and a faint dot grid
+   that fades out toward the edges. Fixed behind every page.
    ============================================================ */
-
 .ambient {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  overflow: hidden;
-  /* base wash: warm at the top, cool at the bottom, near-black between */
   background:
-    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(255, 166, 61, 0.13), transparent 62%),
-    radial-gradient(ellipse 70% 50% at 85% 20%, rgba(124, 92, 255, 0.08), transparent 60%),
-    radial-gradient(ellipse 80% 55% at 12% 88%, rgba(124, 92, 255, 0.07), transparent 62%),
-    #07070a;
+    radial-gradient(ellipse 70% 45% at 50% -8%, rgba(255, 166, 61, 0.09), transparent 70%),
+    var(--background);
 }
-
-/* --- the drifting aurora beams --- */
-.ambient__beam {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.55;
-  will-change: transform;
+[data-theme="light"] .ambient {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -8%, rgba(255, 166, 61, 0.1), transparent 70%),
+    var(--background);
 }
-.ambient__beam--a {
-  top: -22%;
-  left: 8%;
-  width: 46vw;
-  height: 46vw;
-  background: radial-gradient(circle, rgba(255, 166, 61, 0.3), transparent 68%);
-  animation: beam-drift-a 26s ease-in-out infinite;
-}
-.ambient__beam--b {
-  top: 26%;
-  right: -8%;
-  width: 40vw;
-  height: 40vw;
-  background: radial-gradient(circle, rgba(124, 92, 255, 0.26), transparent 68%);
-  animation: beam-drift-b 32s ease-in-out infinite;
-}
-.ambient__beam--c {
-  bottom: -18%;
-  left: 28%;
-  width: 52vw;
-  height: 42vw;
-  background: radial-gradient(circle, rgba(61, 158, 255, 0.16), transparent 70%);
-  animation: beam-drift-c 38s ease-in-out infinite;
-}
-
-@keyframes beam-drift-a {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50%      { transform: translate3d(8vw, 6vh, 0) scale(1.15); }
-}
-@keyframes beam-drift-b {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1.1); }
-  50%      { transform: translate3d(-10vw, -5vh, 0) scale(0.92); }
-}
-@keyframes beam-drift-c {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50%      { transform: translate3d(6vw, -7vh, 0) scale(1.18); }
-}
-
-/* --- faint grid, faded out toward the edges --- */
-.ambient__grid {
+.ambient__dots {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 20%, transparent 78%);
-  mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 20%, transparent 78%);
-}
-
-/* --- film grain: breaks up the gradient banding on wide dark areas --- */
-.ambient__grain {
-  position: absolute;
-  inset: -100%;
-  opacity: 0.16;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-  animation: grain-shift 6s steps(6) infinite;
-}
-@keyframes grain-shift {
-  0%   { transform: translate(0, 0); }
-  20%  { transform: translate(-3%, 2%); }
-  40%  { transform: translate(2%, -3%); }
-  60%  { transform: translate(-2%, -2%); }
-  80%  { transform: translate(3%, 1%); }
-  100% { transform: translate(0, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ambient__beam,
-  .ambient__grain {
-    animation: none;
-  }
+  background-image: radial-gradient(rgb(var(--fg-rgb) / 0.09) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 10%, transparent 75%);
 }
 
 /* ============================================================
@@ -500,8 +484,8 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.12) 22%,
-    rgba(255, 255, 255, 0.12) 78%,
+    rgb(var(--fg-rgb) / 0.12) 22%,
+    rgb(var(--fg-rgb) / 0.12) 78%,
     transparent
   );
 }
@@ -528,7 +512,7 @@ body {
   position: relative;
   padding: 2rem 1.25rem;
   text-align: center;
-  background: rgba(12, 12, 16, 0.55);
+  background: rgb(var(--surface-rgb) / 0.55);
   backdrop-filter: blur(16px);
   transition: background 0.35s ease;
 }
@@ -541,7 +525,7 @@ body {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
-  background: linear-gradient(170deg, #ffffff 15%, #ffa63d 130%);
+  background: linear-gradient(170deg, var(--title-from) 15%, #ffa63d 130%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -550,7 +534,7 @@ body {
   margin-top: 0.6rem;
   font-size: 0.8rem;
   line-height: 1.4;
-  color: #9a9aa6;
+  color: var(--muted);
 }
 
 /* ============================================================
@@ -592,7 +576,7 @@ body {
 }
 .orbit__guide {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.13);
+  stroke: rgb(var(--fg-rgb) / 0.13);
   stroke-width: 0.35;
   stroke-dasharray: 1.4 2.2;
 }
@@ -614,10 +598,10 @@ body {
       rgba(255, 166, 61, 0.22),
       transparent 62%
     ),
-    rgba(14, 13, 18, 0.82);
+    rgb(var(--surface-rgb) / 0.82);
   backdrop-filter: blur(18px);
   box-shadow: 0 0 60px rgba(255, 166, 61, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    inset 0 1px 0 rgb(var(--fg-rgb) / 0.14);
 }
 /* a halo that breathes outward from the core */
 .orbit__core::after {
@@ -711,20 +695,20 @@ body {
   border: 1px solid var(--hairline-strong);
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.26),
-    rgba(255, 255, 255, 0.05)
+    rgb(var(--fg-rgb) / 0.26),
+    rgb(var(--fg-rgb) / 0.05)
   );
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 10px 30px rgb(var(--shadow) / var(--shadow-strength));
   font-size: 0.72rem;
   font-weight: 700;
-  color: #f2f2f6;
+  color: var(--foreground);
   pointer-events: auto;
   transition: box-shadow 0.35s ease, border-color 0.35s ease;
 }
 .orbit__face:hover {
   border-color: rgba(255, 166, 61, 0.65);
   box-shadow: 0 0 0 4px rgba(255, 166, 61, 0.14),
-    0 10px 30px rgba(0, 0, 0, 0.55);
+    0 10px 30px rgb(var(--shadow) / var(--shadow-strength));
 }
 
 /* the name/role tooltip, revealed on hover of a face */
@@ -736,11 +720,11 @@ body {
   padding: 0.35rem 0.7rem;
   border-radius: 10px;
   border: 1px solid var(--hairline);
-  background: rgba(16, 15, 20, 0.94);
+  background: rgb(var(--surface-rgb) / 0.94);
   backdrop-filter: blur(10px);
   font-size: 0.7rem;
   line-height: 1.3;
-  color: #e8e8ef;
+  color: var(--foreground);
   white-space: nowrap;
   opacity: 0;
   transition: opacity 0.25s ease, translate 0.25s var(--ease-out-expo);
@@ -753,7 +737,7 @@ body {
 }
 .orbit__tag small {
   display: block;
-  color: var(--amber);
+  color: var(--amber-ink);
   font-size: 0.62rem;
 }
 
@@ -763,12 +747,12 @@ body {
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
   border: 1px solid var(--hairline);
-  background: rgba(16, 15, 20, 0.7);
+  background: rgb(var(--surface-rgb) / 0.7);
   backdrop-filter: blur(12px);
   font-size: 0.7rem;
-  color: #c9c9d4;
+  color: var(--muted);
   white-space: nowrap;
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 26px rgb(var(--shadow) / var(--shadow-strength));
   animation: chip-float 7s ease-in-out infinite;
 }
 @keyframes chip-float {
@@ -846,11 +830,11 @@ body {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.22);
+  color: rgb(var(--fg-rgb) / 0.22);
   transition: color 0.4s ease;
 }
 .svc-card:hover .svc-card__index {
-  color: rgba(255, 166, 61, 0.75);
+  color: var(--amber-ink);
 }
 
 .svc-card__visual {
@@ -881,14 +865,14 @@ body {
   font-size: 1.15rem;
   font-weight: 600;
   letter-spacing: -0.015em;
-  color: #f4f4f8;
+  color: var(--foreground);
 }
 .svc-card__desc {
   position: relative;
   margin-top: 0.7rem;
   font-size: 0.93rem;
   line-height: 1.65;
-  color: #9a9aa6;
+  color: var(--muted);
 }
 
 /* hairline + "get in touch" affordance pinned to the card foot */
@@ -901,11 +885,11 @@ body {
   padding-top: 1.4rem;
   font-size: 0.82rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgb(var(--fg-rgb) / 0.42);
   transition: color 0.35s ease;
 }
 .svc-card:hover .svc-card__foot {
-  color: var(--amber);
+  color: var(--amber-ink);
 }
 .svc-card__foot svg {
   transition: transform 0.35s var(--ease-out-expo);
@@ -965,7 +949,7 @@ body {
   position: relative;
   border-radius: 29px;
   padding: 3rem 1.75rem;
-  background: linear-gradient(180deg, #100e14 0%, #0a090c 100%);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--background) 100%);
   overflow: hidden;
 }
 @media (min-width: 640px) {
@@ -1089,8 +1073,8 @@ body {
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid var(--hairline);
-  background: #0c0b10;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  background: var(--surface);
+  box-shadow: 0 18px 50px rgb(var(--shadow) / var(--shadow-strength));
   text-decoration: none;
 }
 .wcar__img {
@@ -1112,8 +1096,8 @@ body {
   padding: 2.5rem 1rem 0.95rem;
   background: linear-gradient(
     to top,
-    rgba(7, 7, 10, 0.95) 12%,
-    rgba(7, 7, 10, 0.6) 52%,
+    rgb(var(--bg-rgb) / 0.95) 12%,
+    rgb(var(--bg-rgb) / 0.6) 52%,
     transparent
   );
 }
@@ -1123,7 +1107,7 @@ body {
   font-size: 0.85rem;
   font-weight: 600;
   line-height: 1.4;
-  color: #f2f2f6;
+  color: var(--foreground);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1136,7 +1120,7 @@ body {
   height: 30px;
   border-radius: 999px;
   border: 1px solid var(--hairline-strong);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--fg-rgb) / 0.08);
   backdrop-filter: blur(8px);
   color: var(--amber);
 }
@@ -1155,7 +1139,7 @@ body {
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22);
+  background: rgb(var(--fg-rgb) / 0.22);
   transition: width 0.4s var(--ease-out-expo), background 0.4s ease;
 }
 .wcar__dot[data-active="true"] {
@@ -1172,10 +1156,10 @@ body {
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: 0.72rem;
   letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.38);
+  color: rgb(var(--fg-rgb) / 0.38);
 }
 .wcar__count b {
-  color: #f2f2f6;
+  color: var(--foreground);
   font-weight: 700;
 }
 
@@ -1187,7 +1171,7 @@ body {
   gap: 0.45rem;
   margin-top: 0.6rem;
   font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgb(var(--fg-rgb) / 0.4);
   transition: opacity 0.4s ease;
 }
 .wcar__hint svg {
@@ -1235,15 +1219,15 @@ body {
   background:
     linear-gradient(
       to bottom,
-      rgba(7, 7, 10, 0.5) 0%,
-      rgba(7, 7, 10, 0.16) 34%,
+      rgb(var(--bg-rgb) / 0.5) 0%,
+      rgb(var(--bg-rgb) / 0.16) 34%,
       transparent 68%
     ),
     linear-gradient(
       to right,
-      rgba(7, 7, 10, 0.88) 0%,
-      rgba(7, 7, 10, 0.5) 34%,
-      rgba(7, 7, 10, 0.12) 58%,
+      rgb(var(--bg-rgb) / 0.88) 0%,
+      rgb(var(--bg-rgb) / 0.5) 34%,
+      rgb(var(--bg-rgb) / 0.12) 58%,
       transparent 74%
     );
 }
@@ -1252,15 +1236,15 @@ body {
   background:
     linear-gradient(
       to bottom,
-      rgba(7, 7, 10, 0.5) 0%,
-      rgba(7, 7, 10, 0.16) 34%,
+      rgb(var(--bg-rgb) / 0.5) 0%,
+      rgb(var(--bg-rgb) / 0.16) 34%,
       transparent 68%
     ),
     linear-gradient(
       to left,
-      rgba(7, 7, 10, 0.88) 0%,
-      rgba(7, 7, 10, 0.5) 34%,
-      rgba(7, 7, 10, 0.12) 58%,
+      rgb(var(--bg-rgb) / 0.88) 0%,
+      rgb(var(--bg-rgb) / 0.5) 34%,
+      rgb(var(--bg-rgb) / 0.12) 58%,
       transparent 74%
     );
 }
@@ -1268,9 +1252,17 @@ body {
 .works-hero__copy {
   z-index: 2;
 }
-.works-hero__copy h1,
+/* A text-shadow would paint over gradient-clipped heading glyphs and muddy
+   them, so the heading gets a drop-shadow filter instead; both are a halo in
+   the page colour that lifts the copy off the moving cards. */
+.works-hero__copy h1 {
+  filter: drop-shadow(0 2px 22px rgb(var(--bg-rgb) / 0.9));
+}
 .works-hero__copy p {
-  text-shadow: 0 2px 26px rgba(7, 7, 10, 0.85);
+  text-shadow: 0 1px 18px rgb(var(--bg-rgb) / 0.95);
+}
+[data-theme="light"] .works-hero__veil {
+  opacity: 0.85;
 }
 
 /* No rule between the parallax and the picker: the ambient backdrop carries
@@ -1281,6 +1273,13 @@ body {
 .footer-ridge {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 58%);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 58%);
+}
+/* The ridge is a glow on black — on paper it is redrawn as a faint graphite
+   sketch: inverted (black → white, light ridge → dark line), warmed slightly
+   and kept very quiet so the near-white field melts into the page. */
+[data-theme="light"] .footer-ridge {
+  filter: invert(1) sepia(0.25) contrast(1.15);
+  opacity: 0.32;
 }
 
 /* The 3D project marquee fades out at its own edges with a mask rather than an
@@ -1320,4 +1319,255 @@ body {
     #000 84%,
     transparent 100%
   );
+}
+
+/* flip directional arrows when the page is RTL (Persian) */
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* warm amber gradient text — the one accent used in headings */
+.accent-text {
+  background: linear-gradient(104deg, #ffc27a 0%, #ffa63d 42%, #ff7a3d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="light"] .accent-text {
+  background-image: linear-gradient(104deg, #f59a1b 0%, #ef7d0e 50%, #e25a0c 100%);
+}
+
+/* ---- Theme switching ---- */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: background-color 0.4s ease, border-color 0.4s ease,
+    color 0.4s ease, fill 0.4s ease, stroke 0.4s ease !important;
+}
+.theme-toggle svg {
+  position: absolute;
+  transition: transform 0.5s var(--ease-out-expo), opacity 0.3s ease;
+}
+.theme-toggle[data-dark="true"] .theme-toggle__sun,
+.theme-toggle[data-dark="false"] .theme-toggle__moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+/* ============================================================
+   SUBPAGE MOTION — /team, /works, /works/[slug]
+   Elements tagged data-rv start hidden (only when motion is welcome) and
+   GSAP plays them in; with reduced motion nothing is ever hidden.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-rv] {
+    opacity: 0;
+  }
+  [data-rv="word"] {
+    transform: translateY(125%);
+    opacity: 1;
+  }
+}
+
+/* masked line for word-by-word headline reveals */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.word-mask > span {
+  display: inline-block;
+}
+
+/* ---- /team roster ---- */
+.roster-card__index {
+  position: absolute;
+  top: 1rem;
+  inset-inline-end: 1.1rem;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgb(var(--fg-rgb) / 0.2);
+  transition: color 0.4s ease;
+}
+.roster-card:hover .roster-card__index {
+  color: var(--amber-ink);
+}
+.roster-card__portrait {
+  transition: transform 0.6s var(--ease-out-expo), box-shadow 0.6s ease,
+    border-color 0.4s ease;
+}
+.roster-card__portrait img {
+  transition: transform 0.8s var(--ease-out-expo), filter 0.6s ease;
+}
+.roster-card:hover .roster-card__portrait {
+  transform: rotate(-2deg) scale(1.03);
+  border-color: rgba(255, 166, 61, 0.45);
+  box-shadow: 0 14px 34px -10px rgb(var(--shadow) / var(--shadow-strength)),
+    0 0 0 4px rgba(255, 166, 61, 0.1);
+}
+[dir="rtl"] .roster-card:hover .roster-card__portrait {
+  transform: rotate(2deg) scale(1.03);
+}
+.roster-card:hover .roster-card__portrait img {
+  transform: scale(1.08);
+}
+/* an amber rule that draws itself under the name on hover */
+.roster-card__name {
+  background: linear-gradient(90deg, var(--amber), var(--amber)) no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  padding-bottom: 2px;
+  transition: background-size 0.5s var(--ease-out-expo);
+}
+[dir="rtl"] .roster-card__name {
+  background-position: 100% 100%;
+}
+.roster-card:hover .roster-card__name {
+  background-size: 100% 1px;
+}
+
+/* ---- /works picker cards ---- */
+.pick-card {
+  transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s ease,
+    border-color 0.4s ease;
+}
+.group\/product:hover .pick-card {
+  border-color: rgba(255, 166, 61, 0.4);
+  box-shadow: 0 24px 60px -20px rgb(var(--shadow) / var(--shadow-strength)),
+    0 0 0 1px rgba(255, 166, 61, 0.18);
+}
+.pick-card__cta svg {
+  transition: transform 0.4s var(--ease-out-expo);
+}
+.group\/product:hover .pick-card__cta svg {
+  transform: translate(3px, -3px);
+}
+
+/* ---- /works/[slug] ---- */
+.read-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 70;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #ffc27a, #ffa63d 50%, #ff7a3d);
+  pointer-events: none;
+}
+[dir="rtl"] .read-progress {
+  transform-origin: 100% 50%;
+}
+
+.feat-cell {
+  position: relative;
+  transition: background-color 0.4s ease;
+}
+.feat-cell::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--amber), transparent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+[dir="rtl"] .feat-cell::before {
+  background: linear-gradient(-90deg, var(--amber), transparent);
+  transform-origin: 100% 50%;
+}
+.feat-cell:hover {
+  background-color: var(--surface-2);
+}
+.feat-cell:hover::before {
+  transform: scaleX(1);
+}
+.feat-cell__num {
+  display: inline-block;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.feat-cell:hover .feat-cell__num {
+  transform: translateY(-3px);
+}
+
+.story-card {
+  transition: transform 0.45s var(--ease-out-expo), border-color 0.4s ease,
+    box-shadow 0.45s ease;
+}
+.story-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 166, 61, 0.3);
+  box-shadow: 0 20px 50px -24px rgb(var(--shadow) / var(--shadow-strength));
+}
+
+.detail-cta {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(245, 158, 11, 0.13), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(124, 92, 255, 0.08), transparent 50%),
+    rgb(var(--fg-rgb) / 0.025);
+}
+[data-theme="light"] .detail-cta {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(245, 158, 11, 0.14), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(124, 92, 255, 0.07), transparent 50%),
+    var(--surface);
+  box-shadow: 0 24px 60px -30px rgb(var(--shadow) / var(--shadow-strength));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roster-card__portrait,
+  .roster-card__portrait img,
+  .roster-card__name,
+  .pick-card,
+  .feat-cell::before,
+  .feat-cell__num,
+  .story-card {
+    transition: none;
+  }
+  .roster-card:hover .roster-card__portrait,
+  [dir="rtl"] .roster-card:hover .roster-card__portrait,
+  .roster-card:hover .roster-card__portrait img,
+  .story-card:hover,
+  .feat-cell:hover .feat-cell__num {
+    transform: none;
+  }
+  .read-progress {
+    display: none;
+  }
+}
+
+/* ---- logo: show the symbol that matches the theme ---- */
+.logo-mark__light {
+  display: none;
+}
+[data-theme="light"] .logo-mark__light {
+  display: block;
+}
+[data-theme="light"] .logo-mark__dark {
+  display: none;
+}
+/* on inverted surfaces the other symbol shows */
+.logo-mark--invert .logo-mark__dark {
+  display: none;
+}
+.logo-mark--invert .logo-mark__light {
+  display: block;
+}
+[data-theme="light"] .logo-mark--invert .logo-mark__dark {
+  display: block;
+}
+[data-theme="light"] .logo-mark--invert .logo-mark__light {
+  display: none;
+}
+
+/* ---- phones: a tighter vertical rhythm everywhere ---- */
+@media (max-width: 639px) {
+  .section {
+    padding-block: 3.5rem;
+  }
 }
