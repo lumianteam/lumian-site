@@ -4,7 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { portfolioProjects } from "@/data/portfolio";
+import { useProjects } from "@/data/ProjectsContext";
+import type { PortfolioProject } from "@/data/portfolio";
 import { useLang } from "@/i18n/LanguageProvider";
 import "./works.css";
 
@@ -70,12 +71,16 @@ const COPY = {
   },
 };
 
+const groupOf = (p: PortfolioProject) => p.group ?? GROUP[p.slug];
+const tintOf = (p: PortfolioProject) => p.tint ?? TINT[p.slug] ?? "#ffa63d";
+
 const ease = [0.22, 1, 0.36, 1] as const;
 const toFa = (s: string) => s.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
 
 export default function WorksIndex() {
   const { t, lang } = useLang();
   const c = COPY[lang];
+  const portfolioProjects = useProjects();
   const [filter, setFilter] = useState<Filter>("all");
   const [activeSlug, setActiveSlug] = useState(portfolioProjects[0].slug);
 
@@ -83,8 +88,8 @@ export default function WorksIndex() {
     () =>
       filter === "all"
         ? portfolioProjects
-        : portfolioProjects.filter((p) => GROUP[p.slug] === filter),
-    [filter],
+        : portfolioProjects.filter((p) => groupOf(p) === filter),
+    [filter, portfolioProjects],
   );
   // the active project is always one of the visible rows
   const active = list.find((p) => p.slug === activeSlug) ?? list[0];
@@ -93,7 +98,7 @@ export default function WorksIndex() {
   const count = (f: Filter) =>
     f === "all"
       ? portfolioProjects.length
-      : portfolioProjects.filter((p) => GROUP[p.slug] === f).length;
+      : portfolioProjects.filter((p) => groupOf(p) === f).length;
   const num = (n: number) => {
     const s = String(n).padStart(2, "0");
     return lang === "fa" ? toFa(s) : s;
@@ -219,7 +224,7 @@ export default function WorksIndex() {
                   data-slug={p.slug}
                   data-active={p.slug === active.slug}
                   className="wy__row"
-                  style={{ ["--tint" as string]: TINT[p.slug] ?? "#ffa63d" }}
+                  style={{ ["--tint" as string]: tintOf(p) }}
                   onMouseEnter={() => setActiveSlug(p.slug)}
                   onFocus={() => setActiveSlug(p.slug)}
                 >
@@ -264,10 +269,7 @@ export default function WorksIndex() {
         {/* the sticky screen */}
         <aside className="wy__stage" aria-hidden>
           <div className="wy__screen-wrap">
-            <span
-              className="wy__glow"
-              style={{ background: TINT[active.slug] ?? "#ffa63d" }}
-            />
+            <span className="wy__glow" style={{ background: tintOf(active) }} />
             <div className="wy__screen">
               <div className="wy__bar" dir="ltr">
                 <i />

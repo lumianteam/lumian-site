@@ -12,7 +12,7 @@ import {
 import { motion } from "framer-motion";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { useLang } from "@/i18n/LanguageProvider";
-import { portfolioProjects } from "@/data/portfolio";
+import { useProjects } from "@/data/ProjectsContext";
 import "./projects.css";
 
 /* ---------------------------------------------------------------------------
@@ -46,12 +46,6 @@ import "./projects.css";
 --------------------------------------------------------------------------- */
 
 const SHOWN = 4;
-const PROJECTS = portfolioProjects.slice(0, SHOWN);
-const MORE = portfolioProjects.slice(SHOWN); // teased on the end card
-const TOTAL = portfolioProjects.length;
-const N = PROJECTS.length + 1; // stops: the projects + the end card
-const END = N - 1;
-const LAST = Math.max(1, N - 1);
 const EPS = 0.04; // a node counts as reached a hair before the line touches it
 const FALLOFF = 1.25; // in cards: how far the focus glow reaches
 
@@ -113,10 +107,12 @@ function Arrow({ size = 15 }: { size?: number }) {
 
 function Counter({
   now,
+  total,
   lang,
   className = "",
 }: {
   now: number;
+  total: number;
   lang: "en" | "fa";
   className?: string;
 }) {
@@ -134,7 +130,7 @@ function Counter({
         </motion.span>
       </span>
       <span className="pr__count-sep">/</span>
-      <span>{pad(PROJECTS.length, lang)}</span>
+      <span>{pad(total, lang)}</span>
     </span>
   );
 }
@@ -184,6 +180,15 @@ export default function ProjectsRail() {
   const copy = COPY[lang];
   const rtl = lang === "fa";
 
+  // the rail's stops come from the CMS-backed project list
+  const all = useProjects();
+  const PROJECTS = all.slice(0, SHOWN);
+  const MORE = all.slice(SHOWN); // teased on the end card
+  const TOTAL = all.length;
+  const N = PROJECTS.length + 1; // stops: the projects + the end card
+  const END = N - 1;
+  const LAST = Math.max(1, N - 1);
+
   const rootRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -208,24 +213,30 @@ export default function ProjectsRail() {
 
   // progress → timeline + card focus (direct style writes, every frame) and
   // the reached index (React state; only re-renders when it changes)
-  const apply = useCallback((p: number) => {
-    const c = Math.min(1, Math.max(0, p));
-    const pos = c * LAST;
-    posRef.current = pos;
-    if (targetRef.current !== null && Math.abs(pos - targetRef.current) < EPS) {
-      targetRef.current = null;
-    }
-    lineRef.current?.style.setProperty("--p", c.toFixed(4));
-    if (fxRef.current) {
-      itemRefs.current.forEach((el, i) => {
-        if (!el) return;
-        const f = Math.max(0, 1 - Math.abs(pos - i) / FALLOFF);
-        el.style.setProperty("--f", f.toFixed(3));
-      });
-    }
-    setReached(Math.min(N - 1, Math.floor(pos + EPS)));
-    setAtStart(pos < EPS);
-  }, []);
+  const apply = useCallback(
+    (p: number) => {
+      const c = Math.min(1, Math.max(0, p));
+      const pos = c * LAST;
+      posRef.current = pos;
+      if (
+        targetRef.current !== null &&
+        Math.abs(pos - targetRef.current) < EPS
+      ) {
+        targetRef.current = null;
+      }
+      lineRef.current?.style.setProperty("--p", c.toFixed(4));
+      if (fxRef.current) {
+        itemRefs.current.forEach((el, i) => {
+          if (!el) return;
+          const f = Math.max(0, 1 - Math.abs(pos - i) / FALLOFF);
+          el.style.setProperty("--f", f.toFixed(3));
+        });
+      }
+      setReached(Math.min(N - 1, Math.floor(pos + EPS)));
+      setAtStart(pos < EPS);
+    },
+    [N, LAST],
+  );
 
   // debounced ScrollTrigger refresh. Image loads only refresh when the page
   // height actually moved (the covers sit in fixed-ratio frames, so they
@@ -361,7 +372,7 @@ export default function ProjectsRail() {
         el.style.removeProperty("--f");
       });
     };
-  }, [apply]);
+  }, [apply, LAST]);
 
   /* ---- swipe mode: the timeline follows the native scroll position ---- */
   useEffect(() => {
@@ -430,7 +441,7 @@ export default function ProjectsRail() {
         behavior: smooth ? "smooth" : "auto",
       });
     },
-    [rtl],
+    [rtl, N, LAST],
   );
 
   const prev = () =>
@@ -517,8 +528,12 @@ export default function ProjectsRail() {
                     <div className="pr__body">
                       <div className="pr__top">
                         <span className="pr__num" aria-hidden>
-                          <span className="pr__num-line">{pad(i + 1, lang)}</span>
-                          <span className="pr__num-amber">{pad(i + 1, lang)}</span>
+                          <span className="pr__num-line">
+                            {pad(i + 1, lang)}
+                          </span>
+                          <span className="pr__num-amber">
+                            {pad(i + 1, lang)}
+                          </span>
                         </span>
                         <div className="pr__heading">
                           <span className="pr__cat">{p.category[lang]}</span>
@@ -627,6 +642,7 @@ export default function ProjectsRail() {
           <div ref={timelineRef} className="pr__timeline">
             {/* desktop: the counter sits on the start of the wire … */}
             <Counter
+              total={PROJECTS.length}
               now={Math.min(reached + 1, PROJECTS.length)}
               lang={lang}
               className="pr__count--rail"
@@ -640,25 +656,27 @@ export default function ProjectsRail() {
                 <span className="pr__needle" />
                 <span className="pr__tip" />
               </span>
-              {[...PROJECTS.map((p) => p.name[lang]), allTitle].map((label, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  className={`pr__node${i === END ? " pr__node--end" : ""}`}
-                  data-on={i <= reached ? "true" : undefined}
-                  aria-current={i === reached ? "true" : undefined}
-                  aria-label={i === END ? label : `${copy.goTo} ${label}`}
-                  style={{
-                    ["--x" as string]: `${(i / LAST) * 100}%`,
-                    ["--i" as string]: i,
-                  }}
-                  onClick={() => goTo(i)}
-                >
-                  <span className="pr__node-label" aria-hidden>
-                    {i === END ? copy.allNode : pad(i + 1, lang)}
-                  </span>
-                </button>
-              ))}
+              {[...PROJECTS.map((p) => p.name[lang]), allTitle].map(
+                (label, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    className={`pr__node${i === END ? " pr__node--end" : ""}`}
+                    data-on={i <= reached ? "true" : undefined}
+                    aria-current={i === reached ? "true" : undefined}
+                    aria-label={i === END ? label : `${copy.goTo} ${label}`}
+                    style={{
+                      ["--x" as string]: `${(i / LAST) * 100}%`,
+                      ["--i" as string]: i,
+                    }}
+                    onClick={() => goTo(i)}
+                  >
+                    <span className="pr__node-label" aria-hidden>
+                      {i === END ? copy.allNode : pad(i + 1, lang)}
+                    </span>
+                  </button>
+                ),
+              )}
             </div>
             {/* … and the arrows on its end */}
             <div className="pr__arrows">
@@ -686,7 +704,11 @@ export default function ProjectsRail() {
           {/* phones: counter + current project, then the CTA */}
           <div className="pr__foot">
             <div className="pr__status">
-              <Counter now={Math.min(reached + 1, PROJECTS.length)} lang={lang} />
+              <Counter
+                total={PROJECTS.length}
+                now={Math.min(reached + 1, PROJECTS.length)}
+                lang={lang}
+              />
               <motion.span
                 key={`${reached === END ? "all" : current.slug}-${lang}`}
                 className="pr__now"

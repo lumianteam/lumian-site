@@ -869,3 +869,129 @@ html[lang="fa"] .cf__title {
     margin-top: 1.5rem;
   }
 }
+
+/* ---- the "request a call" form ---- */
+.cf__form {
+  margin-top: 2rem;
+  max-width: 30rem;
+}
+.cf__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.cf__field input {
+  width: 100%;
+  height: 3.1rem;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: rgb(var(--fg-rgb) / 0.035);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+html[dir="rtl"] .cf__field input[dir="ltr"]::placeholder {
+  direction: rtl;
+}
+html[dir="rtl"] .cf__field input[dir="ltr"]:placeholder-shown {
+  text-align: right;
+}
+.cf__field input::placeholder {
+  color: rgb(var(--fg-rgb) / 0.42);
+}
+.cf__field input:hover {
+  border-color: rgb(var(--fg-rgb) / 0.26);
+}
+.cf__field input:focus-visible {
+  border-color: rgba(255, 166, 61, 0.7);
+  background: rgba(255, 166, 61, 0.05);
+  box-shadow: 0 0 0 4px rgba(255, 166, 61, 0.12);
+}
+.cf__field input[aria-invalid="true"] {
+  border-color: #ef5a4c;
+}
+.cf__field input:disabled {
+  opacity: 0.6;
+}
+.cf__hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  left: -9999px;
+}
+.cf__err {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  color: #ef6b5e;
+}
+.cf__submit {
+  margin-top: 0.75rem;
+  border: 0;
+  cursor: pointer;
+}
+.cf__submit:disabled {
+  cursor: progress;
+  opacity: 0.8;
+  transform: none;
+}
+.cf__actions--alt {
+  margin-top: 1.1rem;
+}
+.cf__actions--alt .btn-ghost {
+  padding: 0.6rem 1.15rem;
+  font-size: 0.84rem;
+}
+.cf__done {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  margin-top: 2rem;
+  max-width: 30rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 166, 61, 0.35);
+  background: rgba(255, 166, 61, 0.07);
+}
+.cf__done b {
+  display: block;
+  font-size: 1rem;
+}
+.cf__done p {
+  margin-top: 0.25rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.cf__done-check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--amber, #ffa63d);
+  color: #120d06;
+}
+.cf__again {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--amber-ink);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 520px) {
+  .cf__fields {
+    grid-template-columns: 1fr;
+  }
+  .cf__submit {
+    width: 100%;
+  }
+}

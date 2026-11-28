@@ -5,23 +5,25 @@ import ResizableNavbar from "@/components/nav/ResizableNavbar";
 import SiteFooter from "@/components/layout/SiteFooter";
 import ProjectDetail from "@/components/work/ProjectDetail";
 import AmbientBackground from "@/components/ui/AmbientBackground";
-import { getPortfolioProject, portfolioProjects } from "@/data/portfolio";
+import { ProjectsProvider } from "@/data/ProjectsContext";
+import { fetchProject, fetchProjects } from "@/lib/api";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export const dynamicParams = false;
+// projects added in the admin panel after the build render on demand
+export const dynamicParams = true;
 
-export function generateStaticParams() {
-  return portfolioProjects.map((project) => ({ slug: project.slug }));
+export async function generateStaticParams() {
+  return (await fetchProjects()).map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getPortfolioProject(slug);
+  const project = await fetchProject(slug);
 
   if (!project) return {};
 
@@ -37,22 +39,25 @@ export async function generateMetadata({
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = getPortfolioProject(slug);
+  const project = await fetchProject(slug);
 
   if (!project) notFound();
+  const projects = await fetchProjects();
 
   return (
     <LanguageProvider>
-      <div className="relative min-h-screen bg-background text-foreground">
-        <AmbientBackground />
-        <ResizableNavbar />
-        <div className="relative z-[2]">
-          <ProjectDetail project={project} />
+      <ProjectsProvider projects={projects}>
+        <div className="relative min-h-screen bg-background text-foreground">
+          <AmbientBackground />
+          <ResizableNavbar />
+          <div className="relative z-[2]">
+            <ProjectDetail project={project} />
+          </div>
+          <div className="relative z-[2]">
+            <SiteFooter />
+          </div>
         </div>
-        <div className="relative z-[2]">
-          <SiteFooter />
-        </div>
-      </div>
+      </ProjectsProvider>
     </LanguageProvider>
   );
 }

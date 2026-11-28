@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useLang } from "@/i18n/LanguageProvider";
 import "./flow.css";
@@ -32,6 +38,19 @@ const COPY = {
     toDo: "To do",
     live: "Your site goes live",
     liveSub: "Launch & support included",
+    form: {
+      name: "Your name",
+      phone: "Phone number",
+      send: "Request a call",
+      sending: "Sending…",
+      errName: "Please enter your name.",
+      errPhone: "Please enter a valid phone number.",
+      errServer: "Something went wrong. Please try again or email us.",
+      errRate: "Too many attempts. Please try again in a few minutes.",
+      doneTitle: (n: string) => `Thanks, ${n}!`,
+      doneBody: "We've got your request and will call you shortly.",
+      again: "Send another request",
+    },
   },
   fa: {
     notifTitle: "درخواست پروژه جدید",
@@ -47,6 +66,19 @@ const COPY = {
     toDo: "در صف",
     live: "سایت شما آنلاین می‌شود",
     liveSub: "انتشار و پشتیبانی همراهش",
+    form: {
+      name: "نام شما",
+      phone: "شماره تماس",
+      send: "درخواست تماس",
+      sending: "در حال ارسال…",
+      errName: "لطفاً نام خود را وارد کنید.",
+      errPhone: "لطفاً یک شماره تماس معتبر وارد کنید.",
+      errServer: "مشکلی پیش آمد. دوباره تلاش کنید یا به ما ایمیل بزنید.",
+      errRate: "تعداد درخواست‌ها زیاد بود. چند دقیقه دیگر دوباره تلاش کنید.",
+      doneTitle: (n: string) => `ممنون ${n}!`,
+      doneBody: "درخواست شما ثبت شد و به‌زودی با شما تماس می‌گیریم.",
+      again: "ثبت درخواست دیگر",
+    },
   },
 } as const;
 
@@ -54,6 +86,186 @@ type Wire = { d: string; a: [number, number]; b: [number, number] };
 type Geom = { w: number; h: number; wires: Wire[] };
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
+
+/** Persian / Arabic digits → ASCII, so "۰۹۱۲…" validates and is stored plainly. */
+const toAscii = (s: string) =>
+  s
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+
+const phoneOk = (raw: string) => {
+  const digits = toAscii(raw).replace(/\D/g, "");
+  if (digits.length < 8 || digits.length > 15) return false;
+  if (digits.startsWith("09") && !raw.trim().startsWith("+")) {
+    return digits.length === 11;
+  }
+  return true;
+};
+
+type FormState =
+  | { kind: "idle" }
+  | { kind: "sending" }
+  | { kind: "error"; field?: "name" | "phone"; msg: string }
+  | { kind: "done"; name: string };
+
+function ContactForm({ lang }: { lang: "en" | "fa" }) {
+  const f = COPY[lang].form;
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [hp, setHp] = useState(""); // honeypot
+  const [state, setState] = useState<FormState>({ kind: "idle" });
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    const n = name.trim();
+    if (n.length < 2) {
+      setState({ kind: "error", field: "name", msg: f.errName });
+      return;
+    }
+    if (!phoneOk(phone)) {
+      setState({ kind: "error", field: "phone", msg: f.errPhone });
+      return;
+    }
+    setState({ kind: "sending" });
+    try {
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: n,
+          phone: toAscii(phone),
+          lang,
+          source: "contact",
+          website: hp,
+        }),
+      });
+      if (res.status === 429) {
+        setState({ kind: "error", msg: f.errRate });
+        return;
+      }
+      if (res.status === 422) {
+        setState({ kind: "error", field: "phone", msg: f.errPhone });
+        return;
+      }
+      if (!res.ok) throw new Error(String(res.status));
+      setState({ kind: "done", name: n.split(" ")[0] });
+      setName("");
+      setPhone("");
+    } catch {
+      setState({ kind: "error", msg: f.errServer });
+    }
+  };
+
+  if (state.kind === "done") {
+    return (
+      <div className="cf__done" role="status">
+        <span className="cf__done-check" aria-hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path
+              d="m5 12.5 4.5 4.5L19 7.5"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
+        <div className="min-w-0">
+          <b>{f.doneTitle(state.name)}</b>
+          <p>{f.doneBody}</p>
+          <button
+            type="button"
+            className="cf__again"
+            onClick={() => setState({ kind: "idle" })}
+          >
+            {f.again}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const err = state.kind === "error" ? state : null;
+  const sending = state.kind === "sending";
+
+  return (
+    <form className="cf__form" onSubmit={submit} noValidate>
+      <div className="cf__fields">
+        <label className="cf__field">
+          <span className="sr-only">{f.name}</span>
+          <input
+            type="text"
+            name="name"
+            autoComplete="name"
+            placeholder={f.name}
+            value={name}
+            maxLength={120}
+            onChange={(e) => setName(e.target.value)}
+            aria-invalid={err?.field === "name" || undefined}
+            disabled={sending}
+          />
+        </label>
+        <label className="cf__field">
+          <span className="sr-only">{f.phone}</span>
+          <input
+            type="tel"
+            name="phone"
+            inputMode="tel"
+            autoComplete="tel"
+            dir="ltr"
+            placeholder={f.phone}
+            value={phone}
+            maxLength={32}
+            onChange={(e) => setPhone(e.target.value)}
+            aria-invalid={err?.field === "phone" || undefined}
+            disabled={sending}
+          />
+        </label>
+        {/* bots fill every field; people never see this one */}
+        <input
+          className="cf__hp"
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden
+          value={hp}
+          onChange={(e) => setHp(e.target.value)}
+        />
+      </div>
+      {err && (
+        <p className="cf__err" role="alert">
+          {err.msg}
+        </p>
+      )}
+      <button
+        type="submit"
+        className="btn-primary cf__submit"
+        disabled={sending}
+      >
+        {sending ? f.sending : f.send}
+        {!sending && (
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden
+            className="rtl-flip"
+          >
+            <path
+              d="M5 12h14m0 0-6-6m6 6-6 6"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        )}
+      </button>
+    </form>
+  );
+}
 
 export default function CTAFlow() {
   const { t, lang } = useLang();
@@ -256,26 +468,9 @@ export default function CTAFlow() {
               {t.cta.body}
             </p>
 
-            <div className="cf__actions">
-              <a href={`mailto:${EMAIL}`} className="btn-primary">
-                {t.cta.primary}
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden
-                  className="rtl-flip"
-                >
-                  <path
-                    d="M5 12h14m0 0-6-6m6 6-6 6"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </a>
+            <ContactForm lang={lang} />
+
+            <div className="cf__actions cf__actions--alt">
               <a
                 href={LINKEDIN}
                 target="_blank"

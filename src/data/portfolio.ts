@@ -25,6 +25,9 @@ export type PortfolioProject = {
   }>;
   cover: PortfolioImage;
   gallery: PortfolioImage[];
+  /** set on projects that come from the backend */
+  group?: "platforms" | "commerce" | "bots";
+  tint?: string;
 };
 
 const lawyerPlatform: PortfolioProject = {

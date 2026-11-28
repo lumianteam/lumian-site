@@ -5,11 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useLang } from "@/i18n/LanguageProvider";
-import {
-  portfolioProjects,
-  type PortfolioImage,
-  type PortfolioProject,
-} from "@/data/portfolio";
+import { useProjects } from "@/data/ProjectsContext";
+import { type PortfolioImage, type PortfolioProject } from "@/data/portfolio";
 import "./detail.css";
 
 /* ---------------------------------------------------------------------------
@@ -103,13 +100,14 @@ export default function ProjectDetail({
     return lang === "fa" ? toFa(s) : s;
   };
 
+  const portfolioProjects = useProjects();
   const total = portfolioProjects.length;
   const index = Math.max(
     0,
     portfolioProjects.findIndex((p) => p.slug === project.slug),
   );
   const next = portfolioProjects[(index + 1) % total];
-  const tint = TINT[project.slug] ?? "#ffa63d";
+  const tint = project.tint ?? TINT[project.slug] ?? "#ffa63d";
 
   const root = useRef<HTMLElement>(null);
   const [step, setStep] = useState(-1);
@@ -473,7 +471,7 @@ export default function ProjectDetail({
           href={`/works/${next.slug}`}
           className="pd-next"
           data-reveal
-          style={vars({ "--next": TINT[next.slug] ?? "#ffa63d" })}
+          style={vars({ "--next": next.tint ?? TINT[next.slug] ?? "#ffa63d" })}
         >
           <span className="pd-next__glow" aria-hidden />
           <div className="pd-next__text">

@@ -14,36 +14,44 @@ import TeamLines from "@/components/sections/TeamLines";
 import CTAFlow from "@/components/sections/CTAFlow";
 import SideRails from "@/components/sections/SideRails";
 import SiteFooter from "@/components/layout/SiteFooter";
+import { ProjectsProvider } from "@/data/ProjectsContext";
+import type { PortfolioProject } from "@/data/portfolio";
 import "./landing.css";
 
-export default function LandingPage() {
+export default function LandingPage({
+  projects,
+}: {
+  projects?: PortfolioProject[];
+}) {
   return (
     <LanguageProvider>
-      <MotionConfig reducedMotion="user">
-        <div className="landing">
-          {/* calm backdrop: theme colour, a warm glow up top, a faint dot grid */}
-          <AmbientBackground />
+      <ProjectsProvider projects={projects}>
+        <MotionConfig reducedMotion="user">
+          <div className="landing">
+            {/* calm backdrop: theme colour, a warm glow up top, a faint dot grid */}
+            <AmbientBackground />
 
-          <ResizableNavbar />
+            <ResizableNavbar />
 
-          <main className="landing__main">
-            <HomeHero />
-            <StatsStrip />
-            {/* below the hero, thin rails run down both page edges and draw
+            <main className="landing__main">
+              <HomeHero />
+              <StatsStrip />
+              {/* below the hero, thin rails run down both page edges and draw
                 themselves in as you scroll */}
-            <SideRails>
-              <EverythingSection />
-              <AudienceTabs />
-              <TechStack />
-              <ProjectsRail />
-              <TeamLines />
-              <CTAFlow />
-            </SideRails>
-          </main>
+              <SideRails>
+                <EverythingSection />
+                <AudienceTabs />
+                <TechStack />
+                <ProjectsRail />
+                <TeamLines />
+                <CTAFlow />
+              </SideRails>
+            </main>
 
-          <SiteFooter />
-        </div>
-      </MotionConfig>
+            <SiteFooter />
+          </div>
+        </MotionConfig>
+      </ProjectsProvider>
     </LanguageProvider>
   );
 }
