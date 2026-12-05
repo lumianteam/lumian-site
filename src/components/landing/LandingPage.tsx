@@ -1,11 +1,11 @@
 "use client";
 
 import { MotionConfig } from "framer-motion";
-import { LanguageProvider } from "@/i18n/LanguageProvider";
+import { LanguageProvider, useLang } from "@/i18n/LanguageProvider";
+import FaLanding from "@/components/fa/FaLanding";
 import ResizableNavbar from "@/components/nav/ResizableNavbar";
 import AmbientBackground from "@/components/ui/AmbientBackground";
 import HomeHero from "@/components/home/HomeHero";
-import StatsStrip from "@/components/sections/StatsStrip";
 import EverythingSection from "@/components/sections/EverythingSection";
 import AudienceTabs from "@/components/home/AudienceTabs";
 import TechStack from "@/components/sections/TechStack";
@@ -20,6 +20,21 @@ export default function LandingPage() {
   return (
     <LanguageProvider>
       <MotionConfig reducedMotion="user">
+        <LandingSwitch />
+      </MotionConfig>
+    </LanguageProvider>
+  );
+}
+
+/** فارسی gets its own layout; English keeps the original one. */
+function LandingSwitch() {
+  const { lang } = useLang();
+  if (lang === "fa") return <FaLanding />;
+  return <EnglishLanding />;
+}
+
+function EnglishLanding() {
+  return (
         <div className="landing">
           {/* calm backdrop: theme colour, a warm glow up top, a faint dot grid */}
           <AmbientBackground />
@@ -28,7 +43,6 @@ export default function LandingPage() {
 
           <main className="landing__main">
             <HomeHero />
-            <StatsStrip />
             {/* below the hero, thin rails run down both page edges and draw
                 themselves in as you scroll */}
             <SideRails>
@@ -43,7 +57,5 @@ export default function LandingPage() {
 
           <SiteFooter />
         </div>
-      </MotionConfig>
-    </LanguageProvider>
   );
 }

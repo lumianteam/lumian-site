@@ -17,6 +17,23 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+// Maneli — hand-lettered Persian script for the display titles
+const maneli = localFont({
+  src: "../fonts/Maneli.ttf",
+  weight: "400",
+  variable: "--font-script",
+  display: "swap",
+});
+
+// tall condensed caps for the big English words on the service cards
+// (Bebas Neue, OFL — bundled locally too)
+const bebas = localFont({
+  src: "../fonts/BebasNeue-latin.woff2",
+  weight: "400",
+  variable: "--font-condensed",
+  display: "swap",
+});
+
 // IRANSansX (variable) — the Persian face, applied when the site is in فارسی.
 const iranSans = localFont({
   src: "../fonts/IRANSansXV.woff2",
@@ -25,7 +42,7 @@ const iranSans = localFont({
   display: "swap",
 });
 
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("lumian-lang")==="fa"){var d=document.documentElement;d.lang="fa";d.dir="rtl";d.dataset.lang="fa";d.setAttribute("data-theme","light")}}catch(e){}})()`;
 
 export const metadata: Metadata = {
   title: "sudo studio — Web Design & Development",
@@ -46,7 +63,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="dark"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${iranSans.variable}`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${iranSans.variable} ${maneli.variable} ${bebas.variable}`}
       suppressHydrationWarning
     >
       <head>

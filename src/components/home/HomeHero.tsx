@@ -20,8 +20,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 /**
  * The home hero, composed like mosey.com: headline top-left, a short pitch
  * top-right, and a live "scene" in between that cycles through three stories
- * — your team → our stack → what we build — with a stage pill and tabs at the
- * bottom. Every line in it draws itself in; nothing pops.
+ * — your team → our stack → what we build — with a stage pill at the bottom. Every line in it draws itself in; nothing pops.
  */
 export default function HomeHero() {
   const { t, lang } = useLang();
@@ -136,7 +135,7 @@ export default function HomeHero() {
             </AnimatePresence>
           </div>
 
-          {/* ---------------- stage pill + tabs ---------------- */}
+          {/* ---------------- stage pill ---------------- */}
           <div className="hx__bottom">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -152,30 +151,6 @@ export default function HomeHero() {
               </motion.div>
             </AnimatePresence>
 
-            <motion.div className="hx__tabs" role="tablist" {...rise(0.5)}>
-              {h.tabs.map((label, i) => (
-                <button
-                  key={label}
-                  type="button"
-                  role="tab"
-                  aria-selected={i === stage}
-                  className="hx__tab"
-                  onClick={() => setStage(i)}
-                >
-                  {label}
-                  {i === stage && <span className="hx__spin" aria-hidden />}
-                  <span className="hx__tab-track" aria-hidden>
-                    {i === stage && (
-                      <span
-                        key={stage}
-                        className="hx__tab-fill"
-                        style={{ animationDuration: `${STAGE_MS}ms` }}
-                      />
-                    )}
-                  </span>
-                </button>
-              ))}
-            </motion.div>
           </div>
         </div>
       </div>

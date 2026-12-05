@@ -4,8 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLang } from "@/i18n/LanguageProvider";
 import LogoMark from "@/components/ui/LogoMark";
+import FaFooter from "@/components/fa/FaFooter";
 
 export default function SiteFooter() {
+  const { lang } = useLang();
+  return lang === "fa" ? <FaFooter /> : <EnFooter />;
+}
+
+function EnFooter() {
   const { t } = useLang();
   const f = t.footer;
 
@@ -122,7 +128,7 @@ export default function SiteFooter() {
 
 // eNamad trust seal — the exact markup eNamad issued, injected verbatim so
 // nothing (React attribute handling, next/image, styling) alters it.
-const ENAMAD_HTML = `<a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=8624965&Code=toFSFeiT52qtICSdRUTKX9dLc0yvYn4a'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=8624965&Code=toFSFeiT52qtICSdRUTKX9dLc0yvYn4a' alt='' style='cursor:pointer' code='toFSFeiT52qtICSdRUTKX9dLc0yvYn4a'></a>`;
+export const ENAMAD_HTML = `<a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=8624965&Code=toFSFeiT52qtICSdRUTKX9dLc0yvYn4a'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=8624965&Code=toFSFeiT52qtICSdRUTKX9dLc0yvYn4a' alt='' style='cursor:pointer' code='toFSFeiT52qtICSdRUTKX9dLc0yvYn4a'></a>`;
 
 function EnamadSeal() {
   return (

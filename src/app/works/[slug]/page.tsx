@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
-import ResizableNavbar from "@/components/nav/ResizableNavbar";
-import SiteFooter from "@/components/layout/SiteFooter";
-import ProjectDetail from "@/components/work/ProjectDetail";
-import AmbientBackground from "@/components/ui/AmbientBackground";
+import ProjectView from "@/components/work/ProjectView";
 import { getPortfolioProject, portfolioProjects } from "@/data/portfolio";
 
 type ProjectPageProps = {
@@ -43,16 +40,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <LanguageProvider>
-      <div className="relative min-h-screen bg-background text-foreground">
-        <AmbientBackground />
-        <ResizableNavbar />
-        <div className="relative z-[2]">
-          <ProjectDetail project={project} />
-        </div>
-        <div className="relative z-[2]">
-          <SiteFooter />
-        </div>
-      </div>
+      <ProjectView project={project} />
     </LanguageProvider>
   );
 }

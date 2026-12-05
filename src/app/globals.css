@@ -1634,3 +1634,16 @@ html.theme-switching *::after {
 [data-theme="light"] .eyebrow-pill__dot {
   background: #f08a12;
 }
+
+/* Persian visitors: keep the page hidden until the stored language has been
+   applied, so the English layout never flashes first. The animation is a
+   safety net that reveals the page anyway if scripts never run. */
+html[data-lang="fa"]:not([data-lang-ready]) body {
+  opacity: 0;
+  animation: lang-reveal 0s linear 1.5s forwards;
+}
+@keyframes lang-reveal {
+  to {
+    opacity: 1;
+  }
+}

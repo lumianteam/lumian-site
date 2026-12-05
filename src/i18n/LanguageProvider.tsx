@@ -17,19 +17,40 @@ const STORAGE_KEY = "lumian-lang"; // kept so returning visitors keep their lang
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
+  const [ready, setReady] = useState(false);
 
   // hydrate from storage on mount (avoids SSR mismatch — starts "en" both sides)
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY) as Lang | null;
     if (saved === "en" || saved === "fa") setLangState(saved);
+    setReady(true);
   }, []);
 
-  // reflect language on <html> for RTL + font + a11y
+  // reflect language on <html> for RTL + font + a11y. Waits for the stored
+  // language, so a Persian visitor never sees the English layout flash by
+  // (the inline script in layout.tsx keeps the page hidden until then).
   useEffect(() => {
+    if (!ready) return;
     const el = document.documentElement;
     el.lang = lang;
     el.dir = lang === "fa" ? "rtl" : "ltr";
-  }, [lang]);
+    el.dataset.lang = lang;
+    // the Persian design is light-only; English goes back to the saved theme
+    if (lang === "fa") {
+      el.setAttribute("data-theme", "light");
+    } else {
+      const saved = window.localStorage.getItem("theme");
+      el.setAttribute(
+        "data-theme",
+        saved === "light" || saved === "dark"
+          ? saved
+          : matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark",
+      );
+    }
+    el.setAttribute("data-lang-ready", "");
+  }, [lang, ready]);
 
   const setLang = useCallback((l: Lang) => {
     setLangState(l);

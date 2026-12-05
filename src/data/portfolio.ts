@@ -147,7 +147,7 @@ const salamatab: PortfolioProject = {
   slug: "salamatab",
   name: {
     en: "Salamatab",
-    fa: "سلامتطب",
+    fa: "سلامطب",
   },
   category: {
     en: "HealthTech · Clinic Management",
@@ -159,7 +159,7 @@ const salamatab: PortfolioProject = {
   },
   overview: {
     en: "Salamatab brings the daily operations of a clinic into one clear dashboard. The team can review appointments, coordinate employees, maintain patient records, and follow the clinic's activity without switching between disconnected tools.",
-    fa: "سلامتطب فعالیت‌های روزمره مطب را در یک داشبورد روشن و یکپارچه جمع می‌کند. تیم مطب می‌تواند نوبت‌ها را بررسی کند، برنامه کارکنان را هماهنگ سازد، پرونده بیماران را نگه دارد و روند فعالیت مطب را بدون جابه‌جایی میان ابزارهای پراکنده دنبال کند.",
+    fa: "سلامطب فعالیت‌های روزمره مطب را در یک داشبورد روشن و یکپارچه جمع می‌کند. تیم مطب می‌تواند نوبت‌ها را بررسی کند، برنامه کارکنان را هماهنگ سازد، پرونده بیماران را نگه دارد و روند فعالیت مطب را بدون جابه‌جایی میان ابزارهای پراکنده دنبال کند.",
   },
   challenge: {
     en: "Clinic information is often split between paper notes, phone calls, spreadsheets, and separate calendars. This makes coordinating appointments and staff unnecessarily slow and error-prone.",
@@ -225,7 +225,7 @@ const salamatab: PortfolioProject = {
     height: 1024,
     alt: {
       en: "Salamatab clinic management platform poster",
-      fa: "پوستر سامانه مدیریت مطب سلامتطب",
+      fa: "پوستر سامانه مدیریت مطب سلامطب",
     },
   },
   gallery: [],

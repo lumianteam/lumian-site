@@ -62,7 +62,7 @@ export default function ResizableNavbar() {
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const { t } = useLang();
+  const { t, lang } = useLang(); // Persian is light-only: no theme toggle there
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 80);
@@ -88,7 +88,7 @@ export default function ResizableNavbar() {
         <Logo />
         <NavLinks />
         <div className="flex items-center gap-3">
-          <ThemeToggle />
+          {lang === "en" && <ThemeToggle />}
           <LanguageSwitcher />
           <CTAButton />
         </div>
@@ -105,7 +105,7 @@ export default function ResizableNavbar() {
       >
         <Logo />
         <div className="flex items-center gap-2">
-          <ThemeToggle />
+          {lang === "en" && <ThemeToggle />}
           <LanguageSwitcher />
           <button
             aria-label="Toggle menu"
