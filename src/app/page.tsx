@@ -1,5 +1,5 @@
-import LandingPage from "@/components/landing/LandingPage";
+import RedesignHome from "@/components/redesign/RedesignHome";
 
 export default function Page() {
-  return <LandingPage />;
+  return <RedesignHome />;
 }

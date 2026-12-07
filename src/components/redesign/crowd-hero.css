@@ -1,0 +1,655 @@
+/* sudo studio — crowd hero (redesign). Everything is scoped under .sh;
+   light by default, dark under html[data-theme="dark"]. */
+.sh {
+  --base: #e8f7f4;
+  --mint: #b3e8e4;
+  --teal: #3ecfc4;
+  --ac: 17, 158, 148; /* accent for beams, marks and emphasis */
+  --accent: rgb(var(--ac));
+  --ink: #141a19;
+  --ink2: #34403e;
+  --muted: #5b6a68;
+  --panel: #fff;
+  --line: rgba(20, 26, 25, 0.09);
+  --soft: rgba(255, 255, 255, 0.78);
+  --shadow: 20, 40, 38;
+  position: relative;
+  width: 100%;
+  height: max(100svh, 540px);
+  overflow: hidden;
+  background: var(--base);
+  color: var(--ink);
+  font-family: var(--font-fa), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s, color 0.4s;
+}
+.sh[lang="en"] {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+html[data-theme="dark"] .sh {
+  --base: #061110;
+  --mint: rgba(62, 207, 196, 0.3);
+  --ac: 62, 207, 196;
+  --ink: #eefaf8;
+  --ink2: #c3d4d2;
+  --muted: #8ba19e;
+  --panel: #0f1e1d;
+  --line: rgba(255, 255, 255, 0.1);
+  --soft: rgba(255, 255, 255, 0.05);
+  --shadow: 0, 0, 0;
+}
+/* wait for the stored language before showing anything (no fa→en flash) */
+html:not([data-lang-ready]) .sh {
+  visibility: hidden;
+}
+.sh,
+.sh * {
+  box-sizing: border-box;
+}
+.sh a {
+  color: inherit;
+  text-decoration: none;
+}
+.sh button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ---------- background ---------- */
+.sh .bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.sh .bg i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+  will-change: transform;
+}
+.sh .b1 { left: -14%; top: 46%; width: 58%; height: 84%; background: #b3e8e4; animation: sh-d1 24s ease-in-out infinite alternate; }
+.sh .b2 { left: 26%; top: 60%; width: 50%; height: 70%; background: var(--teal); opacity: 0.16; animation: sh-d2 28s ease-in-out infinite alternate; }
+.sh .b3 { right: -16%; top: 40%; width: 56%; height: 88%; background: #cdeff0; animation: sh-d3 26s ease-in-out infinite alternate; }
+.sh .dome {
+  position: absolute;
+  left: -28%;
+  right: -28%;
+  top: -54%;
+  height: 112%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff 62%, rgba(255, 255, 255, 0.85) 78%, rgba(255, 255, 255, 0) 100%);
+}
+.sh .grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image: radial-gradient(rgba(var(--ac), 0.2) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, #000 30%, transparent 75%);
+}
+html[data-theme="dark"] .sh .b1 { background: #0d4a45; opacity: 0.35; }
+html[data-theme="dark"] .sh .b2 { opacity: 0.12; }
+html[data-theme="dark"] .sh .b3 { background: #12324a; opacity: 0.35; }
+html[data-theme="dark"] .sh .dome {
+  top: -70%;
+  background: radial-gradient(closest-side, rgba(62, 207, 196, 0.16), rgba(62, 207, 196, 0.05) 60%, transparent 100%);
+}
+html[data-theme="dark"] .sh .grid { opacity: 0.35; }
+@keyframes sh-d1 { to { transform: translate(9%, -7%) scale(1.08); } }
+@keyframes sh-d2 { to { transform: translate(-8%, -5%) scale(1.1); } }
+@keyframes sh-d3 { to { transform: translate(-7%, 6%) scale(1.06); } }
+
+.sh .fx {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- nav ---------- */
+.sh .nav {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+}
+.sh .nav .in {
+  max-width: 1240px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+}
+.sh .brand {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  direction: ltr;
+}
+.sh .brand img {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+.sh .brand .logo-d,
+html[data-theme="dark"] .sh .brand .logo-l { display: none; }
+html[data-theme="dark"] .sh .brand .logo-d { display: block; }
+.sh .links {
+  display: flex;
+  gap: 30px;
+  font-size: 14.5px;
+  color: var(--ink2);
+}
+.sh .links a {
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+.sh .links a:hover { opacity: 1; }
+.sh .acts {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sh .lang {
+  display: inline-flex;
+  height: 36px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.sh .lang button {
+  min-width: 34px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: background 0.2s, color 0.2s;
+}
+.sh .lang button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--base);
+}
+.sh .mode {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: background 0.2s, transform 0.3s;
+}
+.sh .mode:hover { transform: rotate(-12deg); }
+.sh .mode svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sh :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- buttons ---------- */
+.sh .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.3s;
+}
+.sh .btn:hover { background: var(--panel); }
+.sh .btn.pri {
+  border-color: transparent;
+  background: #141a19;
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 26px -12px rgba(20, 26, 25, 0.7);
+}
+.sh .btn.pri:hover {
+  background: #000;
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 0 4px rgba(62, 207, 196, 0.35), 0 16px 30px -12px rgba(20, 26, 25, 0.7);
+}
+html[data-theme="dark"] .sh .btn.pri {
+  background: linear-gradient(180deg, #5fe0d6, #2fb8ad);
+  color: #04201e;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 0 1px rgba(62, 207, 196, 0.5), 0 14px 34px -10px rgba(62, 207, 196, 0.55);
+}
+html[data-theme="dark"] .sh .btn.pri:hover {
+  background: linear-gradient(180deg, #74e8df, #3ecfc4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 0 4px rgba(62, 207, 196, 0.25), 0 18px 40px -10px rgba(62, 207, 196, 0.65);
+}
+.sh .btn .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--teal);
+}
+html[data-theme="dark"] .sh .btn.pri .dot { background: #04201e; }
+
+/* ---------- copy ---------- */
+.sh .hero {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  top: clamp(76px, 13vh, 150px);
+  padding: 0 20px;
+  text-align: center;
+}
+.sh .kick {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  padding: 0 13px 0 11px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid rgba(var(--ac), 0.22);
+  font: 500 12.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--ink2);
+  direction: ltr;
+}
+.sh .kick b {
+  color: var(--accent);
+  font-weight: 600;
+}
+.sh .kick i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 4px rgba(62, 207, 196, 0.25);
+}
+.sh h1 {
+  margin: clamp(10px, 2vh, 18px) 0 0;
+  font-size: clamp(28px, min(4.3vw, 6.4vh), 58px);
+  line-height: 1.36;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.sh[lang="en"] h1 {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.sh h1 .w { display: inline-block; }
+.sh h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+.sh .ph {
+  position: relative;
+  z-index: 0;
+  white-space: nowrap;
+}
+.sh .ph::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.06em;
+  right: -0.06em;
+  bottom: 0.1em;
+  height: 0.3em;
+  border-radius: 0.08em;
+  background: var(--mint);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  opacity: 0;
+}
+.sh[dir="rtl"] .ph::after { transform-origin: 100% 50%; }
+/* dark: a glowing underline instead of a marker */
+html[data-theme="dark"] .sh .ph::after {
+  bottom: -0.04em;
+  height: 0.08em;
+  border-radius: 1em;
+  background: linear-gradient(90deg, #7de9ff, #3ecfc4, #2fb8ad);
+  box-shadow: 0 0 18px rgba(62, 207, 196, 0.6);
+}
+.sh .ph.hit::after { animation: sh-mark 1.8s cubic-bezier(0.5, 0, 0.2, 1); }
+.sh .ph.lit::after {
+  transform: none;
+  opacity: 1;
+}
+@keyframes sh-mark {
+  0% { transform: scaleX(0); opacity: 1; }
+  28% { transform: scaleX(1); opacity: 1; }
+  76% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+.sh .lead {
+  max-width: 600px;
+  margin: clamp(6px, 1.6vh, 14px) auto 0;
+  font-size: clamp(15px, 2.4vh, 16.5px);
+  line-height: 1.95;
+  color: var(--muted);
+  text-wrap: balance;
+}
+.sh[lang="en"] .lead { line-height: 1.65; }
+.sh .lead code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font: 600 0.92em ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--ink);
+  background: rgba(62, 207, 196, 0.18);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+.sh .ctas {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(14px, 3vh, 26px);
+}
+.sh .ctas .btn {
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 14px;
+  font-size: 15.5px;
+}
+
+/* ---------- the box (beacon) + the command line beside it ---------- */
+.sh .beacon {
+  position: relative;
+  flex: none;
+  width: 58px;
+  height: 58px;
+  margin: 0 4px;
+}
+.sh .btile {
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.55), 0 0 0 7px rgba(var(--ac), 0.2), 0 18px 34px -12px rgba(var(--ac), 0.6);
+}
+html[data-theme="dark"] .sh .btile {
+  box-shadow: 0 0 0 6px rgba(62, 207, 196, 0.08), 0 0 0 7px rgba(62, 207, 196, 0.3), 0 0 40px -4px rgba(62, 207, 196, 0.45);
+}
+.sh .btile svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+/* the command line appears just under the box */
+.sh .compose {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  pointer-events: none;
+}
+.sh .cen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateX(-50%);
+  width: max-content;
+}
+.sh .cbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding-inline: 6px 13px;
+  border-radius: 999px;
+  background: #141a19;
+  color: #e8f7f4;
+  border: 1px solid transparent;
+  box-shadow: 0 14px 30px -14px rgba(var(--shadow), 0.6);
+  font-size: 13px;
+  white-space: nowrap;
+  transform: scale(0);
+  transform-origin: 50% 0;
+}
+html[data-theme="dark"] .sh .cbox {
+  background: #0b1a19;
+  border-color: rgba(62, 207, 196, 0.35);
+}
+.sh .cbox .lab {
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #062220;
+  font: 600 11.5px/22px var(--font-fa), var(--font-sans), sans-serif;
+}
+.sh .cbox .line {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-flex;
+  align-items: center;
+  font: 500 12.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.sh .cbox .line u {
+  text-decoration: none;
+  color: var(--teal);
+  margin-right: 6px;
+}
+.sh .caret {
+  width: 7px;
+  height: 14px;
+  margin-left: 2px;
+  background: var(--teal);
+  animation: sh-blink 1s steps(1) infinite;
+}
+@keyframes sh-blink { 50% { opacity: 0; } }
+
+/* ---------- the crowd ---------- */
+.sh .crowd {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 62%; /* JS moves this to just under the box */
+  pointer-events: none;
+}
+.sh .pw {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.sh .pe {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  transform-origin: 50% 100%;
+}
+.sh .hp {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+/* --d = depth (0 far … 1 near), --s = facing (1 / -1). Far people fade back. */
+.sh .im {
+  --d: 1;
+  --s: 1;
+  width: 100%;
+  height: 100%;
+  background-image: url(/images/peeps/crowd.webp);
+  background-repeat: no-repeat;
+  /* soft bottom edge, in case a hop lifts someone above the fold line */
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 99%);
+  mask-image: linear-gradient(to bottom, #000 84%, transparent 99%);
+  transform: scaleX(var(--s));
+  transform-origin: 50% 100%;
+  /* every state uses the same filter list so changes animate smoothly */
+  --fd: blur(calc(max(0, 0.55 - var(--d)) * 2.2px)) contrast(calc(0.36 + 0.42 * var(--d))) brightness(calc(1 / (0.66 + 0.24 * var(--d))));
+  filter: var(--fd) drop-shadow(0 0 0 rgba(var(--ac), 0));
+  transition: filter 0.45s, transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.sh .pw.lock .im {
+  filter: blur(0) contrast(1) brightness(1) drop-shadow(0 0 0 rgba(var(--ac), 0));
+  transform: scaleX(var(--s)) scale(1.06);
+}
+.sh .pw.read .im { filter: blur(0) contrast(1) brightness(1) drop-shadow(0 0 14px rgba(var(--ac), 0.55)); }
+.sh .pw.seen .im { filter: blur(0) contrast(1) brightness(1) drop-shadow(0 0 8px rgba(var(--ac), 0.4)); }
+/* dark: original drawings as stickers — a white outline around each figure,
+   far people dimmer and softer (same filter shape in every state) */
+html[data-theme="dark"] .sh .im {
+  --o: rgba(255, 255, 255, 0.92);
+  --fd: blur(calc(max(0, 0.55 - var(--d)) * 2.4px)) brightness(calc(0.38 + 0.62 * var(--d)));
+  filter: var(--fd) drop-shadow(2px 0 0 var(--o)) drop-shadow(-2px 0 0 var(--o)) drop-shadow(0 2px 0 var(--o)) drop-shadow(0 -2px 0 var(--o)) drop-shadow(0 0 0 rgba(var(--ac), 0));
+}
+html[data-theme="dark"] .sh .pw.lock .im {
+  filter: blur(0) brightness(1) drop-shadow(2px 0 0 var(--o)) drop-shadow(-2px 0 0 var(--o)) drop-shadow(0 2px 0 var(--o)) drop-shadow(0 -2px 0 var(--o)) drop-shadow(0 0 0 rgba(var(--ac), 0));
+}
+html[data-theme="dark"] .sh .pw.read .im {
+  filter: blur(0) brightness(1) drop-shadow(2px 0 0 var(--o)) drop-shadow(-2px 0 0 var(--o)) drop-shadow(0 2px 0 var(--o)) drop-shadow(0 -2px 0 var(--o)) drop-shadow(0 0 16px rgba(var(--ac), 0.75));
+}
+html[data-theme="dark"] .sh .pw.seen .im {
+  filter: blur(0) brightness(0.94) drop-shadow(2px 0 0 var(--o)) drop-shadow(-2px 0 0 var(--o)) drop-shadow(0 2px 0 var(--o)) drop-shadow(0 -2px 0 var(--o)) drop-shadow(0 0 9px rgba(var(--ac), 0.5));
+}
+.sh .ok {
+  position: absolute;
+  left: 62%;
+  top: 6%;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2.5px var(--base), 0 6px 12px -4px rgba(var(--ac), 0.6);
+  display: grid;
+  place-items: center;
+  transform: scale(0);
+  transition: transform 0.45s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.sh .ok svg {
+  width: 14px;
+  height: 14px;
+}
+html[data-theme="dark"] .sh .ok svg path { stroke: #04201e; }
+.sh .pw.done .ok { transform: scale(1); }
+
+/* ---------- speech bubbles ---------- */
+.sh .tip {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.sh .tip .cen {
+  top: auto;
+  bottom: 0;
+}
+.sh .tbox {
+  --ax: 0px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: min(380px, calc(100vw - 32px));
+  min-height: 40px;
+  padding-block: 7px;
+  padding-inline: 8px 14px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 40px -16px rgba(var(--shadow), 0.45), 0 2px 6px -2px rgba(var(--shadow), 0.12);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.7;
+  transform: scale(0);
+  transform-origin: 50% 100%;
+}
+.sh[lang="en"] .tbox { line-height: 1.45; }
+.sh .tbox::after {
+  content: "";
+  position: absolute;
+  left: calc(50% + var(--ax));
+  bottom: -5px;
+  width: 9px;
+  height: 9px;
+  margin-left: -5px;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transform: rotate(45deg);
+}
+.sh .tbox.reply { font-weight: 500; }
+.sh .tg {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.sh .tg.need { color: #7a5a12; background: #fbf1d6; }
+.sh .tg.done { color: #0b6f68; background: #d3f4f0; }
+html[data-theme="dark"] .sh .tg.need { color: #f6d68c; background: rgba(246, 214, 140, 0.12); }
+html[data-theme="dark"] .sh .tg.done { color: #7ff0e6; background: rgba(62, 207, 196, 0.15); }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 960px) {
+  .sh .links { display: none; }
+  .sh .nav .in { grid-template-columns: 1fr auto; }
+}
+@media (max-width: 640px) {
+  .sh { height: max(100svh, 680px); }
+  /* buttons on one row, the box on its own row below */
+  .sh .ctas { flex-wrap: wrap; gap: 10px; }
+  .sh .ctas .beacon { order: 3; flex-basis: 100%; height: 52px; display: flex; justify-content: center; margin: 6px 0 0; }
+  .sh .nav { height: 64px; }
+  .sh .nav .in { padding: 0 14px; gap: 10px; }
+  .sh .brand { font-size: 17px; gap: 8px; }
+  .sh .brand img { width: 24px; height: 24px; }
+  .sh .start { display: none; }
+  .sh .hero { top: 84px; padding: 0 16px; }
+  .sh h1 { font-size: clamp(30px, 8.4vw, 40px); }
+  .sh .lead { font-size: 15px; line-height: 1.9; }
+  .sh .ctas .btn { height: 46px; padding: 0 18px; font-size: 15px; }
+  .sh .btile { width: 52px; height: 52px; flex: none; border-radius: 15px; }
+  .sh .btile svg { width: 34px; height: 34px; }
+  .sh .tbox { font-size: 13px; max-width: calc(100vw - 24px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh * { animation: none !important; transition: none !important; }
+}

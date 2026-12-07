@@ -15,8 +15,18 @@ const LanguageContext = createContext<Ctx | null>(null);
 
 const STORAGE_KEY = "lumian-lang"; // kept so returning visitors keep their language
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+export function LanguageProvider({
+  children,
+  lightOnlyFa = true,
+  fallback = "en",
+}: {
+  children: React.ReactNode;
+  /** the older Persian layout is light-only; the redesign supports both themes */
+  lightOnlyFa?: boolean;
+  /** language for visitors who haven't picked one yet */
+  fallback?: Lang;
+}) {
+  const [lang, setLangState] = useState<Lang>(fallback);
   const [ready, setReady] = useState(false);
 
   // hydrate from storage on mount (avoids SSR mismatch — starts "en" both sides)
@@ -36,7 +46,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     el.dir = lang === "fa" ? "rtl" : "ltr";
     el.dataset.lang = lang;
     // the Persian design is light-only; English goes back to the saved theme
-    if (lang === "fa") {
+    if (lang === "fa" && lightOnlyFa) {
       el.setAttribute("data-theme", "light");
     } else {
       const saved = window.localStorage.getItem("theme");
@@ -50,7 +60,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       );
     }
     el.setAttribute("data-lang-ready", "");
-  }, [lang, ready]);
+  }, [lang, ready, lightOnlyFa]);
 
   const setLang = useCallback((l: Lang) => {
     setLangState(l);
