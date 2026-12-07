@@ -1,61 +1,11 @@
-/* sudo studio — crowd hero (redesign). Everything is scoped under .sh;
-   light by default, dark under html[data-theme="dark"]. */
+/* sudo studio — crowd hero. Theme tokens, nav and buttons come from
+   redesign.css (.rd); this file is the hero itself. */
 .sh {
-  --base: #e8f7f4;
-  --mint: #b3e8e4;
-  --teal: #3ecfc4;
-  --ac: 17, 158, 148; /* accent for beams, marks and emphasis */
-  --accent: rgb(var(--ac));
-  --ink: #141a19;
-  --ink2: #34403e;
-  --muted: #5b6a68;
-  --panel: #fff;
-  --line: rgba(20, 26, 25, 0.09);
-  --soft: rgba(255, 255, 255, 0.78);
-  --shadow: 20, 40, 38;
   position: relative;
   width: 100%;
   height: max(100svh, 540px);
   overflow: hidden;
-  background: var(--base);
-  color: var(--ink);
-  font-family: var(--font-fa), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  transition: background-color 0.4s, color 0.4s;
 }
-.sh[lang="en"] {
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-}
-html[data-theme="dark"] .sh {
-  --base: #061110;
-  --mint: rgba(62, 207, 196, 0.3);
-  --ac: 62, 207, 196;
-  --ink: #eefaf8;
-  --ink2: #c3d4d2;
-  --muted: #8ba19e;
-  --panel: #0f1e1d;
-  --line: rgba(255, 255, 255, 0.1);
-  --soft: rgba(255, 255, 255, 0.05);
-  --shadow: 0, 0, 0;
-}
-/* wait for the stored language before showing anything (no fa→en flash) */
-html:not([data-lang-ready]) .sh {
-  visibility: hidden;
-}
-.sh,
-.sh * {
-  box-sizing: border-box;
-}
-.sh a {
-  color: inherit;
-  text-decoration: none;
-}
-.sh button {
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-
 /* ---------- background ---------- */
 .sh .bg {
   position: absolute;
@@ -110,161 +60,6 @@ html[data-theme="dark"] .sh .grid { opacity: 0.35; }
   height: 100%;
   pointer-events: none;
 }
-
-/* ---------- nav ---------- */
-.sh .nav {
-  position: absolute;
-  z-index: 10;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 72px;
-}
-.sh .nav .in {
-  max-width: 1240px;
-  height: 100%;
-  margin: 0 auto;
-  padding: 0 24px;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 20px;
-}
-.sh .brand {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  direction: ltr;
-}
-.sh .brand img {
-  width: 28px;
-  height: 28px;
-  display: block;
-}
-.sh .brand .logo-d,
-html[data-theme="dark"] .sh .brand .logo-l { display: none; }
-html[data-theme="dark"] .sh .brand .logo-d { display: block; }
-.sh .links {
-  display: flex;
-  gap: 30px;
-  font-size: 14.5px;
-  color: var(--ink2);
-}
-.sh .links a {
-  opacity: 0.8;
-  transition: opacity 0.2s;
-}
-.sh .links a:hover { opacity: 1; }
-.sh .acts {
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.sh .lang {
-  display: inline-flex;
-  height: 36px;
-  padding: 3px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--soft);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-}
-.sh .lang button {
-  min-width: 34px;
-  padding: 0 9px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--muted);
-  transition: background 0.2s, color 0.2s;
-}
-.sh .lang button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--base);
-}
-.sh .mode {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--soft);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  transition: background 0.2s, transform 0.3s;
-}
-.sh .mode:hover { transform: rotate(-12deg); }
-.sh .mode svg {
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.sh :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* ---------- buttons ---------- */
-.sh .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--soft);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  color: var(--ink);
-  font-size: 14.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: background 0.2s, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.3s;
-}
-.sh .btn:hover { background: var(--panel); }
-.sh .btn.pri {
-  border-color: transparent;
-  background: #141a19;
-  color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 26px -12px rgba(20, 26, 25, 0.7);
-}
-.sh .btn.pri:hover {
-  background: #000;
-  transform: translateY(-1px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 0 4px rgba(62, 207, 196, 0.35), 0 16px 30px -12px rgba(20, 26, 25, 0.7);
-}
-html[data-theme="dark"] .sh .btn.pri {
-  background: linear-gradient(180deg, #5fe0d6, #2fb8ad);
-  color: #04201e;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 0 1px rgba(62, 207, 196, 0.5), 0 14px 34px -10px rgba(62, 207, 196, 0.55);
-}
-html[data-theme="dark"] .sh .btn.pri:hover {
-  background: linear-gradient(180deg, #74e8df, #3ecfc4);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 0 4px rgba(62, 207, 196, 0.25), 0 18px 40px -10px rgba(62, 207, 196, 0.65);
-}
-.sh .btn .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--teal);
-}
-html[data-theme="dark"] .sh .btn.pri .dot { background: #04201e; }
 
 /* ---------- copy ---------- */
 .sh .hero {
@@ -627,20 +422,11 @@ html[data-theme="dark"] .sh .tg.need { color: #f6d68c; background: rgba(246, 214
 html[data-theme="dark"] .sh .tg.done { color: #7ff0e6; background: rgba(62, 207, 196, 0.15); }
 
 /* ---------- smaller screens ---------- */
-@media (max-width: 960px) {
-  .sh .links { display: none; }
-  .sh .nav .in { grid-template-columns: 1fr auto; }
-}
 @media (max-width: 640px) {
   .sh { height: max(100svh, 680px); }
   /* buttons on one row, the box on its own row below */
   .sh .ctas { flex-wrap: wrap; gap: 10px; }
   .sh .ctas .beacon { order: 3; flex-basis: 100%; height: 52px; display: flex; justify-content: center; margin: 6px 0 0; }
-  .sh .nav { height: 64px; }
-  .sh .nav .in { padding: 0 14px; gap: 10px; }
-  .sh .brand { font-size: 17px; gap: 8px; }
-  .sh .brand img { width: 24px; height: 24px; }
-  .sh .start { display: none; }
   .sh .hero { top: 84px; padding: 0 16px; }
   .sh h1 { font-size: clamp(30px, 8.4vw, 40px); }
   .sh .lead { font-size: 15px; line-height: 1.9; }

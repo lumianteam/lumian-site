@@ -12,6 +12,10 @@ export type PortfolioImage = {
 
 export type PortfolioProject = {
   slug: string;
+  /** live site, when it's public */
+  url?: string;
+  /** what the orbit card and the top of the project page show */
+  shot: { full: string; thumb: string };
   name: LocalizedText;
   category: LocalizedText;
   summary: LocalizedText;
@@ -29,6 +33,8 @@ export type PortfolioProject = {
 
 const lawyerPlatform: PortfolioProject = {
   slug: "vakilvakil",
+  url: "https://vakilvakil.com",
+  shot: { full: "/images/projects/lawyer-platform/home.webp", thumb: "/images/projects/lawyer-platform/home-thumb.webp" },
   name: {
     en: "VakilVakil",
     fa: "وکیل‌وکیل",
@@ -145,6 +151,7 @@ const lawyerPlatform: PortfolioProject = {
 
 const salamatab: PortfolioProject = {
   slug: "salamatab",
+  shot: { full: "/images/projects/salamatab/poster.png", thumb: "/images/projects/salamatab/poster-thumb.webp" },
   name: {
     en: "Salamatab",
     fa: "سلامطب",
@@ -233,6 +240,8 @@ const salamatab: PortfolioProject = {
 
 const tennisor: PortfolioProject = {
   slug: "tennisor",
+  url: "https://tennisor.ir",
+  shot: { full: "/images/projects/tennisor/home.webp", thumb: "/images/projects/tennisor/home-thumb.webp" },
   name: {
     en: "Tennisor",
     fa: "تنیسور",
@@ -321,6 +330,7 @@ const tennisor: PortfolioProject = {
 
 const pishfactor: PortfolioProject = {
   slug: "pishfactor",
+  shot: { full: "/images/projects/pishfactor.png", thumb: "/images/projects/pishfactor/poster-thumb.webp" },
   name: {
     en: "Proforma System",
     fa: "سامانه ثبت پیش‌فاکتور",
@@ -409,6 +419,7 @@ const pishfactor: PortfolioProject = {
 
 const gameAccountBot: PortfolioProject = {
   slug: "game-account-bot",
+  shot: { full: "/images/projects/game-account-bot/poster.png", thumb: "/images/projects/game-account-bot/poster-thumb.webp" },
   name: {
     en: "Game Store Bot",
     fa: "فروشگاه‌بازی",
@@ -497,6 +508,7 @@ const gameAccountBot: PortfolioProject = {
 
 const atrak: PortfolioProject = {
   slug: "atrak",
+  shot: { full: "/images/projects/atrak/poster.png", thumb: "/images/projects/atrak/poster-thumb.webp" },
   name: {
     en: "Atrak",
     fa: "سامانه اترک",
@@ -585,6 +597,8 @@ const atrak: PortfolioProject = {
 
 const togAcademy: PortfolioProject = {
   slug: "tog-academy",
+  url: "https://togacademy.ir",
+  shot: { full: "/images/projects/tog-academy/home.webp", thumb: "/images/projects/tog-academy/home-thumb.webp" },
   name: {
     en: "TOG Academy",
     fa: "آکادمی تاگ",
@@ -671,14 +685,183 @@ const togAcademy: PortfolioProject = {
   gallery: [],
 };
 
+const buddy: PortfolioProject = {
+  slug: "buddy",
+  url: "https://mybuddy.ir",
+  shot: { full: "/images/projects/buddy/landing.webp", thumb: "/images/projects/buddy/landing-thumb.webp" },
+  name: { en: "Buddy", fa: "بادی" },
+  category: {
+    en: "Productivity · Projects, Finance & Health",
+    fa: "بهره‌وری · پروژه، مالی و سلامت",
+  },
+  summary: {
+    en: "One workspace for projects, tasks, clients, payments, budgets and personal goals — as useful for one person as for a whole company.",
+    fa: "یک فضای کاری برای پروژه‌ها، وظایف، مشتری‌ها، پرداخت‌ها، بودجه و هدف‌های شخصی؛ هم برای یک نفر کاربردی است و هم برای یک شرکت.",
+  },
+  overview: {
+    en: "Buddy turns the scattered parts of working life into one coherent flow: a planner and task board, project phases with progress and received payments, bank cards and cash flow, monthly plans, invoices and instalments — plus a health space for meals, water, weight and gym plans.",
+    fa: "بادی بخش‌های پراکنده‌ی کار و زندگی را به یک جریان منسجم تبدیل می‌کند: برنامه‌ریز و تخته‌ی وظایف، فازهای پروژه همراه با پیشرفت و پرداخت‌های دریافتی، کارت‌های بانکی و جریان نقدی، برنامه‌ی ماهانه، فاکتور و اقساط، و یک بخش سلامت برای وعده‌های غذایی، آب، وزن و برنامه‌ی باشگاه.",
+  },
+  challenge: {
+    en: "Freelancers and small teams juggle a task app, a spreadsheet for money and notes for everything else. The product had to cover all of it without feeling heavy.",
+    fa: "فریلنسرها و تیم‌های کوچک بین یک اپ وظایف، یک اکسل برای پول و یادداشت برای بقیه‌ی چیزها جابه‌جا می‌شوند. محصول باید همه‌ی این‌ها را پوشش می‌داد، بدون اینکه سنگین به نظر برسد.",
+  },
+  solution: {
+    en: "A calm, card-based interface with one sidebar for every area, bilingual (Persian/English) with light and dark themes, free personal spaces, adjustable roles for teams and full data export.",
+    fa: "رابطی آرام و کارت‌محور با یک منوی کناری برای همه‌ی بخش‌ها، دوزبانه (فارسی/انگلیسی) با تم روشن و تاریک، فضای شخصی رایگان، نقش‌های قابل تنظیم برای تیم‌ها و خروجی کامل داده‌ها.",
+  },
+  services: [
+    { en: "Product design", fa: "طراحی محصول" },
+    { en: "Web application", fa: "وب‌اپلیکیشن" },
+    { en: "Bilingual RTL/LTR", fa: "دوزبانه و راست‌چین" },
+    { en: "Light & dark themes", fa: "تم روشن و تاریک" },
+  ],
+  features: [
+    {
+      title: { en: "Projects & tasks", fa: "پروژه‌ها و وظایف" },
+      description: { en: "Phases, task status, progress and payments received per project.", fa: "فازها، وضعیت وظایف، درصد پیشرفت و پرداخت‌های دریافتی هر پروژه." },
+    },
+    {
+      title: { en: "Finance", fa: "امور مالی" },
+      description: { en: "Bank cards recognised from the card number, cash flow, invoices, instalments and monthly plans.", fa: "کارت‌های بانکی که از روی شماره شناسایی می‌شوند، جریان نقدی، فاکتور، اقساط و برنامه‌ی ماهانه." },
+    },
+    {
+      title: { en: "Goals & savings", fa: "هدف‌ها و پس‌انداز" },
+      description: { en: "Financial goals with locked savings that stay separate from spendable money.", fa: "هدف‌های مالی با پس‌انداز قفل‌شده که از پول قابل خرج جدا می‌ماند." },
+    },
+    {
+      title: { en: "Health", fa: "سلامت" },
+      description: { en: "Meals and calories, water glasses, weight and BMI, and a gym plan that remembers your weights.", fa: "وعده‌ها و کالری، لیوان‌های آب، وزن و BMI و برنامه‌ی باشگاهی که وزنه‌هایت را یادش می‌ماند." },
+    },
+  ],
+  cover: {
+    src: "/images/projects/buddy/landing.webp",
+    width: 2000,
+    height: 1095,
+    alt: { en: "Buddy landing page", fa: "صفحه‌ی اصلی بادی" },
+  },
+  gallery: [
+    { src: "/images/projects/buddy/finance.webp", width: 2000, height: 1098, alt: { en: "Buddy finance overview with bank cards", fa: "نمای مالی بادی با کارت‌های بانکی" } },
+    { src: "/images/projects/buddy/health.webp", width: 2000, height: 1091, alt: { en: "Buddy health page with meals, water and weight", fa: "بخش سلامت بادی با وعده‌ها، آب و وزن" } },
+  ],
+};
+
+const petOnline: PortfolioProject = {
+  slug: "pet-online",
+  shot: { full: "/images/projects/pet-online/home.webp", thumb: "/images/projects/pet-online/home-thumb.webp" },
+  name: { en: "Pet Online", fa: "پت آنلاین" },
+  category: {
+    en: "PetCare · Veterinary Booking",
+    fa: "مراقبت از حیوانات · نوبت‌دهی دامپزشکی",
+  },
+  summary: {
+    en: "A nationwide veterinary booking system: find the right clinic or vet in your city, see free time slots and book online.",
+    fa: "سامانه‌ی سراسری نوبت‌دهی دامپزشکی: کلینیک یا دامپزشک مناسب را در شهر خودتان پیدا کنید، زمان‌های خالی را ببینید و آنلاین نوبت بگیرید.",
+  },
+  overview: {
+    en: "Pet Online brings clinics, vets and groomers into one place, with online visits, questions and answers, pet tools and a charity section — wrapped in a friendly, colourful interface.",
+    fa: "پت آنلاین کلینیک‌ها، دامپزشک‌ها و آرایشگرهای حیوانات را در یک جا جمع می‌کند؛ همراه با ویزیت آنلاین، پرسش و پاسخ، ابزارهای کاربردی و بخش خیریه، در رابطی صمیمی و رنگی.",
+  },
+  challenge: {
+    en: "Pet owners usually find vets by phone and word of mouth, with no way to see who is free right now.",
+    fa: "صاحبان حیوانات معمولاً دامپزشک را با تلفن و معرفی پیدا می‌کنند و راهی برای دیدن زمان‌های خالی ندارند.",
+  },
+  solution: {
+    en: "City-based search across clinics and vets, live availability and a short booking flow, with light and dark themes.",
+    fa: "جست‌وجوی شهری میان کلینیک‌ها و دامپزشک‌ها، نمایش زمان‌های خالی و مسیر کوتاه رزرو، با تم روشن و تاریک.",
+  },
+  services: [
+    { en: "Product design", fa: "طراحی محصول" },
+    { en: "Booking platform", fa: "پلتفرم رزرو" },
+    { en: "RTL experience", fa: "تجربه‌ی راست‌چین" },
+  ],
+  features: [
+    {
+      title: { en: "Clinic & vet search", fa: "جست‌وجوی کلینیک و دامپزشک" },
+      description: { en: "Search by city, clinic or vet name.", fa: "جست‌وجو بر اساس شهر، نام کلینیک یا دامپزشک." },
+    },
+    {
+      title: { en: "Online booking", fa: "رزرو آنلاین نوبت" },
+      description: { en: "See free time slots and book in a few steps.", fa: "دیدن زمان‌های خالی و رزرو در چند قدم." },
+    },
+    {
+      title: { en: "Online visits", fa: "ویزیت آنلاین" },
+      description: { en: "Consult a vet without leaving home.", fa: "مشاوره با دامپزشک بدون بیرون رفتن از خانه." },
+    },
+  ],
+  cover: {
+    src: "/images/projects/pet-online/home.webp",
+    width: 2000,
+    height: 1095,
+    alt: { en: "Pet Online home page", fa: "صفحه‌ی اصلی پت آنلاین" },
+  },
+  gallery: [],
+};
+
+const discant: PortfolioProject = {
+  slug: "discant",
+  url: "https://thiskant.netlify.app",
+  shot: { full: "/images/projects/discant/home.webp", thumb: "/images/projects/discant/home-thumb.webp" },
+  name: { en: "Discant", fa: "دیسکانت" },
+  category: {
+    en: "FoodTech · Berlin Restaurant Marketplace",
+    fa: "فناوری غذا · بازارچه‌ی رستوران‌های برلین",
+  },
+  summary: {
+    en: "A live food-tech marketplace in Berlin: discover local restaurants, real-time kitchen offers, and reserve fresh dishes or a table.",
+    fa: "بازارچه‌ی زنده‌ی غذا در برلین: رستوران‌های محلی را پیدا کنید، پیشنهادهای لحظه‌ای آشپزخانه را ببینید و غذای تازه یا میز رزرو کنید.",
+  },
+  overview: {
+    en: "Discant connects Berlin eateries with nearby guests. Restaurants publish daily offers and free tables; guests see what's available today and collect or reserve with zero friction — less food wasted along the way.",
+    fa: "دیسکانت رستوران‌های برلین را به مشتری‌های اطرافشان وصل می‌کند. رستوران‌ها پیشنهادهای روزانه و میزهای خالی را منتشر می‌کنند و مشتری‌ها می‌بینند امروز چه چیزی در دسترس است و بی‌دردسر سفارش یا رزرو می‌کنند؛ و غذای کمتری هدر می‌رود.",
+  },
+  challenge: {
+    en: "Restaurants end the day with unsold portions and empty tables, while guests have no live view of what's on offer.",
+    fa: "رستوران‌ها روز را با پرس‌های فروش‌نرفته و میزهای خالی تمام می‌کنند و مشتری‌ها هم دید لحظه‌ای از پیشنهادها ندارند.",
+  },
+  solution: {
+    en: "A warm, photo-led interface with live kitchen offers, table availability and separate flows for guests and restaurant partners.",
+    fa: "رابطی گرم و مبتنی بر تصویر با پیشنهادهای زنده‌ی آشپزخانه، وضعیت میزها و مسیرهای جدا برای مشتری‌ها و رستوران‌های همکار.",
+  },
+  services: [
+    { en: "Product design", fa: "طراحی محصول" },
+    { en: "Marketplace", fa: "بازارچه‌ی آنلاین" },
+    { en: "International (EN)", fa: "نسخه‌ی بین‌المللی" },
+  ],
+  features: [
+    {
+      title: { en: "Live kitchen offers", fa: "پیشنهادهای زنده‌ی آشپزخانه" },
+      description: { en: "Daily offers with the number of portions left.", fa: "پیشنهادهای روزانه همراه با تعداد پرس باقی‌مانده." },
+    },
+    {
+      title: { en: "Table seating", fa: "رزرو میز" },
+      description: { en: "See which tables are free tonight and book them.", fa: "دیدن میزهای خالی امشب و رزرو آن‌ها." },
+    },
+    {
+      title: { en: "For restaurants", fa: "برای رستوران‌ها" },
+      description: { en: "Partners join, publish offers and manage collections.", fa: "رستوران‌ها عضو می‌شوند، پیشنهاد منتشر می‌کنند و سفارش‌ها را مدیریت می‌کنند." },
+    },
+  ],
+  cover: {
+    src: "/images/projects/discant/home.webp",
+    width: 2000,
+    height: 1098,
+    alt: { en: "Discant home page", fa: "صفحه‌ی اصلی دیسکانت" },
+  },
+  gallery: [],
+};
+
 export const portfolioProjects = [
-  lawyerPlatform,
-  salamatab,
+  buddy,
   tennisor,
-  pishfactor,
-  gameAccountBot,
-  atrak,
   togAcademy,
+  lawyerPlatform,
+  discant,
+  petOnline,
+  salamatab,
+  pishfactor,
+  atrak,
+  gameAccountBot,
 ];
 
 export function getPortfolioProject(slug: string) {

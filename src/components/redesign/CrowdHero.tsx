@@ -9,9 +9,10 @@ import { useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import { animate, stagger } from "framer-motion";
 import { useLang } from "@/i18n/LanguageProvider";
-import { useTheme } from "@/components/theme/ThemeToggle";
 import BoxMark, { BOX } from "./BoxMark";
 import { needsFor, type Need } from "./needs";
+import SiteNav from "./SiteNav";
+import "./redesign.css";
 import "./crowd-hero.css";
 
 /* sprite: 5 columns × 4 rows of 240×324 cells, 19 people */
@@ -19,8 +20,6 @@ const SPRITE = { cols: 5, rows: 4, count: 19 };
 
 const COPY = {
   fa: {
-    nav: [["خدمات", "#services"], ["نمونه‌کارها", "/works"], ["تیم", "/team"], ["تماس", "#contact"]],
-    start: "شروع پروژه",
     l1: ["نیازت", "را", "بگو،"],
     pre: [] as string[],
     em: ["فراتر", "از", "انتظار"],
@@ -30,11 +29,8 @@ const COPY = {
     cta2: "نمونه‌کارها",
     lab: "در حال بررسی",
     done: "تحویل شد ✓",
-    theme: ["حالت روشن", "حالت تاریک"],
   },
   en: {
-    nav: [["Services", "#services"], ["Work", "/works"], ["Team", "/team"], ["Contact", "#contact"]],
-    start: "Start a project",
     l1: ["Tell", "us", "what", "you", "need,"],
     pre: ["we", "build"],
     em: ["beyond", "expectations."],
@@ -44,7 +40,6 @@ const COPY = {
     cta2: "See our work",
     lab: "Reviewing",
     done: "Delivered ✓",
-    theme: ["Light mode", "Dark mode"],
   },
 } as const;
 
@@ -100,8 +95,7 @@ const Words = ({ w }: { w: readonly string[] }) => (
 
 export default function CrowdHero() {
   const ref = useRef<HTMLElement>(null);
-  const { lang, setLang } = useLang();
-  const { theme, toggle } = useTheme();
+  const { lang } = useLang();
   const c = COPY[lang];
   const needs = useMemo(() => needsFor(lang), [lang]);
 
@@ -608,10 +602,8 @@ export default function CrowdHero() {
     };
   }, [lang, needs]);
 
-  const dark = theme === "dark";
-
   return (
-    <section ref={ref} className="sh" dir={lang === "fa" ? "rtl" : "ltr"} lang={lang}>
+    <section ref={ref} className="rd sh" dir={lang === "fa" ? "rtl" : "ltr"} lang={lang}>
       <div className="bg" aria-hidden="true">
         <i className="b1" />
         <i className="b2" />
@@ -620,56 +612,7 @@ export default function CrowdHero() {
         <div className="grid" />
       </div>
 
-      <header className="nav">
-        <div className="in">
-          <Link className="brand" href="/" aria-label="sudo studio">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="logo-l" src="/images/logo/sudo-black.png" alt="" width={30} height={30} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="logo-d" src="/images/logo/sudo-white.png" alt="" width={30} height={30} />
-            sudo studio
-          </Link>
-          <nav className="links">
-            {c.nav.map(([label, href]) =>
-              href.startsWith("/") ? (
-                <Link key={href} href={href}>
-                  {label}
-                </Link>
-              ) : (
-                <a key={href} href={href}>
-                  {label}
-                </a>
-              ),
-            )}
-          </nav>
-          <div className="acts">
-            <div className="lang" role="group" aria-label="Language">
-              <button type="button" aria-pressed={lang === "fa"} onClick={() => setLang("fa")}>
-                فا
-              </button>
-              <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>
-                EN
-              </button>
-            </div>
-            <button type="button" className="mode" onClick={toggle} aria-label={dark ? c.theme[0] : c.theme[1]} title={dark ? c.theme[0] : c.theme[1]}>
-              {dark ? (
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="4.2" />
-                  <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
-                </svg>
-              ) : (
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" />
-                </svg>
-              )}
-            </button>
-            <a className="btn pri start" href="#contact">
-              <i className="dot" />
-              {c.start}
-            </a>
-          </div>
-        </div>
-      </header>
+      <SiteNav />
 
       <div className="hero">
         <span className="kick">

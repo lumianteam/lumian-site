@@ -1,0 +1,288 @@
+/* sudo studio — works orbit + project pages. Tokens, nav and buttons come
+   from redesign.css (.rd); this matches the home hero's look. */
+
+/* ---------- shared bits (same as the home hero) ---------- */
+.wo .kick {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  padding: 4px 14px 4px 12px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid rgba(var(--ac), 0.22);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink2);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.wo .kick i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 4px rgba(62, 207, 196, 0.25);
+}
+.wo .lead {
+  color: var(--muted);
+  line-height: 1.95;
+  text-wrap: balance;
+}
+.wo[lang="en"] .lead {
+  line-height: 1.65;
+}
+.wo .ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.wo .ctas .btn {
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 14px;
+  font-size: 15.5px;
+}
+.rd .links a[aria-current="page"] {
+  opacity: 1;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* light mode: plain white for the works page */
+.rd.wo {
+  --base: #ffffff;
+  --soft: rgba(244, 247, 246, 0.85);
+}
+html[data-theme="dark"] .rd.wo {
+  --base: #061110;
+  --soft: rgba(255, 255, 255, 0.05);
+}
+
+/* ---------- works: the orbit ---------- */
+.wo {
+  position: relative;
+  width: 100%;
+  height: max(100svh, 560px);
+  overflow: hidden;
+}
+.wo .bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.wo .dome {
+  position: absolute;
+  inset: -20% -10%;
+  background:
+    radial-gradient(ellipse 46% 40% at 50% 52%, var(--base) 30%, transparent 75%),
+    radial-gradient(ellipse 60% 50% at 50% 50%, rgba(62, 207, 196, 0.07), transparent 70%);
+}
+html[data-theme="dark"] .wo .dome {
+  background:
+    radial-gradient(ellipse 46% 40% at 50% 52%, var(--base) 25%, transparent 75%),
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(62, 207, 196, 0.12), transparent 70%);
+}
+.wo .grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  background-image: radial-gradient(rgba(var(--ac), 0.2) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 30%, transparent 80%);
+}
+.wo-orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  /* cards fade out as they pass under the nav */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 40px, #000 140px);
+  mask-image: linear-gradient(to bottom, transparent 40px, #000 140px);
+}
+.wo-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(168px, 17vw, 260px);
+  aspect-ratio: 2000 / 1095;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: 0 0 0 1px var(--line), 0 22px 44px -20px rgba(var(--shadow), 0.45);
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+.wo-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: inherit;
+  transition: transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.4s, filter 0.4s, box-shadow 0.4s;
+}
+.wo-card:hover img {
+  transform: scale(1.06);
+}
+/* once one is picked, the rest step back */
+.wo.has-sel .wo-card:not(.is-sel) img {
+  opacity: 0.35;
+  filter: saturate(0.4) blur(1px);
+  transform: scale(0.94);
+}
+.wo-card.is-sel {
+  z-index: 2;
+}
+.wo-card.is-sel img {
+  transform: scale(1.24);
+  box-shadow: 0 0 0 2px var(--accent), 0 0 0 7px rgba(var(--ac), 0.18), 0 30px 60px -18px rgba(var(--shadow), 0.55);
+}
+.wo.is-opening .wo-copy,
+.wo.is-opening .wo-tag,
+.wo.is-opening .wo-card:not(.is-sel) {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+/* the label under a picked card */
+.wo-tag {
+  position: absolute;
+  z-index: 7;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.wo-tag.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.wo-tag button {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  min-width: 200px;
+  padding: 10px 16px 11px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px -16px rgba(var(--shadow), 0.45);
+  text-align: center;
+}
+.wo-tag b {
+  font-size: 16px;
+}
+.wo-tag span {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.wo-tag em {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.wo-tag svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the headline in the middle of the orbit */
+.wo-copy {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 53%;
+  width: min(640px, calc(100% - 40px));
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+.wo-copy a,
+.wo-copy .kick {
+  pointer-events: auto;
+}
+.wo-copy h1 {
+  margin: 16px 0 0;
+  font-size: clamp(30px, min(4.2vw, 6.6vh), 56px);
+  line-height: 1.32;
+  font-weight: 800;
+}
+.wo[lang="en"] .wo-copy h1 {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.wo-copy h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+.wo-copy .lead {
+  max-width: 460px;
+  margin: 12px auto 0;
+  font-size: 15.5px;
+}
+.wo-copy .ctas {
+  justify-content: center;
+  margin-top: 22px;
+}
+
+@media (max-width: 699px) {
+  .wo-card { width: clamp(128px, 36vw, 170px); border-radius: 11px; }
+  .wo-copy { top: 47%; }
+  .wo-copy h1 { font-size: clamp(28px, 8vw, 38px); }
+  .wo-copy .lead { font-size: 14.5px; }
+  .wo-copy .ctas .btn { height: 44px; padding: 0 16px; font-size: 14.5px; }
+  .wo-tag button { min-width: 180px; }
+}
+
+/* ---------- opening a project (lives on <body>, see handoff.ts) ---------- */
+.po-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+}
+.po-img {
+  position: fixed;
+  z-index: 1000;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 40px 90px -40px rgba(20, 40, 38, 0.5);
+  pointer-events: none;
+}
+.po-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+
+/* coming back from a project: the returning card waits for its image */
+.wo-card.is-landing img {
+  opacity: 0;
+  transition: none;
+}
+.wo.is-home .wo-card:not(.is-landing) img {
+  opacity: 0;
+}
+.wo .wo-card img {
+  transition: transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.6s, filter 0.4s, box-shadow 0.4s;
+}

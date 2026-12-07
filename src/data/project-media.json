@@ -1,0 +1,246 @@
+{
+  "buddy": {
+    "url": "https://mybuddy.ir",
+    "capturedAt": "2026-12-07",
+    "title": "Buddy | Tasks & projects",
+    "themeColor": "#0e2a21",
+    "desktop": {
+      "src": "/images/projects/buddy/live/desktop.webp",
+      "w": 1440,
+      "h": 900
+    },
+    "mobile390": {
+      "src": "/images/projects/buddy/live/mobile-390.webp",
+      "w": 780,
+      "h": 1688
+    },
+    "palette": [
+      {
+        "hex": "#f9fafb",
+        "role": "background"
+      },
+      {
+        "hex": "#101828",
+        "role": "text"
+      },
+      {
+        "hex": "#f3f7ec",
+        "role": "surface"
+      },
+      {
+        "hex": "#126a54",
+        "role": "accent"
+      },
+      {
+        "hex": "#0c111d",
+        "role": "muted"
+      }
+    ],
+    "fonts": [
+      "Inter Variable"
+    ],
+    "tech": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Server: nginx/1.24.0 (Ubuntu)",
+      "X-Powered-By: Next.js"
+    ],
+    "framable": false
+  },
+  "tennisor": {
+    "url": "https://tennisor.ir",
+    "capturedAt": "2026-12-07",
+    "title": "رزرو آنلاین زمین تنیس در سراسر ایران — تنیسور",
+    "themeColor": "#149a65",
+    "desktop": {
+      "src": "/images/projects/tennisor/live/desktop.webp",
+      "w": 1440,
+      "h": 900
+    },
+    "palette": [
+      {
+        "hex": "#f8f6ee",
+        "role": "background"
+      },
+      {
+        "hex": "#1f1f1f",
+        "role": "text"
+      },
+      {
+        "hex": "#ffffff",
+        "role": "surface"
+      },
+      {
+        "hex": "#c8f53a",
+        "role": "accent"
+      },
+      {
+        "hex": "#0b2031",
+        "role": "muted"
+      }
+    ],
+    "fonts": [
+      "Peyda",
+      "Courier New"
+    ],
+    "tech": [
+      "React",
+      "Tailwind CSS",
+      "Vite (build pattern)",
+      "Server: LiteSpeed"
+    ],
+    "framable": false
+  },
+  "tog-academy": {
+    "url": "https://togacademy.ir",
+    "capturedAt": "2026-12-07",
+    "title": "آکادمی عکاسی | آموزش، ابزار و راهکارهای رشد و مدیریت آتلیه",
+    "themeColor": "#4B0217",
+    "desktop": {
+      "src": "/images/projects/tog-academy/live/desktop.webp",
+      "w": 1440,
+      "h": 900
+    },
+    "mobile390": {
+      "src": "/images/projects/tog-academy/live/mobile-390.webp",
+      "w": 780,
+      "h": 1688
+    },
+    "palette": [
+      {
+        "hex": "#ffffff",
+        "role": "background"
+      },
+      {
+        "hex": "#1c1d1f",
+        "role": "text"
+      },
+      {
+        "hex": "#4b0217",
+        "role": "primary"
+      },
+      {
+        "hex": "#cc9c71",
+        "role": "accent"
+      }
+    ],
+    "fonts": [
+      "PeydaWeb"
+    ],
+    "tech": [
+      "Nuxt",
+      "Vue",
+      "Tailwind CSS",
+      "Server: Apache/2"
+    ],
+    "framable": true
+  },
+  "vakilvakil": {
+    "url": "https://vakilvakil.com",
+    "capturedAt": "2026-12-07",
+    "title": "رزرو آنلاین نوبت وکیل و مشاوره حقوقی | وکیل وکیل",
+    "themeColor": "#0f2942",
+    "desktop": {
+      "src": "/images/projects/vakilvakil/live/desktop.webp",
+      "w": 1440,
+      "h": 900
+    },
+    "mobile390": {
+      "src": "/images/projects/vakilvakil/live/mobile-390.webp",
+      "w": 780,
+      "h": 1688
+    },
+    "palette": [
+      {
+        "hex": "#f1f5f9",
+        "role": "background"
+      },
+      {
+        "hex": "#e3af64",
+        "role": "primary"
+      },
+      {
+        "hex": "#ffffff",
+        "role": "surface"
+      },
+      {
+        "hex": "#0b2545",
+        "role": "accent"
+      },
+      {
+        "hex": "#85858b",
+        "role": "muted"
+      },
+      {
+        "hex": "#23242e",
+        "role": "text"
+      }
+    ],
+    "fonts": [
+      "Yekan Bakh FaNum"
+    ],
+    "tech": [
+      "Nuxt",
+      "Vue",
+      "Tailwind CSS",
+      "Server: nginx/1.24.0 (Ubuntu)",
+      "X-Powered-By: Nuxt"
+    ],
+    "framable": true
+  },
+  "discant": {
+    "url": "https://thiskant.netlify.app",
+    "capturedAt": "2026-12-07",
+    "title": "Discant | Save Good Food and Discover Local Deals",
+    "themeColor": "#efe6dd",
+    "desktop": {
+      "src": "/images/projects/discant/live/desktop.webp",
+      "w": 1440,
+      "h": 900
+    },
+    "mobile390": {
+      "src": "/images/projects/discant/live/mobile-390.webp",
+      "w": 780,
+      "h": 1688
+    },
+    "palette": [
+      {
+        "hex": "#efe6dd",
+        "role": "background"
+      },
+      {
+        "hex": "#2b1819",
+        "role": "text"
+      },
+      {
+        "hex": "#9a0002",
+        "role": "primary"
+      },
+      {
+        "hex": "#230709",
+        "role": "surface"
+      },
+      {
+        "hex": "#d67872",
+        "role": "accent"
+      },
+      {
+        "hex": "#f8f3ee",
+        "role": "muted"
+      }
+    ],
+    "fonts": [
+      "Discant Inter",
+      "Discant Manrope"
+    ],
+    "tech": [
+      "Nuxt",
+      "Vue",
+      "Tailwind CSS",
+      "Netlify (server header)",
+      "X-Powered-By: Nuxt"
+    ],
+    "framable": true
+  }
+}
