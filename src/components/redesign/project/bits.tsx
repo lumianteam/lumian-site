@@ -3,6 +3,7 @@
 /* Small shared pieces for the project pages: device frames and magnetic hover. */
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
+import "../ui/phone.css";
 
 export const reducedMotion = () =>
   typeof window !== "undefined" &&

@@ -220,31 +220,6 @@ html[data-theme="dark"] .wo .dome {
   .wo-tag button { min-width: 180px; }
 }
 
-/* ---------- opening a project (lives on <body>, see handoff.ts) ---------- */
-.po-veil {
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  opacity: 0;
-  pointer-events: none;
-}
-.po-img {
-  position: fixed;
-  z-index: 1000;
-  overflow: hidden;
-  background: #fff;
-  box-shadow: 0 40px 90px -40px rgba(20, 40, 38, 0.5);
-  pointer-events: none;
-}
-.po-img img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-}
-
-
 /* coming back from a project: the returning card waits for its image */
 .wo-card.is-landing img {
   opacity: 0;

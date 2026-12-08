@@ -8,22 +8,13 @@
 import * as React from "react";
 import { useLang } from "@/i18n/LanguageProvider";
 import SectionHeader from "./ui/SectionHeader";
+import { TEAM } from "@/data/teamMembers";
+import Button from "./ui/Button";
 import "./team-lanyard.css";
 
-type Member = { id: string; name: { fa: string; en: string }; role: { fa: string; en: string }; avatar?: string; initials: string; accent: string };
-
-const MEMBERS: Member[] = [
-  { id: "aref", name: { fa: "عارف پورهاشمی", en: "Aref Pourhashemi" }, role: { fa: "سرپرست تیم · توسعه‌دهنده بک‌اند", en: "Team Leader · Backend developer" }, avatar: "/images/team/peeps/aref-pourhashemi.webp", initials: "AP", accent: "#0c9c93" },
-  { id: "arefe", name: { fa: "عارفه موسوی", en: "Arefe Mousavi" }, role: { fa: "مدیر پروژه · فرانت‌اند · موشن", en: "Project Manager · Frontend · Motion" }, avatar: "/images/team/peeps/arefe-mousavi.webp", initials: "AM", accent: "#141a19" },
-  { id: "mehran", name: { fa: "مهران حاتمی", en: "Mehran Hatami" }, role: { fa: "طراحی گرافیک", en: "Graphic design" }, avatar: "/images/team/peeps/mehran-hatami.webp", initials: "MH", accent: "#2bb5ab" },
-  { id: "shirin", name: { fa: "شیرین محبی", en: "Shirin Mohebi" }, role: { fa: "توسعه‌دهنده فرانت‌اند", en: "Frontend developer" }, avatar: "/images/team/peeps/shirin-mohebi.webp", initials: "SM", accent: "#0e6e67" },
-  { id: "mahdie", name: { fa: "مهدیه صفار", en: "Mahdie Saffar" }, role: { fa: "توسعه‌دهنده بک‌اند", en: "Backend developer" }, avatar: "/images/team/peeps/mahdie-saffar.webp", initials: "MS", accent: "#1d4d48" },
-  { id: "reyhane", name: { fa: "ریحانه فیروزی", en: "Reyhane Firouzi" }, role: { fa: "طراحی UI/UX", en: "UI/UX design" }, initials: "RF", accent: "#3ecfc4" },
-];
-
 const COPY = {
-  fa: { kick: "تیم ما", title: "تیمی متخصص، از طراحی تا تحویل", lead: "طراحان و توسعه‌دهندگانی که از نخستین جلسه تا راه‌اندازی، مستقیماً روی پروژه‌ی شما کار می‌کنند.", hint: "برای دیدن نقش هر عضو، روی کارت او بزنید.", flip: "برگرداندن کارت", about: "نقش", access: "دسترسی کامل", event: "SUDO STUDIO" },
-  en: { kick: "Our team", title: "Specialists, from design to delivery", lead: "Designers and engineers who work on your project directly, from the first meeting to launch.", hint: "Tap a badge to see each member's role.", flip: "Flip badge", about: "Role", access: "All access", event: "SUDO STUDIO" },
+  fa: { kick: "تیم ما", title: "تیمی متخصص، از طراحی تا تحویل", lead: "طراحان و توسعه‌دهندگانی که از نخستین جلسه تا راه‌اندازی، مستقیماً روی پروژه‌ی شما کار می‌کنند.", cta: "آشنایی با تیم", flip: "برگرداندن کارت", about: "نقش", access: "دسترسی کامل", event: "SUDO STUDIO" },
+  en: { kick: "Our team", title: "Specialists, from design to delivery", lead: "Designers and engineers who work on your project directly, from the first meeting to launch.", cta: "Meet the team", flip: "Flip badge", about: "Role", access: "All access", event: "SUDO STUDIO" },
 } as const;
 
 /* ---------- calm physics (much softer than the original) ---------- */
@@ -97,7 +88,7 @@ const emptySim = (): Sim => ({ th: [], om: [], acc: [], ph: [], pv: [], s: [], s
 export default function TeamLanyard() {
   const { lang } = useLang();
   const c = COPY[lang];
-  const members = MEMBERS;
+  const members = TEAM;
   const count = members.length;
 
   const stageRef = React.useRef<HTMLDivElement>(null);
@@ -370,7 +361,7 @@ export default function TeamLanyard() {
           <div className="lt-rail" aria-hidden="true" style={{ top: RAIL_Y - 4 }} />
           {members.map((m, i) => {
             const seed = hashString(m.id);
-            const number = String(seed % 1000).padStart(3, "0");
+            const number = m.number;
             const L = lengths[i];
             const isFlipped = flipped[i];
             const name = m.name[lang];
@@ -459,7 +450,14 @@ export default function TeamLanyard() {
           })}
         </div>
       </div>
-      <p className="lt-hint">{c.hint}</p>
+      <div className="lt-more">
+        <Button href="/team">
+          {c.cta}
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={lang === "fa" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
+          </svg>
+        </Button>
+      </div>
     </section>
   );
 }

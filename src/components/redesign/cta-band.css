@@ -3,7 +3,7 @@
 .cb {
   --band: #141a19;
   padding: clamp(50px, 7vw, 90px) 0;
-  background: var(--base);
+  background: var(--panel);
 }
 html[data-theme="dark"] .cb {
   --band: #0f2f2c;

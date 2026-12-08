@@ -9,14 +9,14 @@ import Button from "./ui/Button";
 
 const NAV = {
   fa: {
-    links: [["خدمات", "/#services"], ["نمونه‌کارها", "/works"], ["تیم", "/#team"], ["تماس", "/#contact"]],
+    links: [["خدمات", "/#services"], ["نمونه‌کارها", "/works"], ["تیم", "/team"], ["تماس", "/#contact"]],
     start: "شروع پروژه",
     theme: ["حالت روشن", "حالت تاریک"],
     lang: "زبان",
     menu: ["باز کردن منو", "بستن منو"],
   },
   en: {
-    links: [["Services", "/#services"], ["Work", "/works"], ["Team", "/#team"], ["Contact", "/#contact"]],
+    links: [["Services", "/#services"], ["Work", "/works"], ["Team", "/team"], ["Contact", "/#contact"]],
     start: "Start a project",
     theme: ["Light mode", "Dark mode"],
     lang: "Language",

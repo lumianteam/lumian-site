@@ -1,0 +1,408 @@
+/* Team page. Tokens, nav, Button, Kicker and SectionHeader come from
+   redesign.css; this file is the page's own layout. */
+.tp {
+  min-height: 100svh;
+  background: var(--base);
+}
+
+/* ---------- hero: copy on top, us standing in a row below ---------- */
+.tp-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: max(100svh, 700px);
+  overflow: hidden;
+}
+.tp-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, #fff 30%, transparent 75%),
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(62, 207, 196, 0.18), transparent 70%);
+}
+.tp-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(var(--ac), 0.18) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 78%);
+}
+html[data-theme="dark"] .tp-bg {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(62, 207, 196, 0.1), transparent 75%),
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(62, 207, 196, 0.14), transparent 70%);
+}
+.tp-copy {
+  position: relative;
+  z-index: 3;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(110px, 16vh, 150px) 20px 0;
+  text-align: center;
+}
+.tp-copy .rd-kicker b {
+  color: var(--accent);
+}
+.tp-copy h1 {
+  margin: 18px 0 0;
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: clamp(36px, min(5vw, 8vh), 66px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.tp[lang="fa"] .tp-copy h1 {
+  font-family: var(--font-fa), sans-serif;
+  font-size: clamp(30px, min(4.2vw, 7vh), 54px);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.tp-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.tp-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(0px, 1vw, 14px);
+  margin: auto 0 0;
+  padding: 90px 16px 0;
+  list-style: none;
+}
+.tp-person {
+  position: relative;
+  flex: 0 1 clamp(120px, 15vw, 210px);
+  /* everyone pops up from the bottom, one after another */
+  animation: tp-up 0.9s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+  animation-delay: calc(0.25s + var(--i) * 0.09s);
+}
+@keyframes tp-up {
+  from { translate: 0 70%; }
+}
+.tp-person__btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.tp-person__body {
+  display: block;
+  /* a slow breath, slightly different for each person */
+  animation: tp-breathe 4.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.7s);
+  transform-origin: 50% 100%;
+}
+@keyframes tp-breathe {
+  50% { transform: translateY(-4px) scale(1.01); }
+}
+.tp-person .tp-peep {
+  display: block;
+  width: 100%;
+  aspect-ratio: 240 / 324;
+  margin-bottom: -14%;
+  filter: drop-shadow(0 0 0 rgba(var(--ac), 0));
+  transition: filter 0.4s, transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+html[data-theme="dark"] .tp-person .tp-peep {
+  filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 -1.5px 0 #fff);
+}
+.tp-person .tp-initials {
+  display: grid;
+  place-items: center;
+  width: 64%;
+  aspect-ratio: 1;
+  margin: 0 auto 10%;
+  border-radius: var(--r-lg);
+  background: #c4eee8;
+  font: 800 clamp(22px, 2.6vw, 34px) var(--font-display), var(--font-sans), sans-serif;
+  color: #0b3d39;
+  box-shadow: 0 20px 40px -24px rgba(var(--shadow), 0.5);
+}
+.tp-person.is-talking .tp-peep,
+.tp-person__btn:focus-visible .tp-peep {
+  transform: translateY(-10px) scale(1.04);
+  filter: drop-shadow(0 0 16px rgba(var(--ac), 0.55));
+}
+.tp-person.is-talking .tp-initials {
+  transform: translateY(-10px);
+}
+.tp-person__btn:focus-visible {
+  outline: none;
+}
+/* the speech bubble (same look as the home hero's) */
+.tp-bubble {
+  position: absolute;
+  z-index: 4;
+  bottom: calc(100% - 4px);
+  left: 50%;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  max-width: 230px;
+  padding: 9px 14px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--panel);
+  box-shadow: 0 18px 40px -16px rgba(var(--shadow), 0.45);
+  translate: -50% 10px;
+  scale: 0.6;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  transition: opacity 0.2s, scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), translate 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  pointer-events: none;
+  text-align: center;
+}
+.tp-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transform: rotate(45deg);
+}
+.tp-bubble b {
+  font-size: 14px;
+}
+.tp-bubble small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.tp-person.is-talking .tp-bubble,
+.tp-person__btn:focus-visible .tp-bubble {
+  opacity: 1;
+  scale: 1;
+  translate: -50% 0;
+}
+.tp-hint {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ---------- profiles ---------- */
+.tp-profiles {
+  position: relative;
+  z-index: 3;
+  margin-top: -1px;
+  padding: clamp(70px, 9vw, 120px) clamp(16px, 4vw, 40px);
+  border-radius: 40px 40px 0 0;
+  background: var(--panel);
+  box-shadow: 0 -30px 60px -40px rgba(var(--shadow), 0.35);
+}
+html[data-theme="dark"] .tp-profiles {
+  background: #0a1716;
+}
+.tp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 1180px;
+  margin: clamp(40px, 5vw, 64px) auto 0;
+}
+.tp-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--base);
+  opacity: 0;
+  translate: 0 30px;
+  transition: opacity 0.7s, translate 0.8s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s, border-color 0.4s;
+  transition-delay: calc(var(--i) * 0.08s);
+}
+html[data-theme="dark"] .tp-card {
+  background: #0f1e1d;
+}
+.tp-card.is-in {
+  opacity: 1;
+  translate: none;
+}
+.tp-card:hover {
+  border-color: color-mix(in srgb, var(--accent-m) 45%, transparent);
+  box-shadow: 0 30px 60px -36px color-mix(in srgb, var(--accent-m) 70%, rgba(0, 0, 0, 0.4));
+}
+/* jumped to from the hero row */
+.tp-card.is-ping {
+  animation: tp-ping 1.4s ease-out;
+}
+@keyframes tp-ping {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-m) 60%, transparent); }
+  100% { box-shadow: 0 0 0 18px transparent; }
+}
+.tp-card__tile {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 210px;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 8px),
+    linear-gradient(135deg, var(--accent-m), color-mix(in oklab, var(--accent-m) 70%, black));
+}
+.tp-card__badge {
+  position: absolute;
+  top: 14px;
+  inset-inline: 16px;
+  display: flex;
+  justify-content: space-between;
+  font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.8);
+}
+.tp-card__avatar.tp-peep {
+  width: 150px;
+  aspect-ratio: 240 / 324;
+  margin-bottom: -26px;
+  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.tp-card:hover .tp-card__avatar.tp-peep {
+  transform: translateY(-8px);
+}
+.tp-card__avatar.tp-initials {
+  display: grid;
+  place-items: center;
+  width: 110px;
+  height: 110px;
+  margin-bottom: 40px;
+  border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, 0.85);
+  font: 800 34px var(--font-display), var(--font-sans), sans-serif;
+  color: #0b3d39;
+}
+.tp-card__body {
+  padding: 22px 22px 24px;
+}
+.tp-card h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+.tp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tp-chips li {
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: rgba(62, 207, 196, 0.14);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.tp-card p {
+  margin: 12px 0 0;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.tp[lang="en"] .tp-card p {
+  line-height: 1.6;
+}
+
+/* ---------- principles ---------- */
+.tp-principles {
+  padding: clamp(70px, 9vw, 120px) clamp(16px, 4vw, 40px) clamp(10px, 2vw, 20px);
+  background: var(--base);
+}
+.tp-principles ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 1180px;
+  margin: clamp(36px, 5vw, 56px) auto 0;
+  padding: 0;
+  list-style: none;
+}
+.tp-principles li {
+  padding: 26px 24px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--panel);
+}
+html[data-theme="dark"] .tp-principles li {
+  background: #0f1e1d;
+}
+.tp-num {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  background: #141a19;
+  color: var(--teal);
+  font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+html[data-theme="dark"] .tp-num {
+  background: rgba(62, 207, 196, 0.14);
+}
+.tp-principles h3 {
+  margin: 18px 0 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+.tp-principles p {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.tp[lang="en"] .tp-principles p {
+  line-height: 1.6;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 960px) {
+  .tp-grid { grid-template-columns: repeat(2, 1fr); }
+  .tp-principles ol { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .tp-hero { min-height: 0; }
+  .tp-copy { padding-top: 96px; }
+  .tp-ctas .rd-btn { flex: 1 1 0; }
+  /* six people still fit: they overlap a little, like a group photo */
+  .tp-row { gap: 0; margin-top: 0; padding: 96px 16px 0; }
+  .tp-person { flex: 1 1 0; margin-inline: -4.5%; }
+  .tp-person .tp-peep { margin-bottom: -10%; }
+  .tp-bubble { max-width: 170px; padding: 7px 10px 8px; }
+  .tp-bubble b { font-size: 12.5px; }
+  .tp-bubble small { font-size: 11px; }
+  .tp-person:first-child .tp-bubble { left: auto; inset-inline-start: 0; translate: 0 10px; }
+  .tp-person:last-child .tp-bubble { left: auto; inset-inline-end: 0; translate: 0 10px; }
+  .tp-person:first-child.is-talking .tp-bubble,
+  .tp-person:last-child.is-talking .tp-bubble { translate: 0 0; }
+  .tp-person:first-child .tp-bubble::after,
+  .tp-person:last-child .tp-bubble::after { display: none; }
+  .tp-profiles { border-radius: 28px 28px 0 0; }
+  .tp-grid { grid-template-columns: 1fr; }
+  .tp-card__tile { height: 190px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tp *, .tp *::before, .tp *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .tp-card { opacity: 1; translate: none; }
+}

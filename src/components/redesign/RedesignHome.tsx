@@ -3,10 +3,11 @@
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import CrowdHero from "./CrowdHero";
 import WhyUs from "./WhyUs";
+import ProjectsShowcase from "./projects/ProjectsShowcase";
 import TeamLanyard from "./TeamLanyard";
 import CtaBand from "./CtaBand";
 
-/* The redesigned home page, built section by section: hero, why us, team, call to action.
+/* The redesigned home page, built section by section: hero, why us, projects, team, call to action.
    Persian by default for new visitors; both languages and both themes work. */
 export default function RedesignHome() {
   return (
@@ -14,6 +15,7 @@ export default function RedesignHome() {
       <main>
         <CrowdHero />
         <WhyUs />
+        <ProjectsShowcase />
         <TeamLanyard />
         <CtaBand />
       </main>

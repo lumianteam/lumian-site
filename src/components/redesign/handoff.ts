@@ -9,6 +9,8 @@
    Module memory survives client-side navigation and is empty on a fresh
    load, so server and client always agree on the first render. */
 
+import "./ui/handoff.css";
+
 type Rect = { left: number; top: number; width: number; height: number };
 
 let opening: { slug: string; src: string; ratio: number } | null = null;

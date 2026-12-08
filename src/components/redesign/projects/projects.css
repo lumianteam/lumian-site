@@ -1,0 +1,312 @@
+/* Home "Projects": one slowly drifting row of notched project cards.
+   Tokens, Button, Kicker and .rd-h2 come from redesign.css. */
+
+.pw-sec {
+  --notch-bg: var(--panel); /* the notch is painted in the card's colour */
+  --disc: 56px; /* the arrow tile */
+  --block: 68px; /* the notch block (cut radius = block - disc / 2) */
+  --fillet: 18px; /* the curve where the cut meets the cover's edges */
+  position: relative;
+  padding: clamp(84px, 10vw, 128px) 20px clamp(88px, 10vw, 136px);
+}
+
+/* ---------- heading ---------- */
+.pw-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.pw-head .rd-h2 {
+  margin-top: clamp(14px, 2vw, 22px);
+}
+
+/* ---------- the drifting row ---------- */
+/* The track holds the list twice; sliding it by half its width lands the
+   second copy exactly where the first began, so the loop has no seam.
+   It always runs left-to-right internally (the maths stays simple) and
+   drifts the other way for Persian. Pointer or focus on it: it stops. */
+.pw-row {
+  --cw: clamp(260px, 23vw, 330px); /* card width */
+  --gap: clamp(20px, 2.2vw, 30px);
+  margin: clamp(40px, 5vw, 60px) -20px 0;
+  overflow: hidden;
+  direction: ltr; /* the track starts at the left edge in both languages */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.pw-track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 8px 0 44px; /* room for the hover glow inside the clipped row */
+  list-style: none;
+  direction: ltr;
+  animation: pw-drift calc(var(--n) * 11s) linear infinite;
+}
+.pw-sec[dir="rtl"] .pw-track {
+  animation-direction: reverse;
+}
+.pw-row:hover .pw-track,
+.pw-row:focus-within .pw-track {
+  animation-play-state: paused;
+}
+@keyframes pw-drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.pw-track > li {
+  flex: none;
+  width: var(--cw);
+  margin-right: var(--gap);
+}
+
+/* ---------- card ---------- */
+/* a white panel like the "why us" cards: thin border, teal edge and glow
+   on hover; the card itself never moves */
+.pw-card {
+  display: block;
+  height: 100%;
+  padding: 10px 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--panel);
+  color: inherit;
+  outline: none;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.4s;
+}
+html[data-theme="dark"] .pw-card {
+  background: #0f1e1d;
+}
+html[data-theme="dark"] .pw-sec {
+  --notch-bg: #0f1e1d;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pw-card:hover {
+    border-color: rgba(var(--ac), 0.45);
+    box-shadow: 0 24px 50px -30px rgba(var(--ac), 0.6);
+  }
+}
+.pw-media {
+  position: relative;
+  display: block;
+}
+.pw-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--panel);
+}
+.pw-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  filter: grayscale(1);
+  transition:
+    filter 0.5s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* colour comes back on hover, keyboard focus, or while a finger presses */
+.pw-card:focus-visible .pw-cover img,
+.pw-card:active .pw-cover img {
+  filter: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pw-card:hover .pw-cover img {
+    filter: none;
+    transform: scale(1.04);
+  }
+}
+.pw-card:focus-visible .pw-cover {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.pw-badge {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  translate: -50% 0;
+  max-width: calc(100% - 40px);
+  overflow: hidden;
+  padding: 5px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--r-pill);
+  background: rgba(20, 26, 25, 0.42);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* the notch: a block in the section's colour with a concave corner, plus a
+   fillet at each end so the cover curves into the cut instead of a point */
+.pw-notch,
+.pw-fillet {
+  position: absolute;
+  pointer-events: none;
+}
+.pw-notch {
+  bottom: 0;
+  inset-inline-end: 0;
+  width: var(--block);
+  height: var(--block);
+  border-start-start-radius: calc(var(--block) - var(--disc) / 2);
+  background: var(--notch-bg);
+}
+.pw-fillet {
+  width: var(--fillet);
+  height: var(--fillet);
+  background: radial-gradient(circle at top left, transparent calc(var(--fillet) - 0.5px), var(--notch-bg) var(--fillet));
+}
+.pw-sec[dir="rtl"] .pw-fillet {
+  background: radial-gradient(circle at top right, transparent calc(var(--fillet) - 0.5px), var(--notch-bg) var(--fillet));
+}
+.pw-fillet--side {
+  bottom: var(--block);
+  inset-inline-end: 0;
+}
+.pw-fillet--foot {
+  bottom: 0;
+  inset-inline-end: var(--block);
+}
+
+/* the arrow, on the stepped-pixel tile from "why us" */
+.pw-go {
+  position: absolute;
+  bottom: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  width: var(--disc);
+  height: var(--disc);
+  background: #141a19;
+  clip-path: polygon(
+    25% 0, 75% 0, 75% 6.25%, 87.5% 6.25%, 87.5% 12.5%, 93.75% 12.5%, 93.75% 25%, 100% 25%,
+    100% 75%, 93.75% 75%, 93.75% 87.5%, 87.5% 87.5%, 87.5% 93.75%, 75% 93.75%, 75% 100%,
+    25% 100%, 25% 93.75%, 12.5% 93.75%, 12.5% 87.5%, 6.25% 87.5%, 6.25% 75%, 0 75%,
+    0 25%, 6.25% 25%, 6.25% 12.5%, 12.5% 12.5%, 12.5% 6.25%, 25% 6.25%
+  );
+}
+html[data-theme="dark"] .pw-go {
+  background: rgba(62, 207, 196, 0.14);
+}
+.pw-go svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1.3);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pw-card:hover .pw-go svg {
+    transform: translate(2px, -2px);
+  }
+  .pw-sec[dir="rtl"] .pw-card:hover .pw-go svg {
+    transform: translate(-2px, -2px);
+  }
+}
+
+/* ---------- text ---------- */
+.pw-card h3 {
+  margin: 16px 8px 0;
+  font-size: clamp(17px, 1.4vw, 20px);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.pw-sec[lang="fa"] .pw-card h3 {
+  letter-spacing: 0;
+}
+.pw-card p {
+  display: -webkit-box;
+  margin: 4px 8px 0;
+  overflow: hidden;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--muted);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.pw-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 8px 0;
+  padding: 0;
+  list-style: none;
+}
+.pw-tags li {
+  padding: 4px 9px;
+  border-radius: var(--r-xs);
+  background: rgba(var(--ac), 0.1);
+  color: var(--ink2);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* ---------- all work ---------- */
+.pw-all {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(4px, 1vw, 16px);
+}
+
+/* ---------- phones, touch, reduced motion: a still row you swipe ---------- */
+@media (max-width: 760px), (hover: none), (prefers-reduced-motion: reduce) {
+  .pw-row {
+    direction: inherit; /* swiping starts from the reading side */
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .pw-row::-webkit-scrollbar {
+    display: none;
+  }
+  .pw-track {
+    direction: inherit;
+    padding-inline: 20px;
+    animation: none;
+  }
+  .pw-track > li {
+    margin: 0;
+    margin-inline-end: var(--gap);
+    scroll-snap-align: center;
+  }
+  .pw-track > li.is-copy {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .pw-sec {
+    --disc: 50px;
+    --block: 61px;
+    --fillet: 16px;
+    padding-inline: 16px;
+  }
+  .pw-row {
+    --cw: 80vw;
+    --gap: 14px;
+    margin-inline: -16px;
+  }
+  .pw-track {
+    padding-inline: 16px;
+  }
+}
