@@ -1,0 +1,454 @@
+/* The hanging ID card (portfolio/IdLanyard.tsx). Tokens from redesign.css. */
+.idl {
+  --card: #fbfdfc;
+  --card2: #eef6f4;
+  --cink: #141a19;
+  --csoft: #5b6a68;
+  --cline: #dde9e6;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+  touch-action: pan-y;
+}
+.idl-rope {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.idl-rail {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 70px;
+  height: 6px;
+  translate: -50% 0;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(180deg, #3a4150, #21252f);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- card ---------- */
+.idl-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(220px, 21vw, 262px);
+  aspect-ratio: 262 / 452;
+  perspective: 1400px;
+  transform-origin: top center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+.idl-card:active {
+  cursor: grabbing;
+}
+.idl-card:focus-visible .idl-face {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.idl-flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.idl-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 14px;
+  overflow: hidden;
+  border-radius: 18px;
+  color: var(--cink);
+  backface-visibility: hidden;
+  box-shadow:
+    0 34px 60px -18px rgba(var(--shadow), 0.5),
+    0 10px 20px -8px rgba(var(--shadow), 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+/* paper grain + a moving sheen under the pointer */
+.idl-face::before,
+.idl-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.idl-face::before {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, transparent 24%),
+    radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1.3px) 0 0 / 3px 3px;
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+}
+.idl-face::after {
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.65), transparent 42%);
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.idl-card.is-hover .idl-face::after {
+  opacity: 1;
+}
+.idl-front {
+  background: linear-gradient(165deg, var(--card), var(--card2));
+}
+.idl-back {
+  background: linear-gradient(165deg, var(--card2), var(--card));
+  transform: rotateY(180deg);
+}
+
+.idl-hole {
+  flex: none;
+  width: 34px;
+  height: 9px;
+  margin: 0 auto 10px;
+  border-radius: 5px;
+  background: var(--cink);
+  opacity: 0.85;
+}
+/* holographic foil strip on the edge */
+.idl-holo {
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  inset-inline-end: 5px;
+  width: 5px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(125deg, #eaf7f5 0%, #b9e6e1 10%, #a6c9f0 20%, #e7f3f1 30%, #eaf7f5 40%);
+  background-size: 220% 220%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  animation: idl-foil 7s linear infinite;
+}
+@keyframes idl-foil {
+  to {
+    background-position: 220% 0%;
+  }
+}
+
+/* teal band like the team badges */
+.idl-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 -16px 12px;
+  padding: 7px 16px;
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 7px),
+    linear-gradient(135deg, var(--acc), color-mix(in srgb, var(--acc) 70%, #000));
+  color: #fff;
+  font: 600 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.14em;
+}
+.idl-band span {
+  opacity: 0.85;
+}
+
+.idl-photo {
+  position: relative;
+  flex: none;
+  height: 34%;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: #1b1f1e;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 8px 16px -10px rgba(0, 0, 0, 0.5);
+}
+.idl-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: 50% 18%;
+  pointer-events: none;
+}
+.idl-initials {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(160deg, #d3f4f0, #a6e5df);
+  color: #0b6f68;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.idl-check {
+  position: absolute;
+  bottom: -7px;
+  inset-inline-end: -7px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #3ecfc4, #0c9c93);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    0 0 0 3px var(--card);
+}
+.idl-check svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.idl-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.idl-role {
+  margin: 1px 0 8px;
+  overflow: hidden;
+  color: var(--csoft);
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.idl-pillars {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 10px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--cline);
+  list-style: none;
+}
+.idl-pillars li {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(17, 158, 148, 0.1);
+  color: #0b6f68;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.idl-rows {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.idl-rows dl {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+}
+.idl-rows dl div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.idl-rows dt {
+  flex: none;
+  width: 44px;
+  color: var(--csoft);
+  font-size: 8.5px;
+  letter-spacing: 0.04em;
+}
+.idl-rows dd {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+}
+.idl-qr {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 1px;
+  width: 60px;
+  height: 60px;
+  padding: 4px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--cline);
+}
+.idl-qr.is-small {
+  width: 46px;
+  height: 46px;
+  padding: 3px;
+}
+.idl-qr i.on {
+  background: var(--cink);
+}
+.idl-foot {
+  margin: auto 0 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--cline);
+  color: var(--csoft);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+.idl-foot i {
+  margin: 0 6px;
+  color: #3ecfc4;
+  font-style: normal;
+}
+
+/* ---------- back ---------- */
+.idl-stripe {
+  flex: none;
+  height: 30px;
+  margin-bottom: 12px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(45deg, #1b1d24, #1b1d24 6px, #26282f 6px, #26282f 12px);
+}
+.idl-num {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 8px;
+  font: 600 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.idl-num em {
+  color: var(--csoft);
+  font-style: normal;
+}
+.idl-barcode {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 32px;
+  margin-bottom: 12px;
+  padding: 0 4px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #fff;
+}
+.idl-barcode i {
+  width: 2px;
+  background: #1a1c22;
+}
+.idl-scan {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.idl-scan p {
+  margin: 0;
+  color: var(--csoft);
+  font-size: 9.5px;
+  line-height: 1.7;
+}
+.idl-scan b {
+  display: block;
+  color: var(--cink);
+  font-size: 11px;
+}
+.idl-scan p span {
+  display: block;
+  color: #0b6f68;
+  font: 600 9px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.idl-connect {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  color: var(--csoft);
+  font-size: 10px;
+  font-weight: 600;
+}
+.idl-connect div {
+  display: flex;
+  gap: 6px;
+}
+.idl-connect a {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--cline);
+  border-radius: 50%;
+  color: var(--csoft);
+  transition:
+    border-color 0.15s,
+    color 0.15s,
+    transform 0.15s;
+}
+.idl-connect a:hover {
+  border-color: #0c9c93;
+  color: #0c9c93;
+  transform: translateY(-1px);
+}
+.idl-connect svg {
+  width: 13px;
+  height: 13px;
+}
+.idl-sig {
+  margin-top: auto;
+}
+.idl-sig span {
+  display: block;
+  color: var(--cink);
+  font-family: "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive;
+  font-size: 24px;
+  line-height: 1.1;
+}
+.idl-sig small {
+  display: block;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--cline);
+  color: var(--csoft);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- hint ---------- */
+.idl-hint {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 7px 14px;
+  translate: -50% 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--soft);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--ink2);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.idl-hint.is-gone {
+  opacity: 0;
+}
+.idl-hint svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .idl-holo {
+    animation: none;
+  }
+}

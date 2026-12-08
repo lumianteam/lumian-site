@@ -107,30 +107,91 @@ html[data-theme="dark"] .wu-icon {
   line-height: 1.55;
 }
 
+/* the second copy of the list only exists for the phone loop */
+.wu-card.is-copy {
+  display: none;
+}
+
 @media (max-width: 759px) {
   .wu {
     margin-top: -28px;
-    padding-bottom: 36px;
+    padding-bottom: 30px;
     border-radius: 28px 28px 0 0;
   }
   .wu-head {
-    margin-bottom: 26px;
+    margin-bottom: 22px;
   }
-  /* phones: a native swipe row instead of the scroll drift */
+  /* phones: compact cards on a row that drifts by itself; sliding the
+     track by half its width lands the copy where the first list began.
+     It runs left-to-right internally and drifts the other way in Persian. */
   .wu-viewport {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -webkit-mask-image: none;
-    mask-image: none;
+    overflow: hidden;
+    direction: ltr;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
   }
   .wu-track {
-    padding: 6px 20px 24px;
-    gap: 12px;
+    gap: 0;
+    padding: 6px 0 22px;
+    animation: wu-drift 34s linear infinite;
+  }
+  .wu[dir="rtl"] .wu-track {
+    animation-direction: reverse;
+  }
+  .wu-viewport:active .wu-track {
+    animation-play-state: paused;
+  }
+  .wu-card,
+  .wu-card.is-copy {
+    display: flex;
   }
   .wu-card {
-    width: 72vw;
-    scroll-snap-align: center;
+    width: 168px;
+    margin-right: 10px;
+    padding: 20px 14px 18px;
+  }
+  .wu[dir="rtl"] .wu-card {
+    direction: rtl;
+  }
+  .wu-icon {
+    width: 46px;
+    height: 46px;
+  }
+  .wu-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  .wu-card h3 {
+    margin-top: 14px;
+    font-size: 15px;
+  }
+  .wu-card p {
+    margin-top: 6px;
+    font-size: 12.5px;
+    line-height: 1.75;
+  }
+}
+@keyframes wu-drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 759px) and (prefers-reduced-motion: reduce) {
+  .wu-viewport {
+    direction: inherit;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .wu-track {
+    padding-inline: 20px;
+    animation: none;
+  }
+  .wu-card {
+    margin: 0;
+    margin-inline-end: 10px;
+  }
+  .wu-card.is-copy {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

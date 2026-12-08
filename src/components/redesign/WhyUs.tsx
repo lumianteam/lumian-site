@@ -3,6 +3,8 @@
 /* "Why us" — the first section under the hero. It slides up over the hero
    like a sheet (the hero sinks back a little), and its row of reasons drifts
    sideways with the scroll, each card at a slightly different pace.
+   Phones: smaller cards on a row that drifts slowly by itself (the list is
+   rendered twice so the loop has no seam) and stops under a finger.
    Icons: line icons in our teal on a deep, pixel-stepped tile. */
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
@@ -104,8 +106,8 @@ export default function WhyUs() {
       <SectionHeader className="wu-head" kicker={c.kick} title={c.title} lead={c.lead} />
       <div className="wu-viewport">
         <ul className="wu-track">
-          {c.reasons.map((r) => (
-            <li key={r.title} className="wu-card">
+          {[...c.reasons, ...c.reasons].map((r, i) => (
+            <li key={`${r.title}-${i}`} className={`wu-card${i >= c.reasons.length ? " is-copy" : ""}`} aria-hidden={i >= c.reasons.length || undefined}>
               <span className="wu-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24">{ICONS[r.icon]}</svg>
               </span>

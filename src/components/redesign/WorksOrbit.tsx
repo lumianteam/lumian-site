@@ -11,8 +11,7 @@ import { getPortfolioProject } from "@/data/portfolio";
 import SiteNav from "./SiteNav";
 import Button from "./ui/Button";
 import { Kicker } from "./ui/SectionHeader";
-import { landOn, openProject, takeReturn } from "./handoff";
-import { themeOf } from "@/data/projectMedia";
+import { heroBg, landOn, openProject, takeReturn } from "./handoff";
 import "./redesign.css";
 import "./works.css";
 
@@ -194,13 +193,12 @@ export default function WorksOrbit() {
       const href = `/works/${card.slug}`;
       router.prefetch(href);
       setOpening(true);
-      const t = themeOf(card.slug);
       openProject({
         slug: card.slug,
         src: `${card.src}.webp`,
         ratio: (card.h ?? 1095) / 2000,
         img: cardRefs.current[i]?.querySelector("img"),
-        bg: document.documentElement.dataset.theme === "dark" ? t.deep : t.tint,
+        bg: heroBg(),
         go: () => router.push(href),
       });
     },

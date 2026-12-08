@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useLang } from "@/i18n/LanguageProvider";
 import { useTheme } from "@/components/theme/ThemeToggle";
 import Button from "./ui/Button";
+import BoxMark from "./BoxMark";
 
 const NAV = {
   fa: {
@@ -37,11 +38,11 @@ export default function SiteNav() {
   const [open, setOpen] = useState(false);
   const bar = useRef<HTMLElement>(null);
 
-  /* a background once the page scrolls (matters where the bar is fixed) */
+  /* past the first stretch of the page the bar condenses into a frosted pill */
   useEffect(() => {
     const el = bar.current;
     if (!el) return;
-    const onScroll = () => el.classList.toggle("is-scrolled", scrollY > 24);
+    const onScroll = () => el.classList.toggle("is-scrolled", scrollY > 80);
     onScroll();
     addEventListener("scroll", onScroll, { passive: true });
     return () => removeEventListener("scroll", onScroll);
@@ -61,10 +62,8 @@ export default function SiteNav() {
     <header ref={bar} className={`nav${open ? " is-open" : ""}`}>
       <div className="in">
         <Link className="brand" href="/" aria-label="sudo studio" onClick={close}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="logo-l" src="/images/logo/sudo-black.png" alt="" width={30} height={30} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="logo-d" src="/images/logo/sudo-white.png" alt="" width={30} height={30} />
+          {/* the same cube mark as the hero button and the CTA band */}
+          <BoxMark className="brand-mark" />
           sudo studio
         </Link>
         <nav className="links">

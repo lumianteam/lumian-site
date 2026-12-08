@@ -1,0 +1,147 @@
+/* project/Features.tsx — "what we built in this product". Tokens from
+   redesign.css; --pa (the project's colour) from the project page. */
+.gv-feats {
+  padding: clamp(72px, 9vw, 120px) 24px;
+}
+.gv-feats .rd-head {
+  margin-bottom: clamp(36px, 4.5vw, 56px);
+}
+.gv-feats__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+/* a white card like the "why us" ones; teal edge and glow on hover */
+.gv-feat {
+  padding: 22px 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--panel);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.4s;
+}
+html[data-theme="dark"] .gv-feat {
+  background: #0f1e1d;
+}
+.gv-feat:hover {
+  border-color: rgba(var(--ac), 0.45);
+  box-shadow: 0 24px 50px -30px rgba(var(--ac), 0.6);
+}
+.gv-feat__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+/* deep tile with pixel-stepped corners, teal line icon (as on the home page) */
+.gv-feat__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: #141a19;
+  clip-path: polygon(
+    25% 0, 75% 0, 75% 6.25%, 87.5% 6.25%, 87.5% 12.5%, 93.75% 12.5%, 93.75% 25%, 100% 25%,
+    100% 75%, 93.75% 75%, 93.75% 87.5%, 87.5% 87.5%, 87.5% 93.75%, 75% 93.75%, 75% 100%,
+    25% 100%, 25% 93.75%, 12.5% 93.75%, 12.5% 87.5%, 6.25% 87.5%, 6.25% 75%, 0 75%,
+    0 25%, 6.25% 25%, 6.25% 12.5%, 12.5% 12.5%, 12.5% 6.25%, 25% 6.25%
+  );
+  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+html[data-theme="dark"] .gv-feat__icon {
+  background: rgba(62, 207, 196, 0.14);
+}
+.gv-feat:hover .gv-feat__icon {
+  transform: rotate(-8deg) scale(1.06);
+}
+/* beats the project page's generic `.gv svg` (16px, currentColor) */
+.gv-feats .gv-feat__icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gv-feat__no {
+  /* the project's colour, deepened so light ones (lime…) stay readable */
+  color: color-mix(in srgb, var(--pa, var(--accent)) 65%, #141a19);
+  font: 700 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+html[data-theme="dark"] .gv-feat__no {
+  color: color-mix(in srgb, var(--pa, var(--accent)) 55%, #fff);
+}
+.gv-feat h3 {
+  margin: 18px 0 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.gv-feat p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.85;
+}
+
+/* rise in once, one after another */
+@media (prefers-reduced-motion: no-preference) {
+  .gv-feats__grid > li {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  .gv-feats__grid.is-in > li {
+    opacity: 1;
+    translate: none;
+    transition:
+      opacity 0.6s ease calc(var(--i) * 70ms),
+      translate 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 70ms),
+      border-color 0.3s,
+      box-shadow 0.4s;
+  }
+}
+
+@media (max-width: 900px) {
+  .gv-feats__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .gv-feats {
+    padding-inline: 16px;
+  }
+  .gv-feats__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .gv-feat {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 14px;
+    padding: 18px;
+  }
+  .gv-feat__top {
+    grid-row: span 2;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .gv-feat__icon {
+    width: 46px;
+    height: 46px;
+  }
+  .gv-feats .gv-feat__icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  .gv-feat h3 {
+    margin-top: 0;
+  }
+}

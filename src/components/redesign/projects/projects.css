@@ -17,6 +17,11 @@
   align-items: center;
   text-align: center;
 }
+.pw-head__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 .pw-head .rd-h2 {
   margin-top: clamp(14px, 2vw, 22px);
 }
@@ -311,7 +316,8 @@ html[data-theme="dark"] .pw-sec {
 html[data-theme="dark"] .pw-go {
   background: rgba(62, 207, 196, 0.14);
 }
-.pw-go svg {
+/* .pw-sec in front: beats a project page's generic `.gv svg` rule */
+.pw-sec .pw-go svg {
   width: 24px;
   height: 24px;
   fill: none;
@@ -429,5 +435,49 @@ html[data-theme="dark"] .pw-go {
   }
   .pw-track {
     padding-inline: 16px;
+  }
+}
+
+/* ---------- "More projects" at the foot of a project page: a bit more compact ---------- */
+.pw-sec.is-more {
+  padding-top: clamp(64px, 8vw, 104px);
+  padding-bottom: clamp(64px, 8vw, 104px);
+}
+.pw-sec.is-more .pw-row {
+  --cw: clamp(240px, 20vw, 290px);
+}
+.pw-sec.is-more .pw-cover {
+  aspect-ratio: 16 / 10;
+}
+.pw-sec.is-more .pw-card h3 {
+  font-size: clamp(16px, 1.25vw, 18px);
+}
+.pw-sec.is-more .pw-card p {
+  font-size: 13px;
+}
+/* on a project page it sits on that page's own background, like the
+   "what we built" section above it, instead of the home page's mint */
+.pw-sec.is-more {
+  background: transparent;
+}
+
+/* project pages: title on the reading side, the "all work" button on the
+   other end of the same row */
+.pw-sec.is-more .pw-head {
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: start;
+}
+.pw-sec.is-more .pw-head__text {
+  align-items: flex-start;
+}
+@media (max-width: 600px) {
+  .pw-sec.is-more .pw-head {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

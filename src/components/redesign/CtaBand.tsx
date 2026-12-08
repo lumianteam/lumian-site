@@ -90,6 +90,35 @@ export default function CtaBand() {
     return () => io.disconnect();
   }, []);
 
+  /* the band sits on the same colour as the section right above it, on
+     every page — read that section's background (or, if it's transparent,
+     the nearest ancestor's) and follow it when the theme changes */
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const clear = (c: string) => c === "transparent" || /rgba\(.*,\s*0\)$/.test(c);
+    const match = () => {
+      let prev = el.previousElementSibling as HTMLElement | null;
+      for (let n: HTMLElement | null = el; !prev && n?.parentElement; n = n.parentElement) prev = n.parentElement.previousElementSibling as HTMLElement | null;
+      for (let n: HTMLElement | null = prev ?? el.parentElement; n; n = n.parentElement) {
+        /* read the settled colour, not one halfway through a theme fade */
+        const was = n.style.transition;
+        n.style.transition = "none";
+        const bg = getComputedStyle(n).backgroundColor;
+        n.style.transition = was;
+        if (!clear(bg)) {
+          el.style.backgroundColor = bg;
+          return;
+        }
+      }
+      el.style.backgroundColor = "";
+    };
+    match();
+    const mo = new MutationObserver(match);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => mo.disconnect();
+  }, []);
+
   return (
     <section ref={ref} id="contact" className={`rd cb${on ? " is-on" : ""}`} dir={lang === "fa" ? "rtl" : "ltr"} lang={lang}>
       <div className="cb-wide">

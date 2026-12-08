@@ -3,12 +3,13 @@
 /* The team page. The hero repeats the home page's idea — a row of people
    with speech bubbles — except this time the people are us: our peep
    characters stand at the bottom of the hero, breathing gently; hover or tap
-   one and they say who they are, click to jump to their profile. Below:
-   profile cards (badge-style, echoing the lanyards), three working
-   principles, and the shared call-to-action band. */
-import { useEffect, useRef, useState } from "react";
+   one and they say who they are, click to open their portfolio page.
+   Below: three working principles and the shared call-to-action band. */
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useLang } from "@/i18n/LanguageProvider";
 import { TEAM, type TeamMember } from "@/data/teamMembers";
+import { portfolioHref } from "@/data/portfolios";
 import SiteNav from "../SiteNav";
 import CtaBand from "../CtaBand";
 import { Kicker } from "../ui/SectionHeader";
@@ -25,9 +26,7 @@ const COPY = {
     lead: "تیمی کوچک و کاربلد؛ اینجا همه طراحی می‌کنند، می‌سازند و تحویل می‌دهند و از اولین تماس تا لحظه‌ی انتشار کنار پروژه می‌مانند.",
     cta: "شروع پروژه",
     cta2: "نمونه‌کارها",
-    hint: "روی هر نفر بزنید تا خودش را معرفی کند.",
-    profilesKick: "اعضای تیم",
-    profilesTitle: "همان کسانی که پروژه‌ی شما را می‌سازند",
+    hint: "روی هر نفر بزنید تا خودش را معرفی کند و پورتفولیویش را ببینید.",
     principlesKick: "شیوه‌ی کار ما",
     principlesTitle: "سه اصل که همیشه رعایت می‌کنیم",
     principles: [
@@ -44,9 +43,7 @@ const COPY = {
     lead: "A small, senior team. Everyone here designs, builds, and ships — and stays close to your project from the first call to launch.",
     cta: "Start a project",
     cta2: "See our work",
-    hint: "Tap anyone to have them introduce themselves.",
-    profilesKick: "The people",
-    profilesTitle: "The ones who actually build your project",
+    hint: "Tap anyone to have them introduce themselves — and see their portfolio.",
     principlesKick: "How we work",
     principlesTitle: "Three things we never compromise on",
     principles: [
@@ -73,33 +70,12 @@ export default function TeamPage() {
   const { lang } = useLang();
   const c = COPY[lang];
   const [talk, setTalk] = useState<string | null>(null);
-  const cards = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
-  /* profile cards rise in as they come into view */
-  useEffect(() => {
-    const els = cards.current?.querySelectorAll(".tp-card");
-    if (!els) return;
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-in");
-            io.unobserve(e.target);
-          }
-        }),
-      { threshold: 0.2 },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [lang]);
-
+  /* open that person's portfolio page */
   const goTo = (id: string) => {
-    const el = document.getElementById(`member-${id}`);
-    if (!el) return;
-    el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
-    el.classList.remove("is-ping");
-    void el.offsetWidth;
-    el.classList.add("is-ping");
+    const href = portfolioHref(id);
+    if (href) router.push(href);
   };
 
   return (
@@ -146,32 +122,6 @@ export default function TeamPage() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="tp-profiles">
-        <SectionHeader kicker={c.profilesKick} title={c.profilesTitle} />
-        <div ref={cards} className="tp-grid">
-          {TEAM.map((m, i) => (
-            <article key={m.id} id={`member-${m.id}`} className="tp-card" style={{ "--accent-m": m.accent, "--i": i % 3 } as React.CSSProperties}>
-              <div className="tp-card__tile">
-                <span className="tp-card__badge" dir="ltr">
-                  <span>SUDO STUDIO</span>
-                  <span>No. {m.number}</span>
-                </span>
-                <Avatar m={m} className="tp-card__avatar" />
-              </div>
-              <div className="tp-card__body">
-                <h3>{m.name[lang]}</h3>
-                <ul className="tp-chips">
-                  {m.role[lang].split(" · ").map((r) => (
-                    <li key={r}>{r}</li>
-                  ))}
-                </ul>
-                <p>{m.bio[lang]}</p>
-              </div>
-            </article>
-          ))}
-        </div>
       </section>
 
       <section className="tp-principles">

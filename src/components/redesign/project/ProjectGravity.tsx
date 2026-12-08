@@ -9,7 +9,8 @@ import { projectKit } from "@/data/projectMedia";
 import SiteNav from "../SiteNav";
 import { clearHandoff, peekHandoff } from "../handoff";
 import GravityHero from "./GravityHero";
-import NextProject from "./NextProject";
+import Features from "./Features";
+import ProjectsShowcase from "../projects/ProjectsShowcase";
 import "../redesign.css";
 import "../works.css";
 import "./gravity.css";
@@ -44,7 +45,9 @@ export default function ProjectGravity({ slug }: { slug: string }) {
       <SiteNav />
       <main>
         <GravityHero kit={kit} heroSrc={hero.src} ratio={hero.ratio} lang={lang} />
-        <NextProject kit={kit} lang={lang} />
+        <Features kit={kit} lang={lang} />
+        {/* the rest of our work, in the same drifting row as the home page */}
+        <ProjectsShowcase variant="more" exclude={slug} />
       </main>
     </div>
   );

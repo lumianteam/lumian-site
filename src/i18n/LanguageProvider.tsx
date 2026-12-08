@@ -32,6 +32,9 @@ export function LanguageProvider({
   // hydrate from storage on mount (avoids SSR mismatch — starts "en" both sides)
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY) as Lang | null;
+    // deliberate: storage only exists in the browser, so the saved language
+    // can only be read after the first (server-matching) render
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (saved === "en" || saved === "fa") setLangState(saved);
     setReady(true);
   }, []);

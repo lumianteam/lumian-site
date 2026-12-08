@@ -22,13 +22,20 @@
   --r-pill: 999px; /* kickers, toggles */
   --btn-h: 48px;
   --btn-h-sm: 40px;
+}
+/* The default look of a redesigned section, at zero specificity. Sections
+   set their own background (white "why us", white team…); with :where()
+   theirs always wins, whatever order Next happens to load the stylesheets
+   in — after a client-side navigation the shared sheet can land last, and
+   a plain `.rd` rule would then repaint every section mint. */
+:where(.rd) {
   background: var(--base);
   color: var(--ink);
   font-family: var(--font-fa), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.4s, color 0.4s;
 }
-.rd[lang="en"] {
+:where(.rd[lang="en"]) {
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
 html[data-theme="dark"] .rd {
@@ -63,15 +70,20 @@ html:not([data-lang-ready]) .rd {
 }
 
 /* ---------- nav ---------- */
+/* The bar stays at the top of the screen on every page (as on main).
+   At the top of a page it's wide and see-through; once you scroll it
+   condenses into a centred, frosted bar with a hairline and a soft shadow. */
 .rd .nav {
-  position: absolute;
-  z-index: 10;
+  position: fixed;
+  z-index: 50;
   top: 0;
   left: 0;
   right: 0;
   height: 72px;
+  pointer-events: none; /* only the bar itself takes clicks */
 }
 .rd .nav .in {
+  pointer-events: auto;
   max-width: 1240px;
   height: 100%;
   margin: 0 auto;
@@ -80,6 +92,39 @@ html:not([data-lang-ready]) .rd {
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 20px;
+  border: 1px solid transparent;
+  border-radius: var(--r-lg);
+  transition:
+    max-width 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s,
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+.rd .nav.is-scrolled .in {
+  max-width: min(900px, calc(100% - 32px));
+  height: 60px;
+  margin-top: 12px;
+  padding: 0 10px 0 18px;
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 10px 40px -12px rgba(var(--shadow), 0.22);
+}
+.rd .nav.is-scrolled[dir="rtl"] .in,
+[dir="rtl"] .rd .nav.is-scrolled .in,
+.rd[dir="rtl"] .nav.is-scrolled .in {
+  padding: 0 18px 0 10px;
+}
+html[data-theme="dark"] .rd .nav.is-scrolled .in {
+  background: rgba(10, 23, 22, 0.72);
+  box-shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.6);
+}
+.rd .nav.is-scrolled .links {
+  gap: 22px;
 }
 .rd .brand {
   justify-self: start;
@@ -92,14 +137,19 @@ html:not([data-lang-ready]) .rd {
   letter-spacing: -0.02em;
   direction: ltr;
 }
-.rd .brand img {
-  width: 28px;
-  height: 28px;
+.rd .brand-mark {
   display: block;
+  width: 32px;
+  height: 32px;
+  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
-.rd .brand .logo-d,
-html[data-theme="dark"] .rd .brand .logo-l { display: none; }
-html[data-theme="dark"] .rd .brand .logo-d { display: block; }
+.rd .brand:hover .brand-mark {
+  transform: rotate(-10deg) scale(1.06);
+}
+/* dark: a thin white sticker edge so the dark cube reads on the dark bar */
+html[data-theme="dark"] .rd .brand-mark {
+  filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);
+}
 .rd .links {
   display: flex;
   gap: 30px;
@@ -463,8 +513,20 @@ html[data-theme="dark"] .rd .rd-btn--primary .dot {
   .rd .nav { height: 64px; }
   .rd .menu-sheet { top: 64px; }
   .rd .nav .in { padding: 0 14px; gap: 10px; }
+  .rd .nav.is-scrolled .in,
+  .rd[dir="rtl"] .nav.is-scrolled .in {
+    max-width: calc(100% - 24px);
+    height: 56px;
+    margin-top: 8px;
+    padding: 0 8px 0 12px;
+  }
+  .rd[dir="rtl"] .nav.is-scrolled .in { padding: 0 12px 0 8px; }
   .rd .brand { font-size: 17px; gap: 8px; }
-  .rd .brand img { width: 24px; height: 24px; }
+  .rd .brand-mark { width: 27px; height: 27px; }
+  /* thumb-sized controls in the bar */
+  .rd .lang { height: 40px; }
+  .rd .lang button { min-width: 38px; font-size: 13px; }
+  .rd .mode { width: 40px; height: 40px; }
   .rd .start { display: none; }
   .rd-btn { height: 46px; padding: 0 18px; font-size: 15px; }
   .rd-btn--sm { height: var(--btn-h-sm); padding: 0 14px; font-size: 14px; }

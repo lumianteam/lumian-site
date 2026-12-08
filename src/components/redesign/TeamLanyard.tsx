@@ -9,12 +9,14 @@ import * as React from "react";
 import { useLang } from "@/i18n/LanguageProvider";
 import SectionHeader from "./ui/SectionHeader";
 import { TEAM } from "@/data/teamMembers";
+import { portfolioHref } from "@/data/portfolios";
+import Link from "next/link";
 import Button from "./ui/Button";
 import "./team-lanyard.css";
 
 const COPY = {
-  fa: { kick: "تیم ما", title: "تیمی متخصص، از طراحی تا تحویل", lead: "طراحان و توسعه‌دهندگانی که از نخستین جلسه تا راه‌اندازی، مستقیماً روی پروژه‌ی شما کار می‌کنند.", cta: "آشنایی با تیم", flip: "برگرداندن کارت", about: "نقش", access: "دسترسی کامل", event: "SUDO STUDIO" },
-  en: { kick: "Our team", title: "Specialists, from design to delivery", lead: "Designers and engineers who work on your project directly, from the first meeting to launch.", cta: "Meet the team", flip: "Flip badge", about: "Role", access: "All access", event: "SUDO STUDIO" },
+  fa: { kick: "تیم ما", title: "تیمی متخصص، از طراحی تا تحویل", lead: "طراحان و توسعه‌دهندگانی که از نخستین جلسه تا راه‌اندازی، مستقیماً روی پروژه‌ی شما کار می‌کنند.", cta: "آشنایی با تیم", flip: "برگرداندن کارت", about: "نقش", access: "دسترسی کامل", event: "SUDO STUDIO", profile: "پروفایل کامل" },
+  en: { kick: "Our team", title: "Specialists, from design to delivery", lead: "Designers and engineers who work on your project directly, from the first meeting to launch.", cta: "Meet the team", flip: "Flip badge", about: "Role", access: "All access", event: "SUDO STUDIO", profile: "Full profile" },
 } as const;
 
 /* ---------- calm physics (much softer than the original) ---------- */
@@ -435,6 +437,14 @@ export default function TeamLanyard() {
                             <li key={s}>{s}</li>
                           ))}
                         </ul>
+                        {portfolioHref(m.id) && (
+                          <Link href={portfolioHref(m.id)!} className="lt-profile">
+                            {c.profile}
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                              <path d={lang === "fa" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
+                            </svg>
+                          </Link>
+                        )}
                         <div className="lt-back-foot">
                           <span dir="ltr">sudo studio · No. {number}</span>
                           <button type="button" onClick={() => toggleFlip(i)} aria-label={`${c.flip}: ${name}`} className="lt-flip">

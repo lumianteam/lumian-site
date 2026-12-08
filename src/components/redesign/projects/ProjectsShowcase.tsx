@@ -13,20 +13,24 @@
    The row is the list twice over, so the drift loops without a seam.
    Phones (and reduced motion) get a still row you swipe instead.
    Clicking flies the screenshot into the project page, the same way the
-   works page opens a project (handoff.ts). */
+   works page opens a project (handoff.ts).
+   variant "home": the six selected projects. variant "more": at the foot
+   of a project page, every other project (`exclude` = the one being
+   viewed), a little more compact, titled "More projects". */
 import { useRouter } from "next/navigation";
 import { useLang } from "@/i18n/LanguageProvider";
 import { projectKit, type ProjectKit } from "@/data/projectMedia";
+import { portfolioProjects } from "@/data/portfolio";
 import Button from "../ui/Button";
 import { Kicker } from "../ui/SectionHeader";
-import { openProject } from "../handoff";
+import { heroBg, openProject } from "../handoff";
 import "./projects.css";
 
 const SLUGS = ["buddy", "tennisor", "tog-academy", "vakilvakil", "discant", "pet-online"];
 
 const COPY = {
-  fa: { kick: "$ ls ~/projects", title: "کارهایی که ساخته‌ایم", all: "مشاهده‌ی همه‌ی پروژه‌ها", view: "مشاهده‌ی پروژه" },
-  en: { kick: "$ ls ~/projects", title: "Things we've built", all: "See all projects", view: "View project" },
+  fa: { kick: "$ ls ~/projects", title: "نمونه پروژه‌ها", more: "پروژه‌های دیگر", all: "مشاهده‌ی همه‌ی پروژه‌ها", view: "مشاهده‌ی پروژه" },
+  en: { kick: "$ ls ~/projects", title: "Selected projects", more: "More projects", all: "See all projects", view: "View project" },
 } as const;
 
 /* who peeks over each card (a cell of the hero's sprite, 5 × 4) and what
@@ -38,16 +42,22 @@ const PEEPS: Record<string, { cell: number; say: { fa: string; en: string } }> =
   vakilvakil: { cell: 12, say: { fa: "وکیلم رو پیدا کردم.", en: "Found my lawyer." } },
   discant: { cell: 17, say: { fa: "میز امشب رزرو شد!", en: "Tonight's table: booked!" } },
   "pet-online": { cell: 1, say: { fa: "نوبت دامپزشکی گرفتم.", en: "Vet visit booked." } },
+  salamatab: { cell: 13, say: { fa: "نوبت دکتر رو گرفتم.", en: "Doctor's visit booked." } },
+  pishfactor: { cell: 14, say: { fa: "پیش‌فاکتور رو فرستادم.", en: "Proforma sent!" } },
+  "game-account-bot": { cell: 6, say: { fa: "اکانت بازی‌ام رو خریدم!", en: "Got my game account!" } },
+  atrak: { cell: 5, say: { fa: "بار امروز رسید.", en: "Today's load arrived." } },
 };
 
 /* the first part of "LegalTech · Booking & Practice Management" */
 const field = (s: string) => s.split("·")[0].trim();
 
-export default function ProjectsShowcase() {
+export default function ProjectsShowcase({ variant = "home", exclude }: { variant?: "home" | "more"; exclude?: string }) {
   const { lang } = useLang();
   const c = COPY[lang];
   const router = useRouter();
-  const kits = SLUGS.map((s) => projectKit(s)).filter((k): k is ProjectKit => !!k);
+  const more = variant === "more";
+  const slugs = more ? portfolioProjects.map((p) => p.slug).filter((s) => s !== exclude) : SLUGS;
+  const kits = slugs.map((s) => projectKit(s)).filter((k): k is ProjectKit => !!k);
 
   const open = (kit: ProjectKit, e: React.MouseEvent<HTMLAnchorElement>) => {
     /* new tab / window: let the browser do it */
@@ -60,7 +70,7 @@ export default function ProjectsShowcase() {
       src: kit.hero.src,
       ratio: kit.hero.h / kit.hero.w,
       img: e.currentTarget.querySelector<HTMLElement>(".pw-cover"),
-      bg: document.documentElement.dataset.theme === "dark" ? kit.theme.deep : kit.theme.tint,
+      bg: heroBg(),
       /* the veil covers the page by now: start the project page at its top */
       go: () => {
         scrollTo({ top: 0, behavior: "instant" });
@@ -69,11 +79,24 @@ export default function ProjectsShowcase() {
     });
   };
 
+  const allButton = (
+    <Button href="/works">
+      {c.all}
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d={lang === "fa" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
+      </svg>
+    </Button>
+  );
+
   return (
-    <section id="projects" className="rd pw-sec" dir={lang === "fa" ? "rtl" : "ltr"} lang={lang}>
+    <section id={more ? "more-projects" : "projects"} className={`rd pw-sec${more ? " is-more" : ""}`} dir={lang === "fa" ? "rtl" : "ltr"} lang={lang}>
       <header className="pw-head">
-        <Kicker mono>{c.kick}</Kicker>
-        <h2 className="rd-h2">{c.title}</h2>
+        <div className="pw-head__text">
+          <Kicker mono>{c.kick}</Kicker>
+          <h2 className="rd-h2">{more ? c.more : c.title}</h2>
+        </div>
+        {/* project pages: the "all work" button sits beside the title */}
+        {more && allButton}
       </header>
 
       <div className="pw-row">
@@ -131,14 +154,7 @@ export default function ProjectsShowcase() {
         </ul>
       </div>
 
-      <div className="pw-all">
-        <Button href="/works">
-          {c.all}
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d={lang === "fa" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
-          </svg>
-        </Button>
-      </div>
+      {!more && <div className="pw-all">{allButton}</div>}
     </section>
   );
 }
