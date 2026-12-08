@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import PortfolioPage from "@/components/redesign/portfolio/PortfolioPage";
-import { getPortfolio, portfolioSlugs } from "@/data/portfolios";
+import { portfolioSlugs } from "@/data/portfolios";
+import { loadPortfolio } from "@/data/remote";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
-/* one static page per team member; unknown slugs 404 */
-export const dynamicParams = false;
+/* one page per team member — what they saved in the panel (/login), else
+   the built-in profile; new members render on first visit. Unknown slugs 404. */
+export const dynamicParams = true;
+export const revalidate = 30;
 
 export function generateStaticParams() {
   return portfolioSlugs().map((slug) => ({ slug }));
@@ -16,7 +19,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const p = getPortfolio(slug);
+  const p = await loadPortfolio(slug);
   if (!p) return {};
   const title = `${p.member.name.fa} (${p.member.name.en}) — ${SITE_NAME}`;
   return {
@@ -38,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PortfolioRoute({ params }: Props) {
   const { slug } = await params;
-  const data = getPortfolio(slug);
+  const data = await loadPortfolio(slug);
   if (!data) notFound();
 
   /* structured data: a person who works for the studio */
@@ -50,7 +53,7 @@ export default async function PortfolioRoute({ params }: Props) {
     jobTitle: data.member.role.en,
     description: data.about.en,
     url: `${SITE_URL}/team/${slug}`,
-    ...(data.photo ? { image: `${SITE_URL}${data.photo}` } : {}),
+    ...(data.photo ? { image: new URL(data.photo, SITE_URL).href } : {}),
     worksFor: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   };
 

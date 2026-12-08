@@ -280,7 +280,7 @@ export default function WorksOrbit() {
         </h1>
         <p className="lead">{c.lead}</p>
         <div className="ctas">
-          <Button href="/#contact">{c.cta}</Button>
+          <Button href="/contact">{c.cta}</Button>
           <Button variant="secondary" href="/">
             {c.cta2}
           </Button>

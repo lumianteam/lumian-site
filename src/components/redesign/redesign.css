@@ -534,3 +534,40 @@ html[data-theme="dark"] .rd .rd-btn--primary .dot {
 @media (prefers-reduced-motion: reduce) {
   .rd * { animation: none !important; transition: none !important; }
 }
+
+/* ---------- PixelIcon (ui/PixelIcon.tsx): the site's icon tile ---------- */
+.px-tile {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: #141a19;
+  clip-path: polygon(
+    25% 0, 75% 0, 75% 6.25%, 87.5% 6.25%, 87.5% 12.5%, 93.75% 12.5%, 93.75% 25%, 100% 25%,
+    100% 75%, 93.75% 75%, 93.75% 87.5%, 87.5% 87.5%, 87.5% 93.75%, 75% 93.75%, 75% 100%,
+    25% 100%, 25% 93.75%, 12.5% 93.75%, 12.5% 87.5%, 6.25% 87.5%, 6.25% 75%, 0 75%,
+    0 25%, 6.25% 25%, 6.25% 12.5%, 12.5% 12.5%, 12.5% 6.25%, 25% 6.25%
+  );
+  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+html[data-theme="dark"] .px-tile {
+  background: rgba(62, 207, 196, 0.14);
+}
+.px-tile--sm {
+  width: 40px;
+  height: 40px;
+}
+.px-tile--lg {
+  width: 64px;
+  height: 64px;
+}
+.rd .px-tile svg {
+  width: 46%;
+  height: 46%;
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

@@ -10,14 +10,14 @@ import BoxMark from "./BoxMark";
 
 const NAV = {
   fa: {
-    links: [["خدمات", "/#services"], ["نمونه‌کارها", "/works"], ["تیم", "/team"], ["تماس", "/#contact"]],
+    links: [["خدمات", "/#services"], ["نمونه‌کارها", "/works"], ["تیم", "/team"], ["تماس", "/contact"]],
     start: "شروع پروژه",
     theme: ["حالت روشن", "حالت تاریک"],
     lang: "زبان",
     menu: ["باز کردن منو", "بستن منو"],
   },
   en: {
-    links: [["Services", "/#services"], ["Work", "/works"], ["Team", "/team"], ["Contact", "/#contact"]],
+    links: [["Services", "/#services"], ["Work", "/works"], ["Team", "/team"], ["Contact", "/contact"]],
     start: "Start a project",
     theme: ["Light mode", "Dark mode"],
     lang: "Language",
@@ -94,7 +94,7 @@ export default function SiteNav() {
               </svg>
             )}
           </button>
-          <Button size="sm" className="start" href="/#contact">
+          <Button size="sm" className="start" href="/contact">
             <i className="dot" />
             {c.start}
           </Button>
@@ -120,7 +120,7 @@ export default function SiteNav() {
             </Link>
           ))}
         </nav>
-        <Button href="/#contact" onClick={close} className="menu-sheet__cta">
+        <Button href="/contact" onClick={close} className="menu-sheet__cta">
           <i className="dot" />
           {c.start}
         </Button>

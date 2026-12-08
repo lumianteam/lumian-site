@@ -122,3 +122,11 @@ export const themeOf = (slug: string) => THEMES[slug] ?? FALLBACK_THEME;
 
 /** the image a project opens on (used by "next project") */
 export const heroOf = (slug: string): Img => projectKit(slug)?.hero ?? { src: "", w: 1440, h: 900 };
+
+/** colours and phone screen for a project added from the admin panel
+    (see src/data/remote.ts) */
+export function setProjectLook(slug: string, theme: ProjectTheme, mobile: Img | null) {
+  THEMES[slug] = theme;
+  if (mobile) MOBILE[slug] = mobile;
+  else delete MOBILE[slug];
+}

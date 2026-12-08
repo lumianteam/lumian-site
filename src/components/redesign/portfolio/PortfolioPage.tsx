@@ -11,10 +11,12 @@
 import Link from "next/link";
 import { useLang } from "@/i18n/LanguageProvider";
 import { TEAM } from "@/data/teamMembers";
+import { mailto } from "@/data/contact";
 import { portfolioHref, type Portfolio } from "@/data/portfolios";
 import type { TeamMember } from "@/data/teamMembers";
 import SiteNav from "../SiteNav";
 import CtaBand from "../CtaBand";
+import SiteFooter from "../SiteFooter";
 import Button from "../ui/Button";
 import SectionHeader, { Kicker } from "../ui/SectionHeader";
 import IdLanyard from "./IdLanyard";
@@ -22,7 +24,6 @@ import GridPulse from "../ui/GridPulse";
 import "../redesign.css";
 import "./portfolio.css";
 
-const EMAIL = "lumian.team@gmail.com";
 
 const COPY = {
   fa: {
@@ -100,7 +101,7 @@ export default function PortfolioPage({ data }: { data: Portfolio & { member: Te
     .filter((k) => data.links[k])
     .map((k) => ({ href: data.links[k]!, label: LABEL[k], icon: ICON[k] }));
   const others = TEAM.filter((t) => t.id !== m.id);
-  const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(c.subject(name))}`;
+  const mail = mailto(c.subject(name));
 
   return (
     <div className="rd pf" dir={lang === "fa" ? "rtl" : "ltr"} lang={lang} style={{ "--acc": m.accent } as React.CSSProperties}>
@@ -300,6 +301,7 @@ export default function PortfolioPage({ data }: { data: Portfolio & { member: Te
       </section>
 
       <CtaBand />
+      <SiteFooter />
     </div>
   );
 }

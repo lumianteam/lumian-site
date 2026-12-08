@@ -647,7 +647,7 @@ export default function CrowdHero() {
         </p>
         {/* the box sits between the two buttons; everything is sent from it */}
         <div className="ctas">
-          <Button href="#contact">{c.cta}</Button>
+          <Button href="/contact">{c.cta}</Button>
           <div className="beacon" aria-hidden="true">
           <div className="btile">
             <BoxMark />

@@ -12,6 +12,7 @@ import { TEAM, type TeamMember } from "@/data/teamMembers";
 import { portfolioHref } from "@/data/portfolios";
 import SiteNav from "../SiteNav";
 import CtaBand from "../CtaBand";
+import SiteFooter from "../SiteFooter";
 import { Kicker } from "../ui/SectionHeader";
 import SectionHeader from "../ui/SectionHeader";
 import Button from "../ui/Button";
@@ -90,7 +91,7 @@ export default function TeamPage() {
           <h1>{c.title}</h1>
           <p className="rd-lead">{c.lead}</p>
           <div className="tp-ctas">
-            <Button href="/#contact">{c.cta}</Button>
+            <Button href="/contact">{c.cta}</Button>
             <Button variant="secondary" href="/works">
               {c.cta2}
             </Button>
@@ -140,6 +141,7 @@ export default function TeamPage() {
       </section>
 
       <CtaBand />
+      <SiteFooter />
     </div>
   );
 }

@@ -10,7 +10,6 @@ import BoxMark from "./BoxMark";
 import Button from "./ui/Button";
 import "./cta-band.css";
 
-const EMAIL = "lumian.team@gmail.com";
 
 const COPY = {
   fa: {
@@ -19,7 +18,6 @@ const COPY = {
     lead: "از نخستین گفت‌وگو تا راه‌اندازی، کنار شما هستیم.",
     cta: "شروع پروژه",
     cta2: "مشاهده‌ی نمونه‌کارها",
-    subject: "شروع پروژه با سودو استودیو",
   },
   en: {
     cmd: "sudo start --project",
@@ -27,7 +25,6 @@ const COPY = {
     lead: "From the first conversation to launch, we're with you.",
     cta: "Start a project",
     cta2: "See our work",
-    subject: "Starting a project with sudo studio",
   },
 } as const;
 
@@ -143,7 +140,7 @@ export default function CtaBand() {
             </div>
           </div>
           <div className="cb-ctas">
-            <Button href={`mailto:${EMAIL}?subject=${encodeURIComponent(c.subject)}`}>{c.cta}</Button>
+            <Button href="/contact">{c.cta}</Button>
             <Button variant="secondary" href="/works">
               {c.cta2}
             </Button>

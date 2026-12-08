@@ -16,7 +16,9 @@
    works page opens a project (handoff.ts).
    variant "home": the six selected projects. variant "more": at the foot
    of a project page, every other project (`exclude` = the one being
-   viewed), a little more compact, titled "More projects". */
+   viewed), a little more compact, titled "More projects".
+   variant "all": the foot of the works page — every project (built-in and
+   the ones added from the panel), titled "All projects", no button. */
 import { useRouter } from "next/navigation";
 import { useLang } from "@/i18n/LanguageProvider";
 import { projectKit, type ProjectKit } from "@/data/projectMedia";
@@ -29,8 +31,8 @@ import "./projects.css";
 const SLUGS = ["buddy", "tennisor", "tog-academy", "vakilvakil", "discant", "pet-online"];
 
 const COPY = {
-  fa: { kick: "$ ls ~/projects", title: "نمونه پروژه‌ها", more: "پروژه‌های دیگر", all: "مشاهده‌ی همه‌ی پروژه‌ها", view: "مشاهده‌ی پروژه" },
-  en: { kick: "$ ls ~/projects", title: "Selected projects", more: "More projects", all: "See all projects", view: "View project" },
+  fa: { kick: "$ ls ~/projects", title: "نمونه پروژه‌ها", more: "پروژه‌های دیگر", everything: "همه‌ی پروژه‌ها", all: "مشاهده‌ی همه‌ی پروژه‌ها", view: "مشاهده‌ی پروژه" },
+  en: { kick: "$ ls ~/projects", title: "Selected projects", more: "More projects", everything: "All projects", all: "See all projects", view: "View project" },
 } as const;
 
 /* who peeks over each card (a cell of the hero's sprite, 5 × 4) and what
@@ -51,11 +53,12 @@ const PEEPS: Record<string, { cell: number; say: { fa: string; en: string } }> =
 /* the first part of "LegalTech · Booking & Practice Management" */
 const field = (s: string) => s.split("·")[0].trim();
 
-export default function ProjectsShowcase({ variant = "home", exclude }: { variant?: "home" | "more"; exclude?: string }) {
+export default function ProjectsShowcase({ variant = "home", exclude }: { variant?: "home" | "more" | "all"; exclude?: string }) {
   const { lang } = useLang();
   const c = COPY[lang];
   const router = useRouter();
-  const more = variant === "more";
+  const all = variant === "all";
+  const more = variant === "more" || all; // "all" shares the compact look
   const slugs = more ? portfolioProjects.map((p) => p.slug).filter((s) => s !== exclude) : SLUGS;
   const kits = slugs.map((s) => projectKit(s)).filter((k): k is ProjectKit => !!k);
 
@@ -89,14 +92,14 @@ export default function ProjectsShowcase({ variant = "home", exclude }: { varian
   );
 
   return (
-    <section id={more ? "more-projects" : "projects"} className={`rd pw-sec${more ? " is-more" : ""}`} dir={lang === "fa" ? "rtl" : "ltr"} lang={lang}>
+    <section id={all ? "all-projects" : more ? "more-projects" : "projects"} className={`rd pw-sec${more ? " is-more" : ""}`} dir={lang === "fa" ? "rtl" : "ltr"} lang={lang}>
       <header className="pw-head">
         <div className="pw-head__text">
           <Kicker mono>{c.kick}</Kicker>
-          <h2 className="rd-h2">{more ? c.more : c.title}</h2>
+          <h2 className="rd-h2">{all ? c.everything : more ? c.more : c.title}</h2>
         </div>
         {/* project pages: the "all work" button sits beside the title */}
-        {more && allButton}
+        {more && !all && allButton}
       </header>
 
       <div className="pw-row">

@@ -1,0 +1,778 @@
+/* The contact page (contact/ContactPage.tsx). Tokens, Button, Kicker and the
+   pixel icon tile (.px-tile) from redesign.css. */
+/* a plain white page; only the boxes carry the site's mint */
+.ct {
+  min-height: 100svh;
+  background: var(--panel);
+}
+html[data-theme="dark"] .ct {
+  background: #0a1716;
+}
+
+/* ---------- hero ---------- */
+.ct-hero {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: clamp(48px, 7vw, 96px);
+}
+.ct-hero__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 112px 24px 0;
+}
+.ct-intro {
+  order: -1; /* text on the reading side, globe on the other */
+}
+.ct-intro .rd-kicker b {
+  color: var(--accent);
+}
+.ct-intro h1 {
+  margin: 18px 0 0;
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.ct[lang="fa"] .ct-intro h1 {
+  font-family: var(--font-fa), sans-serif;
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.ct-lead {
+  max-width: 520px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.95;
+}
+
+/* contact cards */
+.ct-ways {
+  display: grid;
+  gap: 10px;
+  max-width: 520px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ct-way {
+  position: relative;
+}
+.ct-way a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  padding: 10px;
+  padding-inline-end: 84px; /* room for the copy button */
+  border: 1px solid rgba(var(--ac), 0.16);
+  border-radius: var(--r-lg);
+  background: var(--base);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.4s;
+}
+html[data-theme="dark"] .ct-way a {
+  background: #0f1e1d;
+}
+.ct-way a:hover {
+  border-color: rgba(var(--ac), 0.45);
+  box-shadow: 0 24px 50px -30px rgba(var(--ac), 0.6);
+}
+/* a smaller tile than the page default */
+.ct-way .px-tile {
+  width: 46px;
+  height: 46px;
+}
+.ct-way a:hover .px-tile {
+  transform: rotate(-8deg) scale(1.06);
+}
+.ct-way__txt {
+  display: grid;
+  min-width: 0;
+}
+.ct-way__txt small {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.ct-way__txt b {
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 800;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ct-way__go {
+  display: none; /* the card itself is the action; label kept for wider cards */
+}
+.ct-copy {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 12px;
+  translate: 0 -50%;
+  min-width: 60px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--panel);
+  color: var(--ink2);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.ct-copy:hover {
+  border-color: rgba(var(--ac), 0.5);
+}
+/* copied: the same white button, a teal check instead of the word */
+.ct-copy {
+  display: inline-grid;
+  place-items: center;
+}
+.ct-copy svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  animation: ct-tick 0.35s ease-out both;
+}
+@keyframes ct-tick {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.ct-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ct-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ct-facts li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink2);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.ct-facts .px-tile {
+  width: 30px;
+  height: 30px;
+}
+
+/* ---------- the globe + the team at its foot ---------- */
+.ct-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.pglobe {
+  position: relative;
+  width: min(100%, 520px);
+  aspect-ratio: 1;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.pglobe:active {
+  cursor: grabbing;
+}
+.pglobe canvas {
+  display: block;
+}
+.ct-team {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -40px;
+}
+.ct-team ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ct-team li {
+  width: 58px;
+  height: 58px;
+  margin-inline-start: -12px;
+  overflow: hidden;
+  border: 3px solid var(--base);
+  border-radius: 50%;
+  background: #d3f4f0;
+  animation: ct-bob 3.4s ease-in-out calc(var(--i) * -0.6s) infinite;
+}
+.ct-team li:first-child {
+  margin-inline-start: 0;
+}
+.ct-team img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+@keyframes ct-bob {
+  50% {
+    translate: 0 -4px;
+  }
+}
+.ct-team__hi {
+  position: relative;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--panel);
+  box-shadow: 0 14px 30px -16px rgba(var(--shadow), 0.4);
+  font-size: 13px;
+  font-weight: 700;
+}
+.ct-team__hi::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 9px;
+  height: 9px;
+  margin-left: -5px;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transform: rotate(45deg);
+}
+html[data-theme="dark"] .ct-team__hi,
+html[data-theme="dark"] .ct-team__hi::after {
+  background: #0f1e1d;
+}
+.ct-team__on {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  color: #0b6f68;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+html[data-theme="dark"] .ct-team__on {
+  color: #7ff0e6;
+}
+.ct-team__on i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+}
+
+/* ---------- brief form ---------- */
+.ct-brief {
+  padding: clamp(56px, 7vw, 100px) 24px;
+  border-block: 1px solid var(--line); /* a line above and below the section */
+}
+.ct-brief__in {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 5vw, 72px);
+  max-width: 1120px;
+  margin: 0 auto;
+  align-items: start;
+}
+.ct-brief__head .rd-h2 {
+  margin-top: 14px;
+}
+.ct-brief__head p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.95;
+}
+.ct-tg {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 8px 16px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--base);
+  transition: border-color 0.3s;
+}
+.ct[dir="rtl"] .ct-tg {
+  padding: 8px 8px 8px 16px;
+}
+html[data-theme="dark"] .ct-tg {
+  background: #0f1e1d;
+}
+.ct-tg:hover {
+  border-color: rgba(var(--ac), 0.45);
+}
+.ct-tg span {
+  display: grid;
+}
+.ct-tg small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.ct-tg b {
+  font-size: 14.5px;
+  font-weight: 800;
+  text-align: start;
+}
+
+/* the brief: a small "new project" window */
+.ct-form {
+  overflow: hidden;
+  border: 1px solid rgba(var(--ac), 0.18);
+  border-radius: var(--r-lg);
+  background: var(--panel);
+  box-shadow: 0 30px 60px -40px rgba(var(--shadow), 0.45);
+}
+html[data-theme="dark"] .ct-form {
+  background: #0f1e1d;
+}
+.ct-form__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(var(--ac), 0.14);
+  background: var(--base);
+}
+html[data-theme="dark"] .ct-form__bar {
+  background: rgba(62, 207, 196, 0.06);
+}
+.ct-form__dots {
+  display: flex;
+  gap: 6px;
+}
+.ct-form__dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff6b5f;
+}
+.ct-form__dots i:nth-child(2) {
+  background: #f5bf4f;
+}
+.ct-form__dots i:nth-child(3) {
+  background: var(--teal);
+}
+.ct-form__path {
+  color: var(--muted);
+  font: 500 12.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+/* five pixels that fill in as the steps are done */
+.ct-form__progress {
+  display: flex;
+  gap: 3px;
+  margin-inline-start: auto;
+}
+.ct-form__progress i {
+  width: 10px;
+  height: 10px;
+  background: rgba(var(--ac), 0.16);
+  transition:
+    background-color 0.3s,
+    transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.ct-form__progress i.is-on {
+  background: var(--teal);
+  transform: scale(1.12);
+}
+
+.ct-form__body {
+  display: grid;
+  gap: 16px;
+  padding: 18px clamp(16px, 2.4vw, 24px) 20px;
+}
+/* name + contact on one row */
+.ct-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+/* a numbered step: "01 label" above its field */
+.ct-step {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+}
+.ct-step__head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.ct-step__no {
+  color: var(--accent);
+  font: 700 11.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+/* timeline: label and switch on one line */
+.ct-step.is-inline {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+/* fields: proper rounded inputs (pill for one line) */
+.ct-step input,
+.ct-step textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px; /* 16px: phones don't zoom into the field */
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+html[data-theme="dark"] .ct-step input,
+html[data-theme="dark"] .ct-step textarea {
+  background: #0a1716;
+}
+.ct-step textarea {
+  min-height: 92px;
+  padding: 12px 18px;
+  border-radius: 22px;
+  resize: vertical;
+  line-height: 1.75;
+}
+.ct-step input::placeholder,
+.ct-step textarea::placeholder {
+  color: color-mix(in srgb, var(--muted) 65%, transparent);
+}
+.ct-step input:focus,
+.ct-step textarea:focus {
+  border-color: rgba(var(--ac), 0.6);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(var(--ac), 0.12);
+}
+
+/* "what you need": chips with a little pixel checkbox */
+.ct-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ct-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 14px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--panel);
+  color: var(--ink2);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+html[data-theme="dark"] .ct-chips button {
+  background: #0a1716;
+}
+.ct-chips button:hover {
+  border-color: rgba(var(--ac), 0.45);
+}
+.ct-chips i {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  border: 2px solid rgba(var(--ac), 0.45);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.ct-chips button[aria-pressed="true"] {
+  border-color: rgba(var(--ac), 0.5);
+  background: var(--base);
+  color: var(--ink);
+}
+html[data-theme="dark"] .ct-chips button[aria-pressed="true"] {
+  background: rgba(62, 207, 196, 0.12);
+}
+.ct-chips button[aria-pressed="true"] i {
+  border-color: #141a19;
+  background: #141a19;
+  box-shadow: inset 0 0 0 2px var(--teal);
+}
+html[data-theme="dark"] .ct-chips button[aria-pressed="true"] i {
+  border-color: var(--teal);
+  background: var(--teal);
+  box-shadow: inset 0 0 0 2px #0a1716;
+}
+
+/* timeline: a segmented switch */
+.ct-seg {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  justify-self: start;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--base);
+}
+html[data-theme="dark"] .ct-seg {
+  background: #0a1716;
+}
+.ct-seg button {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.ct-seg button[aria-pressed="true"] {
+  background: #141a19;
+  color: var(--teal);
+}
+
+/* send sits inside the form, under the last step */
+.ct-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding-top: 4px;
+}
+.ct-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.ct-note.is-ok {
+  color: var(--accent);
+}
+.ct-note.is-ok span {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #062b27;
+  font-size: 12px;
+}
+.ct-note.is-err {
+  color: #c0392b;
+}
+html[data-theme="dark"] .ct-note.is-err {
+  color: #ff8a7a;
+}
+/* hidden from people, visible to form-filling bots */
+.ct-hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  inset-inline-start: -9999px;
+}
+.ct-send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.ct-send svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ct[dir="rtl"] .ct-send svg {
+  transform: scaleX(-1);
+}
+/* ---------- tablets ---------- */
+@media (max-width: 960px) {
+  .ct-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 92px;
+  }
+  .ct-intro {
+    order: 0; /* phones and tablets: globe first, then the details */
+  }
+  .pglobe {
+    width: min(100%, 420px);
+  }
+  .ct-ways,
+  .ct-lead {
+    max-width: none;
+  }
+  .ct-brief__in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 600px) {
+  .ct-hero__grid {
+    gap: 12px;
+    padding: 84px 16px 0;
+  }
+  .pglobe {
+    width: min(100%, 340px);
+  }
+  .ct-team {
+    margin-top: -28px;
+  }
+  .ct-team li {
+    width: 46px;
+    height: 46px;
+    margin-inline-start: -10px;
+  }
+  .ct-intro {
+    text-align: center;
+  }
+  .ct-intro .rd-kicker {
+    margin-top: 8px;
+  }
+  .ct-intro h1 {
+    margin-top: 14px;
+    font-size: 28px;
+  }
+  .ct-lead {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .ct-ways {
+    gap: 10px;
+    margin-top: 22px;
+    text-align: start;
+  }
+  .ct-way a {
+    min-height: 64px;
+    gap: 12px;
+    padding-inline-end: 64px;
+  }
+  .ct-way .px-tile {
+    width: 42px;
+    height: 42px;
+  }
+  .ct-way__txt b {
+    /* the long email may wrap after its @ instead of being cut off */
+    font-size: 15px;
+    line-height: 1.35;
+    white-space: normal;
+  }
+  .ct-copy {
+    min-width: 0;
+    height: 40px;
+    padding: 0 10px;
+    inset-inline-end: 10px;
+  }
+  .ct-facts {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 14px;
+    border: 1px solid rgba(var(--ac), 0.16);
+    border-radius: var(--r-lg);
+    background: var(--base);
+    text-align: start;
+  }
+  html[data-theme="dark"] .ct-facts {
+    background: #0f1e1d;
+  }
+  .ct-brief {
+    padding: 56px 16px 64px;
+  }
+  .ct-brief__head {
+    text-align: center;
+  }
+  .ct-tg {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: start;
+  }
+  /* the brief window on phones */
+  .ct-form__body {
+    padding: 16px;
+  }
+  .ct-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ct-chips button {
+    min-height: 40px;
+  }
+  .ct-step.is-inline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .ct-seg {
+    justify-self: stretch;
+  }
+  .ct-seg button {
+    padding: 0 8px;
+    font-size: 13px;
+  }
+  .ct-actions .ct-send {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-team li {
+    animation: none;
+  }
+}

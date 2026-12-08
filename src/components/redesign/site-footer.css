@@ -1,0 +1,294 @@
+/* The site footer (SiteFooter.tsx). Tokens, Button and the pixel icon tile
+   (.px-tile) from redesign.css. */
+.ft {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 44px) 0 0;
+  background: var(--panel);
+}
+html[data-theme="dark"] .ft {
+  background: #0a1716;
+}
+/* the site's faint dot grid, fading upward */
+.ft::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(var(--ac), 0.16) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 75%);
+  mask-image: linear-gradient(to top, #000, transparent 75%);
+  pointer-events: none;
+}
+.ft-in {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- top: brand · links · contact ---------- */
+.ft-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+}
+.ft-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  direction: ltr;
+}
+.ft-logo__mark {
+  width: 30px;
+  height: 30px;
+  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.ft-logo:hover .ft-logo__mark {
+  transform: rotate(-10deg) scale(1.06);
+}
+html[data-theme="dark"] .ft-logo__mark {
+  filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);
+}
+.ft-desc {
+  max-width: 320px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.85;
+}
+.ft-cmd {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 5px 10px;
+  border-radius: var(--r-xs);
+  background: #141a19;
+  color: #c3d4d2;
+  font: 500 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.ft-cmd b {
+  color: var(--teal);
+}
+
+.ft-h {
+  margin: 4px 0 10px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.ft-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.ft-cols ul,
+.ft-reach ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ft-cols a {
+  display: inline-block;
+  padding: 7px 0;
+  color: var(--muted);
+  font-size: 14px;
+  transition: color 0.2s;
+}
+.ft-cols a:hover {
+  color: var(--accent);
+}
+
+/* contact rows: pixel tile + label + value */
+.ft-reach ul {
+  gap: 4px;
+}
+.ft-reach a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+}
+.ft-reach a:hover .px-tile {
+  transform: rotate(-8deg) scale(1.06);
+}
+.ft-reach span {
+  display: grid;
+  min-width: 0;
+}
+.ft-reach small {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.ft-reach b {
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: start;
+  transition: color 0.2s;
+}
+.ft-reach a:hover b {
+  color: var(--accent);
+}
+.ft-reach .ft-start {
+  margin-top: 14px;
+}
+
+/* ---------- bottom row ---------- */
+.ft-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: clamp(28px, 4vw, 40px);
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.ft-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ft-status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
+}
+.ft-copy {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.ft-top-btn {
+  display: grid;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.ft-top-btn:hover {
+  transform: translateY(-3px);
+}
+
+/* ---------- the faint wordmark ---------- */
+.ft-word {
+  position: relative;
+  margin: -0.06em 0 -0.2em;
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: clamp(56px, 13vw, 190px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  text-align: center;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(to bottom, rgba(var(--ac), 0.22), rgba(var(--ac), 0.04));
+  -webkit-background-clip: text;
+  background-clip: text;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- tablets: brand on its own row ---------- */
+@media (max-width: 900px) {
+  .ft-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .ft-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- phones: one tidy column ----------
+   brand → the two link lists side by side → contact rows as a card with
+   a full-width button → status, then copyright with the top button */
+@media (max-width: 600px) {
+  .ft {
+    padding-top: 32px;
+  }
+  .ft-in {
+    padding: 0 16px;
+  }
+  .ft-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .ft-desc {
+    max-width: none;
+  }
+  .ft-cols {
+    gap: 12px;
+    padding: 4px 0;
+    border-block: 1px solid var(--line);
+  }
+  .ft-cols > div {
+    padding: 12px 0 8px;
+  }
+  .ft-cols a {
+    padding: 8px 0;
+    font-size: 14.5px;
+  }
+  .ft-reach {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--base);
+  }
+  html[data-theme="dark"] .ft-reach {
+    background: #0f1e1d;
+  }
+  .ft-reach .ft-h {
+    margin-top: 0;
+  }
+  .ft-reach ul {
+    gap: 10px;
+  }
+  .ft-reach a {
+    padding: 2px 0;
+  }
+  .ft-reach b {
+    font-size: 14.5px;
+  }
+  .ft-reach .ft-start {
+    display: flex;
+    width: 100%;
+    margin-top: 16px;
+  }
+  .ft-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    margin-top: 24px;
+  }
+  .ft-status {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .ft-copy {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 12.5px;
+  }
+  .ft-top-btn {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+  .ft-word {
+    font-size: 22vw;
+  }
+}

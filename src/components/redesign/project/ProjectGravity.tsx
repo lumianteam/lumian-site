@@ -11,6 +11,7 @@ import { clearHandoff, peekHandoff } from "../handoff";
 import GravityHero from "./GravityHero";
 import Features from "./Features";
 import ProjectsShowcase from "../projects/ProjectsShowcase";
+import SiteFooter from "../SiteFooter";
 import "../redesign.css";
 import "../works.css";
 import "./gravity.css";
@@ -49,6 +50,7 @@ export default function ProjectGravity({ slug }: { slug: string }) {
         {/* the rest of our work, in the same drifting row as the home page */}
         <ProjectsShowcase variant="more" exclude={slug} />
       </main>
+      <SiteFooter />
     </div>
   );
 }
