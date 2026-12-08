@@ -2,29 +2,6 @@
    from redesign.css (.rd); this matches the home hero's look. */
 
 /* ---------- shared bits (same as the home hero) ---------- */
-.wo .kick {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 30px;
-  padding: 4px 14px 4px 12px;
-  border-radius: 999px;
-  background: var(--soft);
-  border: 1px solid rgba(var(--ac), 0.22);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink2);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-}
-.wo .kick i {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--teal);
-  box-shadow: 0 0 0 4px rgba(62, 207, 196, 0.25);
-}
 .wo .lead {
   color: var(--muted);
   line-height: 1.95;
@@ -37,12 +14,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-}
-.wo .ctas .btn {
-  height: 48px;
-  padding: 0 22px;
-  border-radius: 14px;
-  font-size: 15.5px;
 }
 .rd .links a[aria-current="page"] {
   opacity: 1;
@@ -110,7 +81,7 @@ html[data-theme="dark"] .wo .dome {
   aspect-ratio: 2000 / 1095;
   padding: 0;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--r-md);
   background: var(--panel);
   box-shadow: 0 0 0 1px var(--line), 0 22px 44px -20px rgba(var(--shadow), 0.45);
   will-change: transform;
@@ -169,7 +140,7 @@ html[data-theme="dark"] .wo .dome {
   min-width: 200px;
   padding: 10px 16px 11px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--r-md);
   background: var(--panel);
   box-shadow: 0 18px 40px -16px rgba(var(--shadow), 0.45);
   text-align: center;
@@ -242,11 +213,10 @@ html[data-theme="dark"] .wo .dome {
 }
 
 @media (max-width: 699px) {
-  .wo-card { width: clamp(128px, 36vw, 170px); border-radius: 11px; }
+  .wo-card { width: clamp(128px, 36vw, 170px); border-radius: var(--r-sm); }
   .wo-copy { top: 47%; }
   .wo-copy h1 { font-size: clamp(28px, 8vw, 38px); }
   .wo-copy .lead { font-size: 14.5px; }
-  .wo-copy .ctas .btn { height: 44px; padding: 0 16px; font-size: 14.5px; }
   .wo-tag button { min-width: 180px; }
 }
 

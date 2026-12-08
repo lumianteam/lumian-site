@@ -6,10 +6,11 @@
    Click anywhere else (or Esc) and the orbit starts turning again. */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { useLang } from "@/i18n/LanguageProvider";
 import { getPortfolioProject } from "@/data/portfolio";
 import SiteNav from "./SiteNav";
+import Button from "./ui/Button";
+import { Kicker } from "./ui/SectionHeader";
 import { landOn, openProject, takeReturn } from "./handoff";
 import { themeOf } from "@/data/projectMedia";
 import "./redesign.css";
@@ -271,10 +272,9 @@ export default function WorksOrbit() {
       </div>
 
       <div className="wo-copy">
-        <span className="kick">
-          <i />
+        <Kicker className="kick">
           {c.kick} · {c.count(projects)}
-        </span>
+        </Kicker>
         <h1>
           {c.h1[0]}
           <br />
@@ -282,12 +282,10 @@ export default function WorksOrbit() {
         </h1>
         <p className="lead">{c.lead}</p>
         <div className="ctas">
-          <Link className="btn pri" href="/#contact">
-            {c.cta}
-          </Link>
-          <Link className="btn" href="/">
+          <Button href="/#contact">{c.cta}</Button>
+          <Button variant="secondary" href="/">
             {c.cta2}
-          </Link>
+          </Button>
         </div>
       </div>
     </section>

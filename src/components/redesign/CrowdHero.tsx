@@ -6,12 +6,13 @@
    their reply comes back — then the next one. Open Peeps (CC0) busts, cropped
    into /images/peeps/crowd.webp. */
 import { useEffect, useMemo, useRef } from "react";
-import Link from "next/link";
 import { animate, stagger } from "framer-motion";
 import { useLang } from "@/i18n/LanguageProvider";
 import BoxMark, { BOX } from "./BoxMark";
 import { needsFor, type Need } from "./needs";
 import SiteNav from "./SiteNav";
+import Button from "./ui/Button";
+import { Kicker } from "./ui/SectionHeader";
 import "./redesign.css";
 import "./crowd-hero.css";
 
@@ -615,10 +616,9 @@ export default function CrowdHero() {
       <SiteNav />
 
       <div className="hero">
-        <span className="kick">
-          <i />
+        <Kicker mono className="kick">
           <b>sudo</b> = superuser do
-        </span>
+        </Kicker>
         <h1>
           <span className="ph p1">
             <Words w={c.l1} />
@@ -647,9 +647,7 @@ export default function CrowdHero() {
         </p>
         {/* the box sits between the two buttons; everything is sent from it */}
         <div className="ctas">
-          <a className="btn pri" href="#contact">
-            {c.cta}
-          </a>
+          <Button href="#contact">{c.cta}</Button>
           <div className="beacon" aria-hidden="true">
           <div className="btile">
             <BoxMark />
@@ -667,9 +665,9 @@ export default function CrowdHero() {
             </div>
           </div>
           </div>
-          <Link className="btn" href="/works">
+          <Button variant="secondary" href="/works">
             {c.cta2}
-          </Link>
+          </Button>
         </div>
       </div>
 

@@ -5,10 +5,10 @@
    then settles into a gentle 3D tilt. A phone and floating UI cards orbit it,
    each drifting at its own depth with the pointer. */
 import { useEffect, useRef } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { ProjectKit } from "@/data/projectMedia";
 import { closeProject, noteLeaving } from "../handoff";
+import Button from "../ui/Button";
 import { BrowserBar, Phone, reducedMotion, useMagnetic } from "./bits";
 import { GV, num } from "./copy";
 
@@ -18,7 +18,7 @@ export default function GravityHero({ kit, heroSrc, ratio, lang }: { kit: Projec
   const router = useRouter();
   const root = useRef<HTMLElement>(null);
   const heroImg = useRef<HTMLImageElement>(null);
-  const visit = useMagnetic<HTMLAnchorElement>(0.25);
+  const visit = useMagnetic<HTMLAnchorElement & HTMLButtonElement>(0.25);
 
   const phone = kit.mobile;
   const cards = (live?.ui ?? []).filter((u) => ["nav", "button", "card", "form", "heading"].includes(u.kind)).slice(0, 2);
@@ -92,12 +92,12 @@ export default function GravityHero({ kit, heroSrc, ratio, lang }: { kit: Projec
       </div>
 
       <header className="gv-head">
-        <Link className="gv-back" href="/works" onClick={back}>
+        <Button variant="secondary" size="sm" href="/works" onClick={back}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d={lang === "fa" ? "M9 6l6 6-6 6" : "M15 6l-6 6 6 6"} />
           </svg>
           {c.back}
-        </Link>
+        </Button>
         <span className="gv-count" dir="ltr">
           <b>{num(kit.number, lang)}</b> / {num(kit.total, lang)}
         </span>
@@ -156,15 +156,14 @@ export default function GravityHero({ kit, heroSrc, ratio, lang }: { kit: Projec
 
       <div className="gv-hero-foot">
         {project.url ? (
-          <a ref={visit} className="gv-visit" href={project.url} target="_blank" rel="noopener noreferrer">
-            <i />
+          <Button ref={visit} variant="accent" href={project.url} external>
             {c.visit}
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d={lang === "fa" ? "M17 7L7 17M7 9v8h8" : "M7 17L17 7M9 7h8v8"} />
             </svg>
-          </a>
+          </Button>
         ) : (
-          <span className="gv-visit is-muted">{c.noLink}</span>
+          <span className="rd-btn rd-btn--secondary rd-btn--md is-static">{c.noLink}</span>
         )}
         <span className="gv-scroll" aria-hidden="true">
           <i />
