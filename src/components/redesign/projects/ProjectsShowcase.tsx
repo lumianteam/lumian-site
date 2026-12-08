@@ -7,6 +7,9 @@
    notch bitten out of the cover's bottom corner holding the "open" arrow on
    the same stepped-pixel tile as the "why us" icons. Name, summary and two
    service tags sit underneath.
+   Above each card, one of the hero's people peeks over the top as if
+   using that product; on hover they pop up a little and say how it went,
+   in the hero's speech-bubble style.
    The row is the list twice over, so the drift loops without a seam.
    Phones (and reduced motion) get a still row you swipe instead.
    Clicking flies the screenshot into the project page, the same way the
@@ -25,6 +28,17 @@ const COPY = {
   fa: { kick: "$ ls ~/projects", title: "کارهایی که ساخته‌ایم", all: "مشاهده‌ی همه‌ی پروژه‌ها", view: "مشاهده‌ی پروژه" },
   en: { kick: "$ ls ~/projects", title: "Things we've built", all: "See all projects", view: "View project" },
 } as const;
+
+/* who peeks over each card (a cell of the hero's sprite, 5 × 4) and what
+   they say about the product on hover */
+const PEEPS: Record<string, { cell: number; say: { fa: string; en: string } }> = {
+  buddy: { cell: 9, say: { fa: "حساب پروژه‌هام بالاخره مرتب شد!", en: "My projects finally add up!" } },
+  tennisor: { cell: 7, say: { fa: "زمین ساعت ۶ رو گرفتم!", en: "Got the 6 pm court!" } },
+  "tog-academy": { cell: 10, say: { fa: "دوره‌ی عکاسی رو خریدم.", en: "Bought the photo course." } },
+  vakilvakil: { cell: 12, say: { fa: "وکیلم رو پیدا کردم.", en: "Found my lawyer." } },
+  discant: { cell: 17, say: { fa: "میز امشب رزرو شد!", en: "Tonight's table: booked!" } },
+  "pet-online": { cell: 1, say: { fa: "نوبت دامپزشکی گرفتم.", en: "Vet visit booked." } },
+};
 
 /* the first part of "LegalTech · Booking & Practice Management" */
 const field = (s: string) => s.split("·")[0].trim();
@@ -66,8 +80,18 @@ export default function ProjectsShowcase() {
         <ul className="pw-track" style={{ "--n": kits.length } as React.CSSProperties}>
           {[...kits, ...kits].map((k, i) => {
             const copy = i >= kits.length; // the second pass, for the loop
+            const peep = PEEPS[k.project.slug];
             return (
               <li key={`${k.project.slug}-${i}`} className={copy ? "is-copy" : undefined} aria-hidden={copy || undefined}>
+                {peep && (
+                  <span className="pw-peep" style={{ "--c": peep.cell % 5, "--r": Math.floor(peep.cell / 5), "--k": i % 3 } as React.CSSProperties} aria-hidden="true">
+                    <span className="pw-say" dir={lang === "fa" ? "rtl" : "ltr"}>
+                      <b>✓</b>
+                      {peep.say[lang]}
+                    </span>
+                    <i className="pw-peep__im" />
+                  </span>
+                )}
                 <a
                   className="pw-card"
                   href={`/works/${k.project.slug}`}
