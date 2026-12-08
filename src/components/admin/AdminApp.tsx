@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import BoxMark from "@/components/redesign/BoxMark";
 import { ApiError, api } from "@/lib/api";
-import { Field, SaveBar, Text, errText } from "./fields";
+import { Field, Password, SaveBar, Text, errText } from "./fields";
 import LeadsPanel from "./LeadsPanel";
 import PortfolioEditor from "./PortfolioEditor";
 import ProjectsPanel from "./ProjectsPanel";
@@ -170,7 +170,7 @@ function Login({ onIn }: { onIn: (token: string, user: User) => void }) {
             <Text value={username} onChange={setUsername} dir="ltr" required autoComplete="username" />
           </Field>
           <Field label="رمز عبور">
-            <Text value={password} onChange={setPassword} dir="ltr" type="password" required autoComplete="current-password" />
+            <Password value={password} onChange={setPassword} autoComplete="current-password" />
           </Field>
           {error && (
             <p className="adm-status is-err" role="alert">
@@ -273,10 +273,10 @@ function Account({ token, me }: { token: string; me: User }) {
       <form className="adm-card adm-grid" onSubmit={submit}>
         <h3 className="adm-card__title is-wide">تغییر رمز عبور</h3>
         <Field label="رمز فعلی">
-          <Text value={current} onChange={setCurrent} dir="ltr" type="password" required autoComplete="current-password" />
+          <Password value={current} onChange={setCurrent} autoComplete="current-password" />
         </Field>
         <Field label="رمز تازه" hint="حداقل ۸ نویسه">
-          <Text value={next} onChange={setNext} dir="ltr" type="password" required minLength={8} autoComplete="new-password" />
+          <Password value={next} onChange={setNext} minLength={8} autoComplete="new-password" />
         </Field>
         <SaveBar saving={saving} msg={msg} error={error} label="تغییر رمز" />
       </form>

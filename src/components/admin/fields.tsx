@@ -222,3 +222,20 @@ export function SaveBar({ saving, msg, error, label = "ذخیره", children }: 
 }
 
 export const errText = (e: unknown) => (e instanceof Error ? e.message : "خطایی پیش آمد");
+
+/** a password box with an eye button that shows / hides what's typed */
+export function Password({ value, onChange, autoComplete, minLength, required = true }: { value: string; onChange: (v: string) => void; autoComplete: string; minLength?: number; required?: boolean }) {
+  const [show, setShow] = useState(false);
+  return (
+    <span className="adm-pass">
+      <input className="adm-input" dir="ltr" type={show ? "text" : "password"} value={value} onChange={(e) => onChange(e.target.value)} autoComplete={autoComplete} minLength={minLength} required={required} />
+      <button type="button" className="adm-pass__eye" aria-label={show ? "پنهان کردن رمز" : "نمایش رمز"} aria-pressed={show} onClick={() => setShow((s) => !s)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+          <circle cx="12" cy="12" r="3" />
+          {show && <path d="M4 4l16 16" />}
+        </svg>
+      </button>
+    </span>
+  );
+}

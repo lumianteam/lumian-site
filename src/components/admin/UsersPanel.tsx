@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/api";
-import { Field, LField, SaveBar, Text, errText } from "./fields";
+import { Field, LField, Password, SaveBar, Text, errText } from "./fields";
 import PortfolioEditor from "./PortfolioEditor";
 import { emptyL, when, type L, type Role, type User } from "./types";
 
@@ -12,6 +12,7 @@ export default function UsersPanel({ token, me }: { token: string; me: User }) {
   const [err, setErr] = useState("");
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<User | null>(null);
+  const [resetting, setResetting] = useState<number | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -35,13 +36,6 @@ export default function UsersPanel({ token, me }: { token: string; me: User }) {
       alert(errText(e));
       return false;
     }
-  };
-
-  const resetPassword = async (u: User) => {
-    const pw = prompt(`رمز عبور تازه برای «${u.username}» (حداقل ۸ نویسه):`);
-    if (!pw) return;
-    if (pw.length < 8) return alert("رمز باید حداقل ۸ نویسه باشد.");
-    if (await patch(u, { password: pw })) alert("رمز عوض شد. آن را امن به دست کاربر برسانید.");
   };
 
   const remove = async (u: User) => {
@@ -121,8 +115,8 @@ export default function UsersPanel({ token, me }: { token: string; me: User }) {
                   پورتفولیو
                 </button>
               )}
-              <button type="button" className="adm-mini" onClick={() => resetPassword(u)}>
-                تغییر رمز
+              <button type="button" className="adm-mini" aria-expanded={resetting === u.id} onClick={() => setResetting(resetting === u.id ? null : u.id)}>
+                {resetting === u.id ? "بستن" : "رمز جدید"}
               </button>
               {u.id !== me.id && (
                 <>
@@ -135,6 +129,7 @@ export default function UsersPanel({ token, me }: { token: string; me: User }) {
                 </>
               )}
             </div>
+            {resetting === u.id && <ResetPassword user={u} token={token} onDone={() => setResetting(null)} />}
           </div>
         ))}
       </div>
@@ -190,6 +185,36 @@ function NewUser({ token, onDone }: { token: string; onDone: (u: User) => void }
       )}
       <LField label="نام نمایشی" value={name} onChange={setName} />
       <SaveBar saving={saving} error={error} label="ساخت حساب" />
+    </form>
+  );
+}
+
+/* the admin sets a new password for someone who forgot theirs */
+function ResetPassword({ user, token, onDone }: { user: User; token: string; onDone: () => void }) {
+  const [pw, setPw] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [msg, setMsg] = useState("");
+  const [error, setError] = useState("");
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    setError("");
+    try {
+      await api(`/api/users/${user.id}`, { method: "PATCH", json: { password: pw }, token });
+      setMsg(`رمز تازه‌ی «${user.username}» ثبت شد — امن به دستش برسانید.`);
+      setTimeout(onDone, 2500);
+    } catch (err) {
+      setError(errText(err));
+    } finally {
+      setSaving(false);
+    }
+  };
+  return (
+    <form className="adm-reset" onSubmit={submit}>
+      <Field label={`رمز تازه برای @${user.username}`} hint="حداقل ۸ نویسه. رمز قبلی دیگر کار نمی‌کند.">
+        <Password value={pw} onChange={setPw} minLength={8} autoComplete="new-password" />
+      </Field>
+      <SaveBar saving={saving} msg={msg} error={error} label="ثبت رمز جدید" />
     </form>
   );
 }
