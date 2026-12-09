@@ -1,0 +1,44 @@
+/* the opening screen (SiteLoader.tsx) */
+.sl {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483600;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #101820;
+  /* safety net: if script never runs, the screen still goes away */
+  animation: sl-away 0.5s ease 6s forwards;
+}
+html[data-theme="dark"] .sl {
+  background: #0b0e12;
+  color: #fff;
+}
+/* seen already this visit: hidden from the first paint */
+html.loader-seen .sl {
+  display: none;
+}
+.sl-inner {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  opacity: 0; /* GSAP shows it once the pieces are in their start places */
+}
+.sl-mark {
+  display: block;
+  overflow: visible;
+}
+.sl-word {
+  display: flex;
+  font: 700 19px/1 var(--font-display), var(--font-sans), sans-serif;
+  letter-spacing: -0.01em;
+}
+.sl-word span {
+  display: inline-block;
+}
+@keyframes sl-away {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}

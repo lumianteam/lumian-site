@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
 import InlineScript from "@/components/theme/InlineScript";
+import SiteLoader from "@/components/loader/SiteLoader";
 import "./globals.css";
 
 const inter = Inter({
@@ -42,7 +43,7 @@ const iranSans = localFont({
   display: "swap",
 });
 
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("lumian-lang")==="fa"){var d=document.documentElement;d.lang="fa";d.dir="rtl";d.dataset.lang="fa";d.setAttribute("data-theme","light")}}catch(e){}})()`;
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("sudo-loaded"))document.documentElement.classList.add("loader-seen");if(localStorage.getItem("lumian-lang")==="fa"){var d=document.documentElement;d.lang="fa";d.dir="rtl";d.dataset.lang="fa";d.setAttribute("data-theme","light")}}catch(e){}})()`;
 
 export const metadata: Metadata = {
   title: "sudo studio — Web Design & Development",
@@ -78,6 +79,8 @@ export default function RootLayout({
         className="min-h-screen bg-background text-foreground antialiased"
         suppressHydrationWarning
       >
+        {/* the opening screen, once per visit */}
+        <SiteLoader />
         {children}
       </body>
     </html>
