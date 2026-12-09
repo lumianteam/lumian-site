@@ -299,6 +299,9 @@ export default function TeamLanyard() {
     const a = anchorOf(i);
     if (!a) return;
     Object.assign(pointer.current, { id: e.pointerId, index: i, x: e.clientX, y: e.clientY, moved: false, lastT: performance.now(), grab: Math.max(40, Math.hypot(e.clientX - a.x, e.clientY - a.y)) });
+    /* phones: the row scrolls sideways, so a finger swipes it instead of
+       swinging the badge (a tap still flips it) */
+    if (e.pointerType !== "mouse" && layout.scroll) return;
     e.currentTarget.setPointerCapture(e.pointerId);
   };
   const onMove = (i: number) => (e: React.PointerEvent<HTMLDivElement>) => {
@@ -307,6 +310,10 @@ export default function TeamLanyard() {
     const S = sim.current;
     if (!p.moved && Math.hypot(e.clientX - p.x, e.clientY - p.y) > 6) {
       p.moved = true;
+      if (e.pointerType !== "mouse" && layout.scroll) {
+        p.id = -1; // a swipe: leave it to the scroll
+        return;
+      }
       S.drag = i;
     }
     if (!p.moved) return;

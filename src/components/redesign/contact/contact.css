@@ -582,8 +582,12 @@ html[data-theme="dark"] .ct-seg {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end; /* the far side of the form: left in Persian, right in English */
   gap: 10px 16px;
   padding-top: 4px;
+}
+.ct-actions .ct-send {
+  order: 2; /* the button stays at the very edge; a status note sits beside it */
 }
 .ct-note {
   display: inline-flex;

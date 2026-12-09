@@ -4,7 +4,7 @@
    Click a card: the orbit eases to a stop with that card swung into view.
    Click it again: it grows to fill the screen and becomes the project page.
    Click anywhere else (or Esc) and the orbit starts turning again. */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLang } from "@/i18n/LanguageProvider";
 import { getPortfolioProject } from "@/data/portfolio";
@@ -15,9 +15,9 @@ import { heroBg, landOn, openProject, takeReturn } from "./handoff";
 import "./redesign.css";
 import "./works.css";
 
-/* the screenshots on the orbit — each opens its project */
-/* all orbit screenshots are 2000 px wide; their heights are listed */
-const CARDS: { slug: string; src: string; h?: number }[] = [
+/* the built-in orbit (used until the admin picks projects in the panel):
+   screenshots 2000 px wide, their heights listed */
+const BUILT_IN: { slug: string; src: string; h?: number }[] = [
   { slug: "buddy", src: "/images/projects/buddy/landing", h: 1095 },
   { slug: "tennisor", src: "/images/projects/tennisor/home", h: 1090 },
   { slug: "tog-academy", src: "/images/projects/tog-academy/home", h: 1091 },
@@ -27,6 +27,24 @@ const CARDS: { slug: string; src: string; h?: number }[] = [
   { slug: "pet-online", src: "/images/projects/pet-online/home", h: 1095 },
   { slug: "buddy", src: "/images/projects/buddy/health", h: 1091 },
 ];
+
+type Card = { slug: string; full: string; thumb: string; ratio: number };
+export const ORBIT_MAX = 6;
+
+const DEFAULT_CARDS: Card[] = BUILT_IN.map((k) => ({ slug: k.slug, full: `${k.src}.webp`, thumb: `${k.src}-thumb.webp`, ratio: (k.h ?? 1095) / 2000 }));
+
+/** the admin's picks (up to six, one card each), else the built-in orbit */
+function cardsFor(slugs: string[] | null | undefined): Card[] {
+  if (!slugs?.length) return DEFAULT_CARDS;
+  const out: Card[] = [];
+  for (const slug of slugs.slice(0, ORBIT_MAX)) {
+    const known = DEFAULT_CARDS.find((c) => c.slug === slug);
+    const p = getPortfolioProject(slug);
+    if (known) out.push(known);
+    else if (p) out.push({ slug, full: p.shot.full, thumb: p.shot.thumb, ratio: p.cover.height / p.cover.width });
+  }
+  return out.length ? out : DEFAULT_CARDS;
+}
 
 const COPY = {
   fa: {
@@ -51,7 +69,7 @@ const COPY = {
 
 const SPIN = (Math.PI * 2) / 46; // one turn every 46s
 
-export default function WorksOrbit() {
+export default function WorksOrbit({ slugs }: { slugs?: string[] | null }) {
   const { lang } = useLang();
   const c = COPY[lang];
   const router = useRouter();
@@ -62,6 +80,9 @@ export default function WorksOrbit() {
   const [opening, setOpening] = useState(false);
   const selRef = useRef<number | null>(null);
   const hoverRef = useRef(false);
+  const key = slugs?.join(",") ?? "";
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed by the slugs' text, not the array's identity
+  const CARDS = useMemo(() => cardsFor(slugs), [key]);
   const projects = new Set(CARDS.map((k) => k.slug)).size;
 
   /* the orbit itself: one rAF loop writes every card's position */
@@ -103,7 +124,7 @@ export default function WorksOrbit() {
        fly the image home onto it, then let the orbit turn again */
     const ret = takeReturn();
     if (ret) {
-      let i = CARDS.findIndex((k) => k.slug === ret.slug && `${k.src}.webp` === ret.src);
+      let i = CARDS.findIndex((k) => k.slug === ret.slug && k.full === ret.src);
       if (i < 0) i = CARDS.findIndex((k) => k.slug === ret.slug);
       if (i >= 0) {
         selRef.current = i;
@@ -178,7 +199,7 @@ export default function WorksOrbit() {
       cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, []);
+  }, [CARDS]);
 
   const pick = useCallback((i: number | null) => {
     selRef.current = i;
@@ -195,14 +216,14 @@ export default function WorksOrbit() {
       setOpening(true);
       openProject({
         slug: card.slug,
-        src: `${card.src}.webp`,
-        ratio: (card.h ?? 1095) / 2000,
+        src: card.full,
+        ratio: card.ratio,
         img: cardRefs.current[i]?.querySelector("img"),
         bg: heroBg(),
         go: () => router.push(href),
       });
     },
-    [router],
+    [router, CARDS],
   );
 
   /* Esc or a click on empty space starts the orbit again */
@@ -237,7 +258,7 @@ export default function WorksOrbit() {
           const name = p ? p.name[lang] : k.slug;
           return (
             <button
-              key={k.src}
+              key={`${k.full}-${i}`}
               ref={(el) => {
                 cardRefs.current[i] = el;
               }}
@@ -248,7 +269,7 @@ export default function WorksOrbit() {
               onClick={() => (sel === i ? open(i) : pick(i))}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${k.src}-thumb.webp`} alt="" draggable={false} loading={i < 4 ? "eager" : "lazy"} />
+              <img src={k.thumb} alt="" draggable={false} loading={i < 4 ? "eager" : "lazy"} />
             </button>
           );
         })}

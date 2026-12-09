@@ -23,7 +23,7 @@ export const TEAM: TeamMember[] = [
     },
     avatar: "/images/team/peeps/aref-pourhashemi.webp",
     initials: "AP",
-    accent: "#0c9c93",
+    accent: "#139ba9",
     number: "417",
   },
   {
@@ -49,7 +49,7 @@ export const TEAM: TeamMember[] = [
     },
     avatar: "/images/team/peeps/mehran-hatami.webp",
     initials: "MH",
-    accent: "#2bb5ab",
+    accent: "#2eb4c2",
     number: "862",
   },
   {
@@ -62,7 +62,7 @@ export const TEAM: TeamMember[] = [
     },
     avatar: "/images/team/peeps/shirin-mohebi.webp",
     initials: "SM",
-    accent: "#0e6e67",
+    accent: "#116e77",
     number: "918",
   },
   {
@@ -75,7 +75,7 @@ export const TEAM: TeamMember[] = [
     },
     avatar: "/images/team/peeps/mahdie-saffar.webp",
     initials: "MS",
-    accent: "#1d4d48",
+    accent: "#1e4d52",
     number: "765",
   },
   {
@@ -87,7 +87,7 @@ export const TEAM: TeamMember[] = [
       en: "UI/UX designer mapping the flows and details so every screen feels obvious to use.",
     },
     initials: "RF",
-    accent: "#3ecfc4",
+    accent: "#41cddd",
     number: "773",
   },
 ];

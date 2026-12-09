@@ -96,7 +96,7 @@ export async function loadPortfolio(slug: string): Promise<(Portfolio & { member
     bio: d.member.bio,
     avatar: d.member.avatar ?? team?.avatar,
     initials: d.member.initials || team?.initials || "",
-    accent: d.member.accent || team?.accent || "#0c9c93",
+    accent: d.member.accent || team?.accent || "#139ba9",
     number: d.member.number || team?.number || "000",
   };
   const p = [...d.pillars, blank, blank, blank];

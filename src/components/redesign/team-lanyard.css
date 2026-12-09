@@ -30,6 +30,15 @@ html[data-theme="dark"] .lt {
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.lt-stage.is-scroll::-webkit-scrollbar {
+  display: none;
+}
+/* in the sideways row a finger may scroll across the badges too */
+.lt-stage.is-scroll .lt-card {
+  touch-action: pan-x pan-y;
 }
 .lt-row {
   position: relative;

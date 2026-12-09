@@ -37,7 +37,7 @@ const COPY = {
 
 /* who peeks over each card (a cell of the hero's sprite, 5 × 4) and what
    they say about the product on hover */
-const PEEPS: Record<string, { cell: number; say: { fa: string; en: string } }> = {
+export const PEEPS: Record<string, { cell: number; say: { fa: string; en: string } }> = {
   buddy: { cell: 9, say: { fa: "حساب پروژه‌هام بالاخره مرتب شد!", en: "My projects finally add up!" } },
   tennisor: { cell: 7, say: { fa: "زمین ساعت ۶ رو گرفتم!", en: "Got the 6 pm court!" } },
   "tog-academy": { cell: 10, say: { fa: "دوره‌ی عکاسی رو خریدم.", en: "Bought the photo course." } },

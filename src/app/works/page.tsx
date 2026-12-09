@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import WorksOrbit from "@/components/redesign/WorksOrbit";
-import ProjectsShowcase from "@/components/redesign/projects/ProjectsShowcase";
+import ProjectsIndex from "@/components/redesign/projects/ProjectsIndex";
 import SiteFooter from "@/components/redesign/SiteFooter";
 import RemoteProjects from "@/components/redesign/RemoteProjects";
 import { fetchRemoteProjects } from "@/data/remote";
+import { apiSafe } from "@/lib/api";
 
 /* projects added from the panel show up within half a minute */
 export const revalidate = 30;
@@ -16,14 +17,14 @@ export const metadata: Metadata = {
 };
 
 export default async function WorksPage() {
-  const remote = await fetchRemoteProjects();
+  const [remote, orbit] = await Promise.all([fetchRemoteProjects(), apiSafe<{ slugs: string[] | null }>("/api/settings/works-orbit", 30)]);
   return (
     <LanguageProvider lightOnlyFa={false} fallback="fa">
       <RemoteProjects projects={remote} />
       <main>
-        <WorksOrbit />
-        {/* every project, in the same drifting row as the project pages */}
-        <ProjectsShowcase variant="all" />
+        <WorksOrbit slugs={orbit?.slugs} />
+        {/* every project as a list — stays tidy however many there are */}
+        <ProjectsIndex />
       </main>
       <SiteFooter />
     </LanguageProvider>

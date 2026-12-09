@@ -77,7 +77,7 @@ const MOBILE: Record<string, Img> = {
   tennisor: { src: "/images/projects/tennisor/mobile.webp", w: 748, h: 1308 },
 };
 
-const FALLBACK_THEME: ProjectTheme = { accent: "#0c9c93", second: "#e3f5f1", tint: "#e3f5f1", deep: "#131c1b", onAccent: "#ffffff" };
+const FALLBACK_THEME: ProjectTheme = { accent: "#139ba9", second: "#e3f6f6", tint: "#e3f6f6", deep: "#131c1b", onAccent: "#ffffff" };
 
 export type ProjectKit = {
   project: PortfolioProject;

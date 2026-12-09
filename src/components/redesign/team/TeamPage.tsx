@@ -5,7 +5,7 @@
    characters stand at the bottom of the hero, breathing gently; hover or tap
    one and they say who they are, click to open their portfolio page.
    Below: three working principles and the shared call-to-action band. */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLang } from "@/i18n/LanguageProvider";
 import { TEAM, type TeamMember } from "@/data/teamMembers";
@@ -29,11 +29,11 @@ const COPY = {
     cta2: "نمونه‌کارها",
     hint: "روی هر نفر بزنید تا خودش را معرفی کند و پورتفولیویش را ببینید.",
     principlesKick: "شیوه‌ی کار ما",
-    principlesTitle: "سه اصل که همیشه رعایت می‌کنیم",
+    principlesTitle: "اصولی که روی آن‌ها کوتاه نمی‌آییم",
     principles: [
-      ["تیمی کوچک و ارشد", "هر عضو تیم خودش طراحی می‌کند، می‌سازد و تحویل می‌دهد؛ کار به دست کم‌تجربه‌ها سپرده نمی‌شود."],
-      ["بدون واسطه", "همان کسی که پروژه را می‌سازد، همان کسی است که با او حرف می‌زنید."],
-      ["از اولین تماس تا انتشار", "از نخستین گفت‌وگو تا روز راه‌اندازی و بعد از آن، کنار پروژه می‌مانیم."],
+      ["تیمی کوچک، با تجربه‌ی واقعی", "هر پروژه را متخصصان باسابقه‌ی تیم از ابتدا تا انتها پیش می‌برند؛ هیچ بخشی از کار به نیروی کم‌تجربه سپرده نمی‌شود."],
+      ["ارتباط مستقیم، بدون واسطه", "با همان متخصصی گفت‌وگو می‌کنید که محصولتان را طراحی و پیاده‌سازی می‌کند؛ تصمیم‌ها سریع‌تر گرفته می‌شوند و چیزی در میانه‌ی راه گم نمی‌شود."],
+      ["همراه، از ایده تا پس از انتشار", "از نخستین جلسه و تحلیل نیاز تا راه‌اندازی، پشتیبانی و توسعه‌های بعدی، در تمام مسیر کنار پروژه‌ی شما می‌مانیم."],
     ] as [string, string][],
     say: (m: TeamMember) => `سلام! من ${m.name.fa} هستم.`,
   },
@@ -46,15 +46,113 @@ const COPY = {
     cta2: "See our work",
     hint: "Tap anyone to have them introduce themselves — and see their portfolio.",
     principlesKick: "How we work",
-    principlesTitle: "Three things we never compromise on",
+    principlesTitle: "Principles we don't compromise on",
     principles: [
-      ["Small and senior", "Everyone designs, builds and ships their own work — nothing gets handed down to juniors."],
-      ["No middlemen", "The person building your project is the person you talk to."],
-      ["First call to launch", "From the first conversation to launch day and beyond, we stay with the project."],
+      ["A small team with real seniority", "Every project is led end to end by experienced specialists — no part of the work is handed down to juniors."],
+      ["Direct access, no middlemen", "You work with the people who design and build your product, so decisions move faster and nothing gets lost in translation."],
+      ["With you well beyond launch", "From the first workshop through launch, support and future iterations, we stay with your project all the way."],
     ] as [string, string][],
     say: (m: TeamMember) => `Hi! I'm ${m.name.en}.`,
   },
 } as const;
+
+/* Three cards side by side on wide screens. On phones they become a
+   sideways slider that moves on by itself every few seconds — it waits
+   while someone is touching it, only runs while in view, and stays still
+   for reduced motion. The dots underneath show and pick the card. */
+function Principles({ items, lang }: { items: [string, string][]; lang: "fa" | "en" }) {
+  const list = useRef<HTMLOListElement>(null);
+  const [at, setAt] = useState(0);
+  const hold = useRef(0); // time until which the slider stays put
+
+  const go = (i: number, smooth = true) => {
+    const ol = list.current;
+    const li = ol?.children[i] as HTMLElement | undefined;
+    if (!ol || !li) return;
+    const a = li.getBoundingClientRect(), b = ol.getBoundingClientRect();
+    ol.scrollBy({ left: a.left + a.width / 2 - (b.left + b.width / 2), behavior: smooth ? "smooth" : "auto" });
+  };
+
+  /* which card is centred */
+  const onScroll = () => {
+    const ol = list.current;
+    if (!ol) return;
+    const mid = ol.getBoundingClientRect().left + ol.clientWidth / 2;
+    let best = 0, bestD = Infinity;
+    Array.from(ol.children).forEach((el, i) => {
+      const r = el.getBoundingClientRect();
+      const d = Math.abs(r.left + r.width / 2 - mid);
+      if (d < bestD) {
+        bestD = d;
+        best = i;
+      }
+    });
+    setAt(best);
+  };
+
+  useEffect(() => {
+    const ol = list.current;
+    if (!ol) return;
+    const slider = matchMedia("(max-width: 760px)");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let visible = false;
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.5 });
+    io.observe(ol);
+    const t = setInterval(() => {
+      if (!slider.matches || !visible || performance.now() < hold.current) return;
+      const n = ol.children.length;
+      const mid = ol.getBoundingClientRect().left + ol.clientWidth / 2;
+      let cur = 0, bestD = Infinity;
+      Array.from(ol.children).forEach((el, i) => {
+        const r = el.getBoundingClientRect();
+        const d = Math.abs(r.left + r.width / 2 - mid);
+        if (d < bestD) {
+          bestD = d;
+          cur = i;
+        }
+      });
+      go((cur + 1) % n);
+    }, 4200);
+    return () => {
+      clearInterval(t);
+      io.disconnect();
+    };
+  }, []);
+
+  const pause = () => (hold.current = performance.now() + 7000);
+
+  return (
+    <div className="tp-prin">
+      <ol ref={list} onScroll={onScroll} onPointerDown={pause} onTouchStart={pause} onWheel={pause}>
+        {items.map(([t, d], i) => (
+          <li key={t}>
+            <span className="tp-num" dir="ltr">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ol>
+      <div className="tp-dots" role="tablist" aria-label={lang === "fa" ? "اصول" : "Principles"}>
+        {items.map(([t], i) => (
+          <button
+            key={t}
+            type="button"
+            role="tab"
+            aria-selected={at === i}
+            aria-label={t}
+            className={at === i ? "is-on" : ""}
+            onClick={() => {
+              pause();
+              go(i);
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function Avatar({ m, className = "" }: { m: TeamMember; className?: string }) {
   return m.avatar ? (
@@ -127,17 +225,7 @@ export default function TeamPage() {
 
       <section className="tp-principles">
         <SectionHeader kicker={c.principlesKick} title={c.principlesTitle} />
-        <ol>
-          {c.principles.map(([t, d], i) => (
-            <li key={t}>
-              <span className="tp-num" dir="ltr">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3>{t}</h3>
-              <p>{d}</p>
-            </li>
-          ))}
-        </ol>
+        <Principles items={c.principles} lang={lang} />
       </section>
 
       <CtaBand />
