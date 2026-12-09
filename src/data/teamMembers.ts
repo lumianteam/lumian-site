@@ -86,6 +86,7 @@ export const TEAM: TeamMember[] = [
       fa: "طراح UI/UX؛ مسیر کاربر و جزئیات را طوری می‌چیند که کار با هر صفحه ساده و بدیهی باشد.",
       en: "UI/UX designer mapping the flows and details so every screen feels obvious to use.",
     },
+    avatar: "/images/team/peeps/reyhane-firouzi.webp",
     initials: "RF",
     accent: "#41cddd",
     number: "773",
