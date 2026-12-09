@@ -5,9 +5,8 @@
    then settles into a gentle 3D tilt. A phone and floating UI cards orbit it,
    each drifting at its own depth with the pointer. */
 import { useEffect, useRef } from "react";
-import { useRouter } from "next/navigation";
 import type { ProjectKit } from "@/data/projectMedia";
-import { closeProject, noteLeaving } from "../handoff";
+import { noteLeaving } from "../handoff";
 import Button from "../ui/Button";
 import { BrowserBar, Phone, reducedMotion, useMagnetic } from "./bits";
 import { GV, num } from "./copy";
@@ -15,7 +14,6 @@ import { GV, num } from "./copy";
 export default function GravityHero({ kit, heroSrc, ratio, lang }: { kit: ProjectKit; heroSrc: string; ratio: number; lang: "fa" | "en" }) {
   const { project, live, theme } = kit;
   const c = GV[lang];
-  const router = useRouter();
   const root = useRef<HTMLElement>(null);
   const heroImg = useRef<HTMLImageElement>(null);
   const visit = useMagnetic<HTMLAnchorElement & HTMLButtonElement>(0.25);
@@ -67,16 +65,18 @@ export default function GravityHero({ kit, heroSrc, ratio, lang }: { kit: Projec
     };
   }, [lang, project.slug, heroSrc]);
 
-  const back = (e: React.MouseEvent) => {
-    e.preventDefault();
-    closeProject({
-      slug: project.slug,
-      src: heroSrc,
-      img: heroImg.current,
-      bg: document.documentElement.dataset.theme === "dark" ? "#0b0e12" : "#ffffff",
-      go: () => router.push("/works"),
-    });
-  };
+  /* "visit the website": the site's main button, not the project's colour */
+  const visitBtn = (mobile: boolean) =>
+    project.url ? (
+      <Button ref={mobile ? undefined : visit} href={project.url} external className={mobile ? "gv-visit-m" : undefined}>
+        {c.visit}
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d={lang === "fa" ? "M17 7L7 17M7 9v8h8" : "M7 17L17 7M9 7h8v8"} />
+        </svg>
+      </Button>
+    ) : (
+      <span className={`rd-btn rd-btn--secondary rd-btn--md is-static${mobile ? " gv-visit-m" : ""}`}>{c.noLink}</span>
+    );
 
   return (
     <section ref={root} className="gv-hero" aria-labelledby="gv-title" style={{ "--hero-r": ratio } as React.CSSProperties}>
@@ -92,12 +92,6 @@ export default function GravityHero({ kit, heroSrc, ratio, lang }: { kit: Projec
       </div>
 
       <header className="gv-head">
-        <Button variant="secondary" size="sm" href="/works" onClick={back}>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d={lang === "fa" ? "M9 6l6 6-6 6" : "M15 6l-6 6 6 6"} />
-          </svg>
-          {c.back}
-        </Button>
         <span className="gv-count" dir="ltr">
           <b>{num(kit.number, lang)}</b> / {num(kit.total, lang)}
         </span>
@@ -112,6 +106,8 @@ export default function GravityHero({ kit, heroSrc, ratio, lang }: { kit: Projec
             </span>
           ))}
         </h1>
+        {/* phones: the button sits beside the name */}
+        {visitBtn(true)}
       </div>
 
       <div className="gv-device" style={{ "--r": ratio } as React.CSSProperties}>
@@ -155,16 +151,7 @@ export default function GravityHero({ kit, heroSrc, ratio, lang }: { kit: Projec
       </div>
 
       <div className="gv-hero-foot">
-        {project.url ? (
-          <Button ref={visit} variant="accent" href={project.url} external>
-            {c.visit}
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d={lang === "fa" ? "M17 7L7 17M7 9v8h8" : "M7 17L17 7M9 7h8v8"} />
-            </svg>
-          </Button>
-        ) : (
-          <span className="rd-btn rd-btn--secondary rd-btn--md is-static">{c.noLink}</span>
-        )}
+        {visitBtn(false)}
         <span className="gv-scroll" aria-hidden="true">
           <i />
           {c.scroll}

@@ -201,6 +201,10 @@ html[data-theme="dark"] .gv-kick {
 @keyframes gv-fade {
   from { opacity: 0; }
 }
+/* the phone-only copy of "visit the website" (beside the name) */
+.gv-visit-m {
+  display: none !important;
+}
 .gv-title h1 {
   margin: 6px 0 0;
   font-size: clamp(36px, min(5vw, 8.4vh), 76px);
@@ -435,9 +439,20 @@ html[data-theme="dark"] .gv-float figcaption {
   .gv-bar__url { height: 15px; font-size: 9px; line-height: 15px; }
   .gv-hero-phone { width: 28%; bottom: -26%; inset-inline-end: 2%; }
   .gv-head { top: auto; position: static; margin-bottom: 18px; padding: 0; }
-  .gv-title { position: static; text-align: start; padding: 0; }
-  .gv-title h1 { font-size: clamp(36px, 11vw, 52px); }
-  .gv-hero-foot { position: static; margin-top: 26px; padding: 0; flex-wrap: wrap; gap: 16px; }
+  .gv-title {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 14px;
+    text-align: start;
+    padding: 0;
+    pointer-events: auto;
+  }
+  .gv-cat { grid-column: 1 / -1; }
+  .gv-title h1 { font-size: clamp(32px, 10vw, 48px); }
+  .gv-visit-m { display: inline-flex !important; margin-top: 6px; }
+  .gv-hero-foot { display: none; }
   .gv-scroll { display: none; }
   .gv-bigname { top: 30%; font-size: 34vw; }
   .gv-orbits { top: 30%; }
