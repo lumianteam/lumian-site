@@ -90,7 +90,7 @@ export default function AdminApp() {
     <div className="rd adm" dir="rtl" lang="fa">
       <aside className="adm-side">
         <Link className="adm-brand" href="/" aria-label="sudo studio — صفحه‌ی اصلی">
-          <BoxMark />
+          <BoxMark tone="auto" />
           <span>
             sudo <b>studio</b>
           </span>
@@ -159,7 +159,7 @@ function Login({ onIn }: { onIn: (token: string, user: User) => void }) {
         </div>
         <div className="adm-login__body">
           <Link className="adm-brand" href="/">
-            <BoxMark />
+            <BoxMark tone="auto" />
             <span>
               sudo <b>studio</b>
             </span>

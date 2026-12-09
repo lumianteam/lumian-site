@@ -53,9 +53,6 @@ html[data-theme="dark"] .ft {
 .ft-logo:hover .ft-logo__mark {
   transform: rotate(-10deg) scale(1.06);
 }
-html[data-theme="dark"] .ft-logo__mark {
-  filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);
-}
 .ft-desc {
   max-width: 320px;
   margin: 12px 0 0;

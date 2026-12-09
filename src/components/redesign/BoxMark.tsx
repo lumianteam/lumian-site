@@ -1,33 +1,26 @@
-/* The sudo studio box: a sealed isometric package — dark body, white tape
-   flaps on top, a teal side with the tape running down it. Shared geometry
-   with the canvas version in CrowdHero (drawBox), all in a 100×100 box. */
+/* The sudo studio symbol: a stepped "S" with a cyan pixel (logo package,
+   Concept 01). Graphite on light, white on dark — the S follows `tone`,
+   the pixel is always cyan. Shared geometry with the canvas drawing in
+   CrowdHero (the mark that flies out of the hero), all in a 112×112 box. */
 
-export const BOX = {
-  ink: "#1b1b1b",
-  teal: "#41cddd",
-  white: "#ffffff",
-  /* rounded hexagon outline (stroked with a round join to soften corners) */
-  hex: "50,4 90,27 90,73 50,96 10,73 10,27",
-  side: "50,50 83,31 83,69 50,88",
-  tapeSide: "63.9,42 69.1,39 69.1,56.1 63.9,59.1",
-  flapA: "50,50 63.9,42 33.5,24.5 19.6,32.5",
-  flapB: "69.1,39 83,31 52.6,13.5 38.8,21.5",
+export const MARK = {
+  ink: "#101820",
+  cyan: "#41CDDD",
+  white: "#FFFFFF",
+  size: 112,
+  top: "M10 35 33 12H76V33H42L31 44 49 62H27L10 45Z",
+  bottom: "M102 77 79 100H12V79H70L81 68 63 50H85L102 67Z",
+  pixel: "M82 12H102V33H82Z",
 } as const;
 
-export default function BoxMark({ className }: { className?: string }) {
+/** tone: "auto" follows the theme (graphite in light, white in dark),
+    "dark" is always graphite (on white tiles), "light" always white */
+export default function BoxMark({ className = "", tone = "dark" }: { className?: string; tone?: "auto" | "dark" | "light" }) {
   return (
-    <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
-      <polygon
-        points={BOX.hex}
-        fill={BOX.ink}
-        stroke={BOX.ink}
-        strokeWidth={8}
-        strokeLinejoin="round"
-      />
-      <polygon points={BOX.side} fill={BOX.teal} />
-      <polygon points={BOX.tapeSide} fill={BOX.ink} />
-      <polygon points={BOX.flapA} fill={BOX.white} />
-      <polygon points={BOX.flapB} fill={BOX.white} />
+    <svg viewBox="0 0 112 112" className={`sudo-mark is-${tone} ${className}`.trim()} aria-hidden="true">
+      <path d={MARK.top} fill="currentColor" />
+      <path d={MARK.bottom} fill="currentColor" />
+      <path d={MARK.pixel} fill={MARK.cyan} />
     </svg>
   );
 }

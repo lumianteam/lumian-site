@@ -63,7 +63,7 @@ export default function SiteNav() {
       <div className="in">
         <Link className="brand" href="/" aria-label="sudo studio" onClick={close}>
           {/* the same cube mark as the hero button and the CTA band */}
-          <BoxMark className="brand-mark" />
+          <BoxMark className="brand-mark" tone="auto" />
           sudo studio
         </Link>
         <nav className="links">

@@ -58,7 +58,7 @@ export default function SiteFooter() {
         <div className="ft-top">
           <div className="ft-brand">
             <Link href="/" className="ft-logo" aria-label="sudo studio">
-              <BoxMark className="ft-logo__mark" />
+              <BoxMark className="ft-logo__mark" tone="auto" />
               <span>sudo studio</span>
             </Link>
             <p className="ft-desc">{f.desc}</p>

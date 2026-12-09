@@ -147,9 +147,13 @@ html[data-theme="dark"] .rd .nav.is-scrolled .in {
 .rd .brand:hover .brand-mark {
   transform: rotate(-10deg) scale(1.06);
 }
-/* dark: a thin white sticker edge so the dark cube reads on the dark bar */
-html[data-theme="dark"] .rd .brand-mark {
-  filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);
+/* the logo's ink: graphite, or white where it sits on the dark theme */
+.sudo-mark {
+  color: #101820;
+}
+.sudo-mark.is-light,
+html[data-theme="dark"] .sudo-mark.is-auto {
+  color: #fff;
 }
 .rd .links {
   display: flex;

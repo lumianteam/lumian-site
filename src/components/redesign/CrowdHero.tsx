@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { animate, stagger } from "framer-motion";
 import { useLang } from "@/i18n/LanguageProvider";
-import BoxMark, { BOX } from "./BoxMark";
+import BoxMark, { MARK } from "./BoxMark";
 import { needsFor, type Need } from "./needs";
 import SiteNav from "./SiteNav";
 import Button from "./ui/Button";
@@ -299,13 +299,9 @@ export default function CrowdHero() {
       p.el.style.zIndex = "300";
     };
 
-    /* the package that flies out: same geometry as <BoxMark/>, with a sticker edge */
-    const poly = (pts: string) => {
-      const a = pts.split(" ").map((q) => q.split(",").map(Number));
-      g.beginPath();
-      a.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
-      g.closePath();
-    };
+    /* the mark that flies out: the logo (<BoxMark/> geometry) on a white
+       rounded tile, like the app icon */
+    const markTop = new Path2D(MARK.top), markBottom = new Path2D(MARK.bottom), markPixel = new Path2D(MARK.pixel);
     const drawBox = (x: number, y: number, rot: number, sc: number) => {
       g.save();
       g.translate(x, y);
@@ -314,33 +310,20 @@ export default function CrowdHero() {
       g.translate(-50, -50);
       g.setLineDash([]);
       g.globalAlpha = 1;
-      g.lineJoin = "round";
       g.shadowColor = al(0.6);
       g.shadowBlur = 20;
-      g.strokeStyle = "#fff";
-      g.fillStyle = "#fff";
-      g.lineWidth = 18;
-      poly(BOX.hex);
+      g.fillStyle = MARK.white;
+      g.beginPath();
+      g.roundRect(-6, -6, 112, 112, 24);
       g.fill();
-      g.stroke();
       g.shadowBlur = 0;
-      g.fillStyle = BOX.ink;
-      g.strokeStyle = BOX.ink;
-      g.lineWidth = 8;
-      poly(BOX.hex);
-      g.fill();
-      g.stroke();
-      g.fillStyle = BOX.teal;
-      poly(BOX.side);
-      g.fill();
-      g.fillStyle = BOX.ink;
-      poly(BOX.tapeSide);
-      g.fill();
-      g.fillStyle = BOX.white;
-      poly(BOX.flapA);
-      g.fill();
-      poly(BOX.flapB);
-      g.fill();
+      g.translate(50 - 56 * 0.8, 50 - 56 * 0.8);
+      g.scale(0.8, 0.8);
+      g.fillStyle = MARK.ink;
+      g.fill(markTop);
+      g.fill(markBottom);
+      g.fillStyle = MARK.cyan;
+      g.fill(markPixel);
       g.restore();
     };
 
