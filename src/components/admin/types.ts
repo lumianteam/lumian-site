@@ -1,3 +1,5 @@
+import type { SocialKey } from "@/data/socials";
+
 /* Shapes the API sends and takes (mirror backend/app/schemas.py). */
 export type L = { fa: string; en: string };
 export const emptyL = (): L => ({ fa: "", en: "" });
@@ -28,7 +30,7 @@ export type PortfolioData = {
   since: string;
   available: boolean;
   pillars: L[];
-  links: { github?: string | null; linkedin?: string | null; instagram?: string | null; dribbble?: string | null; website?: string | null };
+  links: Partial<Record<SocialKey, string | null>>;
   skills: Skill[];
   tools: string[];
   experience: Job[];
@@ -105,7 +107,7 @@ export const emptyProject = (): ProjectData => ({
   features: [],
   cover: { src: "", width: 1440, height: 900, alt: emptyL() },
   mobile: null,
-  theme: { accent: "#0c9c93", second: "#e3f5f1", tint: "#e3f5f1", deep: "#131c1b", onAccent: "#ffffff" },
+  theme: { accent: "#139ba9", second: "#e3f6f6", tint: "#e3f6f6", deep: "#131c1b", onAccent: "#ffffff" },
 });
 
 /** "۲ روز پیش"-style date for lists */

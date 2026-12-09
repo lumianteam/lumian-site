@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { Field, ImageUpload, LField, ListEditor, SaveBar, Text, Toggle, errText } from "./fields";
+import OrbitPicker from "./OrbitPicker";
 import { emptyL, emptyProject, when, type Feature, type L, type Project, type ProjectData } from "./types";
 
 type Draft = { id: number | null; slug: string; published: boolean; sort: number; data: ProjectData };
@@ -61,6 +62,8 @@ export default function ProjectsPanel({ token }: { token: string }) {
           + پروژه‌ی جدید
         </button>
       </header>
+
+      <OrbitPicker token={token} projects={list} />
 
       {err && <p className="adm-status is-err">{err}</p>}
       {list === null && !err && <p className="adm-empty">در حال بارگذاری…</p>}
@@ -164,8 +167,8 @@ function ProjectForm({ token, draft, onClose }: { token: string; draft: Draft; o
 
       <fieldset className="adm-card adm-grid">
         <legend>تصاویر</legend>
-        <ImageUpload label="کاور (دسکتاپ)" token={token} value={d.cover.src} onChange={(src) => set({ cover: { ...d.cover, src: src ?? "" } })} onSize={(width, height) => setP((cur) => ({ ...cur, data: { ...cur.data, cover: { ...cur.data.cover, width, height } } }))} />
-        <ImageUpload label="نمای موبایل" token={token} value={d.mobile} onChange={(mobile) => set({ mobile })} />
+        <ImageUpload label="کاور (دسکتاپ)" aspect={16 / 10} token={token} value={d.cover.src} onChange={(src) => set({ cover: { ...d.cover, src: src ?? "" } })} onSize={(width, height) => setP((cur) => ({ ...cur, data: { ...cur.data, cover: { ...cur.data.cover, width, height } } }))} />
+        <ImageUpload label="نمای موبایل" aspect={750 / 1624} token={token} value={d.mobile} onChange={(mobile) => set({ mobile })} />
         <LField label="متن جایگزین کاور" value={d.cover.alt} onChange={(alt) => set({ cover: { ...d.cover, alt } })} />
       </fieldset>
 

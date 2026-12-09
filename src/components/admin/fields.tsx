@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { api } from "@/lib/api";
+import ImageCropper from "./ImageCropper";
 import { emptyL, type L } from "./types";
 
 /* Small form pieces shared by every panel. */
@@ -145,12 +146,20 @@ export function Tags({ value, onChange, placeholder }: { value: string[]; onChan
   );
 }
 
-/** upload an image to the API and hand back its address */
-export function ImageUpload({ value, onChange, token, label, onSize }: { value: string | null | undefined; onChange: (url: string | null) => void; token: string; label: string; onSize?: (w: number, h: number) => void }) {
+/** upload an image to the API and hand back its address; with `aspect`
+    the picked image is cropped to that shape first */
+export function ImageUpload({ value, onChange, token, label, onSize, aspect }: { value: string | null | undefined; onChange: (url: string | null) => void; token: string; label: string; onSize?: (w: number, h: number) => void; aspect?: number }) {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
-  const pick = async (file: File | undefined) => {
+  const [cropping, setCropping] = useState<File | null>(null);
+  const choose = (file: File | undefined) => {
+    if (!file) return;
+    if (input.current) input.current.value = "";
+    if (aspect) setCropping(file);
+    else upload(file);
+  };
+  const upload = async (file: File | undefined) => {
     if (!file) return;
     setBusy(true);
     setErr("");
@@ -192,10 +201,21 @@ export function ImageUpload({ value, onChange, token, label, onSize }: { value: 
               حذف
             </button>
           )}
-          <input ref={input} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={(e) => pick(e.target.files?.[0])} />
+          <input ref={input} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={(e) => choose(e.target.files?.[0])} />
         </div>
       </div>
-      <span className="adm-field__hint">{err || "PNG، JPG یا WebP — حداکثر ۵ مگابایت"}</span>
+      <span className="adm-field__hint">{err || (aspect ? "PNG، JPG یا WebP — بعد از انتخاب، برشش می‌دهید" : "PNG، JPG یا WebP — حداکثر ۵ مگابایت")}</span>
+      {cropping && aspect && (
+        <ImageCropper
+          file={cropping}
+          aspect={aspect}
+          onCancel={() => setCropping(null)}
+          onDone={(blob) => {
+            setCropping(null);
+            upload(new File([blob], "crop.jpg", { type: "image/jpeg" }));
+          }}
+        />
+      )}
     </div>
   );
 }

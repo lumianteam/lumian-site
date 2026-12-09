@@ -82,6 +82,14 @@ class Lead(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now, onupdate=now)
 
 
+class Setting(Base):
+    """Small site-wide choices the admin makes in the panel (key → JSON)."""
+
+    __tablename__ = "settings"
+    key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    value: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
 def init_db() -> None:
     Base.metadata.create_all(engine)
 

@@ -5,7 +5,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .config import settings
 from .db import init_db
-from .routers import auth, leads, portfolios, projects, uploads, users
+from .routers import auth, leads, portfolios, projects, settings as site_settings, uploads, users
 
 app = FastAPI(title="sudo studio API", version="1.0.0")
 
@@ -21,7 +21,7 @@ init_db()
 settings.upload_dir.mkdir(parents=True, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory=settings.upload_dir), name="uploads")
 
-for r in (auth, users, portfolios, projects, leads, uploads):
+for r in (auth, users, portfolios, projects, leads, uploads, site_settings):
     app.include_router(r.router)
 
 

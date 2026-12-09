@@ -6,6 +6,7 @@
    backend arrives, swap these two functions for API calls (and make the
    page fetch) — the `Portfolio` shape is the contract the page renders. */
 import { TEAM, type TeamMember } from "./teamMembers";
+import type { SocialKey } from "./socials";
 
 export type L = { fa: string; en: string };
 
@@ -25,7 +26,8 @@ export type Portfolio = {
   available: boolean;
   /** three short words stacked on the ID card */
   pillars: [L, L, L];
-  links: { github?: string; linkedin?: string; instagram?: string; dribbble?: string; website?: string };
+  /** an ID or a full link per app — see src/data/socials.ts */
+  links: Partial<Record<SocialKey, string>>;
   skills: { group: L; items: string[] }[];
   tools: string[];
   experience: { period: string; title: L; place: L; note: L }[];

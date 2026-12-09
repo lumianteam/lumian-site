@@ -13,6 +13,7 @@ import { useLang } from "@/i18n/LanguageProvider";
 import { TEAM } from "@/data/teamMembers";
 import { mailto } from "@/data/contact";
 import { portfolioHref, type Portfolio } from "@/data/portfolios";
+import { SOCIALS, socialHref, type SocialKey } from "@/data/socials";
 import type { TeamMember } from "@/data/teamMembers";
 import SiteNav from "../SiteNav";
 import CtaBand from "../CtaBand";
@@ -58,7 +59,39 @@ const COPY = {
   },
 } as const;
 
-const ICON = {
+const ICON: Record<SocialKey, React.ReactNode> = {
+  telegram: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 4L3 11l6 2.5M21 4l-3.5 16L9 13.5M21 4L9 13.5M9 13.5V19l3-3" />
+    </svg>
+  ),
+  x: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 4l16 16M20 4L4 20" />
+    </svg>
+  ),
+  behance: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 6h5a3 3 0 0 1 0 6H3zM3 12h6a3 3 0 0 1 0 6H3zM15 7h5M14 14.5h7a3.5 3.5 0 0 0-7 0 3.5 3.5 0 0 0 6.2 2.2" />
+    </svg>
+  ),
+  youtube: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="5" width="20" height="14" rx="4" />
+      <path d="M10 9l5 3-5 3z" />
+    </svg>
+  ),
+  whatsapp: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 21l1.7-4.6A9 9 0 1 1 8 19.6z" />
+      <path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2z" />
+    </svg>
+  ),
+  email: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 5h18v14H3zM3 6l9 7 9-7" />
+    </svg>
+  ),
   github: (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
       <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
@@ -88,18 +121,18 @@ const ICON = {
       <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
     </svg>
   ),
-} as const;
-
-const LABEL: Record<keyof typeof ICON, string> = { github: "GitHub", linkedin: "LinkedIn", instagram: "Instagram", dribbble: "Dribbble", website: "Website" };
+};
 
 export default function PortfolioPage({ data }: { data: Portfolio & { member: TeamMember } }) {
   const { lang } = useLang();
   const c = COPY[lang];
   const m = data.member;
   const name = m.name[lang];
-  const links = (Object.keys(ICON) as (keyof typeof ICON)[])
-    .filter((k) => data.links[k])
-    .map((k) => ({ href: data.links[k]!, label: LABEL[k], icon: ICON[k] }));
+  /* every app the person filled in, in a fixed order, built from their ID */
+  const links = SOCIALS.flatMap(({ key, label }) => {
+    const href = socialHref(key, data.links[key]);
+    return href ? [{ href, label: key === "website" ? (lang === "fa" ? "وب‌سایت" : "Website") : label, icon: ICON[key] }] : [];
+  });
   const others = TEAM.filter((t) => t.id !== m.id);
   const mail = mailto(c.subject(name));
 

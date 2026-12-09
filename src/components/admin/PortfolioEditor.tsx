@@ -3,15 +3,10 @@
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { Field, ImageUpload, LField, ListEditor, SaveBar, Tags, Text, Toggle, errText } from "./fields";
+import { SOCIALS, socialHref } from "@/data/socials";
 import { emptyL, type Job, type PortfolioData, type PortfolioOut, type Skill, type TermLine } from "./types";
 
-const LINKS = [
-  ["website", "وب‌سایت"],
-  ["github", "GitHub"],
-  ["linkedin", "LinkedIn"],
-  ["instagram", "Instagram"],
-  ["dribbble", "Dribbble"],
-] as const;
+
 
 /* Edit one portfolio — the member's own (/api/me/portfolio) or, for the
    admin, anyone's (/api/users/:id/portfolio). */
@@ -80,7 +75,7 @@ export default function PortfolioEditor({ token, path, title, onBack }: { token:
 
       <fieldset className="adm-card adm-grid">
         <legend>معرفی</legend>
-        <ImageUpload label="عکس پروفایل" token={token} value={d.photo} onChange={(photo) => set({ photo })} />
+        <ImageUpload label="عکس پروفایل" aspect={10 / 7} token={token} value={d.photo} onChange={(photo) => set({ photo })} />
         <Field label="آدرس صفحه" hint="حروف کوچک انگلیسی و خط تیره">
           <Text value={p.slug} onChange={(slug) => setP({ ...p, slug })} dir="ltr" />
         </Field>
@@ -181,12 +176,17 @@ export default function PortfolioEditor({ token, path, title, onBack }: { token:
       </fieldset>
 
       <fieldset className="adm-card adm-grid">
-        <legend>لینک‌ها</legend>
-        {LINKS.map(([key, label]) => (
-          <Field key={key} label={label}>
-            <Text value={d.links[key] ?? ""} onChange={(v) => set({ links: { ...d.links, [key]: v || null } })} dir="ltr" placeholder="https://" />
-          </Field>
-        ))}
+        <legend>شبکه‌های اجتماعی و راه‌های ارتباط</legend>
+        <p className="adm-field__hint is-wide">هر کدام را که دارید پر کنید — فقط آیدی کافی است، لینک کامل هم قبول است. خالی‌ها روی صفحه نمایش داده نمی‌شوند.</p>
+        {SOCIALS.map(({ key, label, hint }) => {
+          const v = d.links[key] ?? "";
+          const href = socialHref(key, v);
+          return (
+            <Field key={key} label={label} hint={href ? `→ ${href.replace(/^mailto:/, "")}` : hint}>
+              <Text value={v} onChange={(nv) => set({ links: { ...d.links, [key]: nv.trim() ? nv : null } })} dir="ltr" placeholder={key === "website" ? "example.com" : key === "whatsapp" ? "0912…" : key === "email" ? "name@example.com" : "@id"} />
+            </Field>
+          );
+        })}
       </fieldset>
 
       <SaveBar saving={saving} msg={msg} error={error} label="ذخیره‌ی پورتفولیو" />

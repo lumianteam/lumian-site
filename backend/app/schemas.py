@@ -78,7 +78,7 @@ class Member(BaseModel):
     role: L = L()
     bio: L = L()
     initials: str = Field(default="", max_length=4)
-    accent: str = "#0c9c93"
+    accent: str = "#139ba9"
     number: str = Field(default="000", max_length=6)
     avatar: str | None = None
 
@@ -106,11 +106,19 @@ class Terminal(BaseModel):
 
 
 class Links(BaseModel):
-    github: str | None = None
-    linkedin: str | None = None
-    instagram: str | None = None
-    dribbble: str | None = None
-    website: str | None = None
+    """An ID or a full link per app (the site builds the address)."""
+
+    telegram: str | None = Field(default=None, max_length=200)
+    instagram: str | None = Field(default=None, max_length=200)
+    linkedin: str | None = Field(default=None, max_length=200)
+    github: str | None = Field(default=None, max_length=200)
+    x: str | None = Field(default=None, max_length=200)
+    dribbble: str | None = Field(default=None, max_length=200)
+    behance: str | None = Field(default=None, max_length=200)
+    youtube: str | None = Field(default=None, max_length=200)
+    whatsapp: str | None = Field(default=None, max_length=200)
+    email: str | None = Field(default=None, max_length=200)
+    website: str | None = Field(default=None, max_length=200)
 
 
 class PortfolioData(BaseModel):
@@ -171,9 +179,9 @@ class Feature(BaseModel):
 
 
 class Theme(BaseModel):
-    accent: str = "#0c9c93"
-    second: str = "#e3f5f1"
-    tint: str = "#e3f5f1"
+    accent: str = "#139ba9"
+    second: str = "#e3f6f6"
+    tint: str = "#e3f6f6"
     deep: str = "#131c1b"
     onAccent: str = "#ffffff"
 
