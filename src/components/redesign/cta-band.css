@@ -6,7 +6,7 @@
   background: var(--panel);
 }
 html[data-theme="dark"] .cb {
-  --band: #0f2f2c;
+  --band: #0f2f32;
 }
 
 /* ---------- pixel edges ---------- */

@@ -15,8 +15,8 @@ import { useEffect, useRef } from "react";
 import "./grid-pulse.css";
 
 /* brand tints a cell can take — several, so a sweep reads as a soft field */
-const LIGHT = ["#d3f4f0", "#c4efea", "#b3e8e4", "#a6e5df", "#bfeee9"];
-const DARK = ["rgba(62,207,196,0.2)", "rgba(62,207,196,0.15)", "rgba(62,207,196,0.24)", "rgba(43,181,171,0.2)", "rgba(62,207,196,0.12)"];
+const LIGHT = ["#d4f4f8", "#c5eff5", "#b5e8f0", "#a7e4ed", "#c0eef4"];
+const DARK = ["rgba(65,205,221,0.2)", "rgba(65,205,221,0.15)", "rgba(65,205,221,0.24)", "rgba(46,180,194,0.2)", "rgba(65,205,221,0.12)"];
 const FAINT = 0.15; // how faint a cell goes right behind text
 const FADE = 2.2; // cells it takes to come back to full strength
 const PAD = 5; // clearing around each line of text, px

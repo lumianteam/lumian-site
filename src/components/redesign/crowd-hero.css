@@ -19,9 +19,9 @@
   opacity: 0.3;
   will-change: transform;
 }
-.sh .b1 { left: -14%; top: 46%; width: 58%; height: 84%; background: #b3e8e4; animation: sh-d1 24s ease-in-out infinite alternate; }
+.sh .b1 { left: -14%; top: 46%; width: 58%; height: 84%; background: #b5e8f0; animation: sh-d1 24s ease-in-out infinite alternate; }
 .sh .b2 { left: 26%; top: 60%; width: 50%; height: 70%; background: var(--teal); opacity: 0.16; animation: sh-d2 28s ease-in-out infinite alternate; }
-.sh .b3 { right: -16%; top: 40%; width: 56%; height: 88%; background: #cdeff0; animation: sh-d3 26s ease-in-out infinite alternate; }
+.sh .b3 { right: -16%; top: 40%; width: 56%; height: 88%; background: #d0eff8; animation: sh-d3 26s ease-in-out infinite alternate; }
 .sh .dome {
   position: absolute;
   left: -28%;
@@ -40,12 +40,12 @@
   -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, #000 30%, transparent 75%);
   mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, #000 30%, transparent 75%);
 }
-html[data-theme="dark"] .sh .b1 { background: #0d4a45; opacity: 0.35; }
+html[data-theme="dark"] .sh .b1 { background: #0e4a50; opacity: 0.35; }
 html[data-theme="dark"] .sh .b2 { opacity: 0.12; }
 html[data-theme="dark"] .sh .b3 { background: #12324a; opacity: 0.35; }
 html[data-theme="dark"] .sh .dome {
   top: -70%;
-  background: radial-gradient(closest-side, rgba(62, 207, 196, 0.16), rgba(62, 207, 196, 0.05) 60%, transparent 100%);
+  background: radial-gradient(closest-side, rgba(65, 205, 221, 0.16), rgba(65, 205, 221, 0.05) 60%, transparent 100%);
 }
 html[data-theme="dark"] .sh .grid { opacity: 0.35; }
 @keyframes sh-d1 { to { transform: translate(9%, -7%) scale(1.08); } }
@@ -117,8 +117,8 @@ html[data-theme="dark"] .sh .ph::after {
   bottom: -0.04em;
   height: 0.08em;
   border-radius: 1em;
-  background: linear-gradient(90deg, #7de9ff, #3ecfc4, #2fb8ad);
-  box-shadow: 0 0 18px rgba(62, 207, 196, 0.6);
+  background: linear-gradient(90deg, #7de9ff, #41cddd, #159daa);
+  box-shadow: 0 0 18px rgba(65, 205, 221, 0.6);
 }
 .sh .ph.hit::after { animation: sh-mark 1.8s cubic-bezier(0.5, 0, 0.2, 1); }
 .sh .ph.lit::after {
@@ -145,7 +145,7 @@ html[data-theme="dark"] .sh .ph::after {
   unicode-bidi: isolate;
   font: 600 0.92em ui-monospace, SFMono-Regular, Menlo, monospace;
   color: var(--ink);
-  background: rgba(62, 207, 196, 0.18);
+  background: rgba(65, 205, 221, 0.18);
   padding: 1px 6px;
   border-radius: var(--r-md);
 }
@@ -174,7 +174,7 @@ html[data-theme="dark"] .sh .ph::after {
   box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.55), 0 0 0 7px rgba(var(--ac), 0.2), 0 18px 34px -12px rgba(var(--ac), 0.6);
 }
 html[data-theme="dark"] .sh .btile {
-  box-shadow: 0 0 0 6px rgba(62, 207, 196, 0.08), 0 0 0 7px rgba(62, 207, 196, 0.3), 0 0 40px -4px rgba(62, 207, 196, 0.45);
+  box-shadow: 0 0 0 6px rgba(65, 205, 221, 0.08), 0 0 0 7px rgba(65, 205, 221, 0.3), 0 0 40px -4px rgba(65, 205, 221, 0.45);
 }
 .sh .btile svg {
   width: 40px;
@@ -203,7 +203,7 @@ html[data-theme="dark"] .sh .btile {
   padding-inline: 6px 13px;
   border-radius: var(--r-pill);
   background: #141a19;
-  color: #e8f7f4;
+  color: #e8f8f8;
   border: 1px solid transparent;
   box-shadow: 0 14px 30px -14px rgba(var(--shadow), 0.6);
   font-size: 13px;
@@ -212,15 +212,15 @@ html[data-theme="dark"] .sh .btile {
   transform-origin: 50% 0;
 }
 html[data-theme="dark"] .sh .cbox {
-  background: #0b1a19;
-  border-color: rgba(62, 207, 196, 0.35);
+  background: #0b1a1c;
+  border-color: rgba(65, 205, 221, 0.35);
 }
 .sh .cbox .lab {
   height: 22px;
   padding: 0 9px;
   border-radius: var(--r-pill);
   background: var(--teal);
-  color: #062220;
+  color: #062225;
   font: 600 11.5px/22px var(--font-fa), var(--font-sans), sans-serif;
 }
 .sh .cbox .line {
@@ -328,7 +328,7 @@ html[data-theme="dark"] .sh .pw.seen .im {
   width: 14px;
   height: 14px;
 }
-html[data-theme="dark"] .sh .ok svg path { stroke: #04201e; }
+html[data-theme="dark"] .sh .ok svg path { stroke: #042023; }
 .sh .pw.done .ok { transform: scale(1); }
 
 /* ---------- speech bubbles ---------- */
@@ -390,9 +390,9 @@ html[data-theme="dark"] .sh .ok svg path { stroke: #04201e; }
   font-weight: 600;
 }
 .sh .tg.need { color: #7a5a12; background: #fbf1d6; }
-.sh .tg.done { color: #0b6f68; background: #d3f4f0; }
+.sh .tg.done { color: #0f6e78; background: #d4f4f8; }
 html[data-theme="dark"] .sh .tg.need { color: #f6d68c; background: rgba(246, 214, 140, 0.12); }
-html[data-theme="dark"] .sh .tg.done { color: #7ff0e6; background: rgba(62, 207, 196, 0.15); }
+html[data-theme="dark"] .sh .tg.done { color: #80eefd; background: rgba(65, 205, 221, 0.15); }
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 640px) {

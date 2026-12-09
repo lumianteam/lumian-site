@@ -73,7 +73,7 @@ export default function GravityHero({ kit, heroSrc, ratio, lang }: { kit: Projec
       slug: project.slug,
       src: heroSrc,
       img: heroImg.current,
-      bg: document.documentElement.dataset.theme === "dark" ? "#061110" : "#ffffff",
+      bg: document.documentElement.dataset.theme === "dark" ? "#061112" : "#ffffff",
       go: () => router.push("/works"),
     });
   };

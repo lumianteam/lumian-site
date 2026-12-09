@@ -401,7 +401,7 @@ export default function TeamLanyard() {
                           </div>
                         </div>
                         <div className="lt-body">
-                          <div className="lt-avatar" style={{ background: `color-mix(in oklab, ${m.accent} 22%, #e3f5f1)` }}>
+                          <div className="lt-avatar" style={{ background: `color-mix(in oklab, ${m.accent} 22%, #e3f6f6)` }}>
                             {m.avatar ? (
                               // eslint-disable-next-line @next/next/no-img-element
                               <img src={m.avatar} alt="" draggable={false} loading="lazy" />

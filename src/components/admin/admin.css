@@ -588,7 +588,7 @@ select.adm-input {
   color: var(--teal);
 }
 html[data-theme="dark"] .adm-stat.is-hot {
-  background: rgba(62, 207, 196, 0.12);
+  background: rgba(65, 205, 221, 0.12);
 }
 .adm-funnel {
   display: grid;
@@ -770,8 +770,8 @@ button.adm-badge.is-current {
   color: var(--teal) !important;
 }
 .adm-badge.is-new {
-  background: rgba(62, 207, 196, 0.2);
-  color: #0b6f68;
+  background: rgba(65, 205, 221, 0.2);
+  color: #0f6e78;
 }
 .adm-badge.is-contacted {
   background: rgba(59, 130, 246, 0.12);
@@ -790,7 +790,7 @@ button.adm-badge.is-current {
   color: var(--muted);
 }
 html[data-theme="dark"] .adm .adm-badge.is-new {
-  color: #7ff0e6;
+  color: #80eefd;
 }
 html[data-theme="dark"] .adm .adm-badge.is-contacted {
   color: #93c5fd;

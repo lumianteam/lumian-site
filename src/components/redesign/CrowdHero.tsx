@@ -117,7 +117,7 @@ export default function CrowdHero() {
     const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
 
     /* ---- the accent follows the theme ---- */
-    let AC = "17,158,148";
+    let AC = "21,157,170";
     const readAC = () => {
       AC = getComputedStyle(root).getPropertyValue("--ac").trim() || AC;
     };

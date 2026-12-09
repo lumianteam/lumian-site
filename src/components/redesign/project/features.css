@@ -27,7 +27,7 @@
     box-shadow 0.4s;
 }
 html[data-theme="dark"] .gv-feat {
-  background: #0f1e1d;
+  background: #0f1e20;
 }
 .gv-feat:hover {
   border-color: rgba(var(--ac), 0.45);
@@ -55,7 +55,7 @@ html[data-theme="dark"] .gv-feat {
   transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 html[data-theme="dark"] .gv-feat__icon {
-  background: rgba(62, 207, 196, 0.14);
+  background: rgba(65, 205, 221, 0.14);
 }
 .gv-feat:hover .gv-feat__icon {
   transform: rotate(-8deg) scale(1.06);

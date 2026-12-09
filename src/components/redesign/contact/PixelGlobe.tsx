@@ -83,7 +83,7 @@ export default function PixelGlobe({ className = "" }: { className?: string }) {
     const dark = () => document.documentElement.dataset.theme === "dark";
     const draw = () => {
       ctx.clearRect(0, 0, W, W);
-      const [r, g, b] = dark() ? [62, 207, 196] : [17, 158, 148];
+      const [r, g, b] = dark() ? [65, 205, 221] : [21, 157, 170];
       const px = Math.max(2, R * 0.03);
       /* faint disc so the globe reads as a ball */
       const grad = ctx.createRadialGradient(W / 2 - R * 0.3, W / 2 - R * 0.35, R * 0.1, W / 2, W / 2, R * 1.05);

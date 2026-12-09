@@ -1,6 +1,6 @@
 /* ui/GridPulse.tsx — the hairline grid; lit cells are drawn on the canvas. */
 .grid-pulse {
-  --gp-line: rgba(17, 158, 148, 0.08);
+  --gp-line: rgba(21, 157, 170, 0.08);
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -14,7 +14,7 @@
   mask-image: linear-gradient(to bottom, #000 85%, transparent);
 }
 html[data-theme="dark"] .grid-pulse {
-  --gp-line: rgba(62, 207, 196, 0.07);
+  --gp-line: rgba(65, 205, 221, 0.07);
 }
 .grid-pulse canvas {
   position: absolute;

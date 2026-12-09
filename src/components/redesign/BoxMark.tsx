@@ -4,7 +4,7 @@
 
 export const BOX = {
   ink: "#1b1b1b",
-  teal: "#3ecfc4",
+  teal: "#41cddd",
   white: "#ffffff",
   /* rounded hexagon outline (stroked with a round join to soften corners) */
   hex: "50,4 90,27 90,73 50,96 10,73 10,27",

@@ -151,19 +151,19 @@ html[data-theme="dark"] .pw-peep__im {
   width: 20px;
   height: 20px;
   border-radius: var(--r-xs);
-  background: #d3f4f0;
-  color: #0b6f68;
+  background: #d4f4f8;
+  color: #0f6e78;
   font-size: 11px;
 }
 html[data-theme="dark"] .pw-say {
-  background: #0f1e1d;
+  background: #0f1e20;
 }
 html[data-theme="dark"] .pw-say::after {
-  background: #0f1e1d;
+  background: #0f1e20;
 }
 html[data-theme="dark"] .pw-say b {
-  background: rgba(62, 207, 196, 0.15);
-  color: #7ff0e6;
+  background: rgba(65, 205, 221, 0.15);
+  color: #80eefd;
 }
 @media (hover: hover) and (pointer: fine) {
   .pw-track > li:hover .pw-peep {
@@ -192,10 +192,10 @@ html[data-theme="dark"] .pw-say b {
     box-shadow 0.4s;
 }
 html[data-theme="dark"] .pw-card {
-  background: #0f1e1d;
+  background: #0f1e20;
 }
 html[data-theme="dark"] .pw-sec {
-  --notch-bg: #0f1e1d;
+  --notch-bg: #0f1e20;
 }
 @media (hover: hover) and (pointer: fine) {
   .pw-card:hover {
@@ -314,7 +314,7 @@ html[data-theme="dark"] .pw-sec {
   );
 }
 html[data-theme="dark"] .pw-go {
-  background: rgba(62, 207, 196, 0.14);
+  background: rgba(65, 205, 221, 0.14);
 }
 /* .pw-sec in front: beats a project page's generic `.gv svg` rule */
 .pw-sec .pw-go svg {

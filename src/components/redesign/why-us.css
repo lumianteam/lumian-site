@@ -10,7 +10,7 @@
   overflow: hidden;
 }
 html[data-theme="dark"] .wu {
-  background: #0a1716;
+  background: #0a1719;
 }
 .wu::before {
   /* the faint dot grid from the hero, fading out downward */
@@ -55,7 +55,7 @@ html[data-theme="dark"] .wu {
   will-change: transform;
 }
 html[data-theme="dark"] .wu-card {
-  background: #0f1e1d;
+  background: #0f1e20;
 }
 .wu-card:hover {
   translate: 0 -6px;
@@ -78,7 +78,7 @@ html[data-theme="dark"] .wu-card {
   transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 html[data-theme="dark"] .wu-icon {
-  background: rgba(62, 207, 196, 0.14);
+  background: rgba(65, 205, 221, 0.14);
 }
 .wu-card:hover .wu-icon {
   transform: rotate(-8deg) scale(1.06);

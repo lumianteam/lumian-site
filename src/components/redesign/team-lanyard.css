@@ -8,7 +8,7 @@
   overflow: hidden;
 }
 html[data-theme="dark"] .lt {
-  --lt-bg: #0a1716;
+  --lt-bg: #0a1719;
 }
 .lt::before {
   content: "";
@@ -202,7 +202,7 @@ html[data-theme="dark"] .lt-clip {
 }
 .lt-avatar span {
   font: 800 1.5em var(--font-display), var(--font-sans), sans-serif;
-  color: #0b3d39;
+  color: #0c3d42;
   letter-spacing: -0.02em;
 }
 .lt-name {
@@ -312,7 +312,7 @@ html[data-theme="dark"] .lt-barcode {
 .lt-skills li {
   padding: 0.25em 0.6em;
   border-radius: 999px;
-  background: rgba(62, 207, 196, 0.15);
+  background: rgba(65, 205, 221, 0.15);
   font-size: max(0.6em, 9.5px);
   font-weight: 600;
 }
@@ -332,7 +332,7 @@ html[data-theme="dark"] .lt-barcode {
   transition: background-color 0.2s;
 }
 .lt-profile:hover {
-  background: #0c9c93;
+  background: #139ba9;
 }
 .lt-profile svg {
   width: 1.2em;

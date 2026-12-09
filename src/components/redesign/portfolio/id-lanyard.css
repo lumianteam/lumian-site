@@ -3,8 +3,8 @@
   --card: #fbfdfc;
   --card2: #eef6f4;
   --cink: #141a19;
-  --csoft: #5b6a68;
-  --cline: #dde9e6;
+  --csoft: #5c6b6d;
+  --cline: #deeaea;
   position: relative;
   width: 100%;
   height: 100%;
@@ -121,7 +121,7 @@
   inset-inline-end: 5px;
   width: 5px;
   border-radius: 5px;
-  background: repeating-linear-gradient(125deg, #eaf7f5 0%, #b9e6e1 10%, #a6c9f0 20%, #e7f3f1 30%, #eaf7f5 40%);
+  background: repeating-linear-gradient(125deg, #ebf8f9 0%, #bae6ec 10%, #a6c9f0 20%, #e8f4f5 30%, #ebf8f9 40%);
   background-size: 220% 220%;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
   animation: idl-foil 7s linear infinite;
@@ -175,8 +175,8 @@
   place-items: center;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(160deg, #d3f4f0, #a6e5df);
-  color: #0b6f68;
+  background: linear-gradient(160deg, #d4f4f8, #a7e4ed);
+  color: #0f6e78;
   font-size: 40px;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -190,7 +190,7 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: linear-gradient(160deg, #3ecfc4, #0c9c93);
+  background: linear-gradient(160deg, #41cddd, #139ba9);
   box-shadow:
     0 2px 6px rgba(0, 0, 0, 0.35),
     0 0 0 3px var(--card);
@@ -232,8 +232,8 @@
 .idl-pillars li {
   padding: 2px 7px;
   border-radius: 6px;
-  background: rgba(17, 158, 148, 0.1);
-  color: #0b6f68;
+  background: rgba(21, 157, 170, 0.1);
+  color: #0f6e78;
   font-size: 9.5px;
   font-weight: 700;
 }
@@ -298,7 +298,7 @@
 }
 .idl-foot i {
   margin: 0 6px;
-  color: #3ecfc4;
+  color: #41cddd;
   font-style: normal;
 }
 
@@ -355,7 +355,7 @@
 }
 .idl-scan p span {
   display: block;
-  color: #0b6f68;
+  color: #0f6e78;
   font: 600 9px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 .idl-connect {
@@ -385,8 +385,8 @@
     transform 0.15s;
 }
 .idl-connect a:hover {
-  border-color: #0c9c93;
-  color: #0c9c93;
+  border-color: #139ba9;
+  color: #139ba9;
   transform: translateY(-1px);
 }
 .idl-connect svg {

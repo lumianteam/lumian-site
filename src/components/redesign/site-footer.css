@@ -7,7 +7,7 @@
   background: var(--panel);
 }
 html[data-theme="dark"] .ft {
-  background: #0a1716;
+  background: #0a1719;
 }
 /* the site's faint dot grid, fading upward */
 .ft::before {
@@ -69,7 +69,7 @@ html[data-theme="dark"] .ft-logo__mark {
   padding: 5px 10px;
   border-radius: var(--r-xs);
   background: #141a19;
-  color: #c3d4d2;
+  color: #c4d5d7;
   font: 500 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 .ft-cmd b {
@@ -249,7 +249,7 @@ html[data-theme="dark"] .ft-logo__mark {
     background: var(--base);
   }
   html[data-theme="dark"] .ft-reach {
-    background: #0f1e1d;
+    background: #0f1e20;
   }
   .ft-reach .ft-h {
     margin-top: 0;

@@ -19,7 +19,7 @@
   pointer-events: none;
   background:
     radial-gradient(ellipse 70% 55% at 50% 0%, #fff 30%, transparent 75%),
-    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(62, 207, 196, 0.18), transparent 70%);
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(65, 205, 221, 0.18), transparent 70%);
 }
 .tp-bg::after {
   content: "";
@@ -32,8 +32,8 @@
 }
 html[data-theme="dark"] .tp-bg {
   background:
-    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(62, 207, 196, 0.1), transparent 75%),
-    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(62, 207, 196, 0.14), transparent 70%);
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(65, 205, 221, 0.1), transparent 75%),
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(65, 205, 221, 0.14), transparent 70%);
 }
 .tp-copy {
   position: relative;
@@ -128,9 +128,9 @@ html[data-theme="dark"] .tp-person .tp-peep {
   aspect-ratio: 1;
   margin: 0 auto 10%;
   border-radius: var(--r-lg);
-  background: #c4eee8;
+  background: #c5eef3;
   font: 800 clamp(22px, 2.6vw, 34px) var(--font-display), var(--font-sans), sans-serif;
-  color: #0b3d39;
+  color: #0c3d42;
   box-shadow: 0 20px 40px -24px rgba(var(--shadow), 0.5);
 }
 .tp-person.is-talking .tp-peep,
@@ -211,7 +211,7 @@ html[data-theme="dark"] .tp-person .tp-peep {
   box-shadow: 0 -30px 60px -40px rgba(var(--shadow), 0.35);
 }
 html[data-theme="dark"] .tp-principles {
-  background: #0a1716;
+  background: #0a1719;
 }
 .tp-principles ol {
   display: grid;
@@ -229,7 +229,7 @@ html[data-theme="dark"] .tp-principles {
   background: var(--base); /* light mint on the white sheet */
 }
 html[data-theme="dark"] .tp-principles li {
-  background: #0f1e1d;
+  background: #0f1e20;
 }
 .tp-num {
   display: inline-grid;
@@ -242,7 +242,7 @@ html[data-theme="dark"] .tp-principles li {
   font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 html[data-theme="dark"] .tp-num {
-  background: rgba(62, 207, 196, 0.14);
+  background: rgba(65, 205, 221, 0.14);
 }
 .tp-principles h3 {
   margin: 18px 0 0;
