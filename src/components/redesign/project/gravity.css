@@ -441,15 +441,16 @@ html[data-theme="dark"] .gv-float figcaption {
   .gv-head { top: auto; position: static; margin-bottom: 18px; padding: 0; }
   .gv-title {
     position: static;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    display: flex;
+    flex-wrap: wrap; /* a long name pushes the button onto its own line */
     align-items: center;
-    column-gap: 14px;
+    gap: 10px 14px;
     text-align: start;
     padding: 0;
     pointer-events: auto;
   }
-  .gv-cat { grid-column: 1 / -1; }
+  .gv-cat { flex-basis: 100%; }
+  .gv-title h1 { flex: 0 1 auto; min-width: 0; }
   .gv-title h1 { font-size: clamp(32px, 10vw, 48px); }
   .gv-visit-m { display: inline-flex !important; margin-top: 6px; }
   .gv-hero-foot { display: none; }

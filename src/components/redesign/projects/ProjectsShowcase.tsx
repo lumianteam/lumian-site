@@ -31,8 +31,8 @@ import "./projects.css";
 const SLUGS = ["buddy", "tennisor", "tog-academy", "vakilvakil", "discant", "pet-online"];
 
 const COPY = {
-  fa: { kick: "$ ls ~/projects", title: "نمونه پروژه‌ها", more: "پروژه‌های دیگر", everything: "همه‌ی پروژه‌ها", all: "مشاهده‌ی همه‌ی پروژه‌ها", view: "مشاهده‌ی پروژه" },
-  en: { kick: "$ ls ~/projects", title: "Selected projects", more: "More projects", everything: "All projects", all: "See all projects", view: "View project" },
+  fa: { kick: "$ ls ~/projects", title: "نمونه پروژه‌ها", more: "پروژه‌های دیگر", everything: "همه‌ی پروژه‌ها", all: "مشاهده‌ی همه‌ی پروژه‌ها", allShort: "مشاهده‌ی همه", view: "مشاهده‌ی پروژه" },
+  en: { kick: "$ ls ~/projects", title: "Selected projects", more: "More projects", everything: "All projects", all: "See all projects", allShort: "See all", view: "View project" },
 } as const;
 
 /* who peeks over each card (a cell of the hero's sprite, 5 × 4) and what
@@ -84,7 +84,8 @@ export default function ProjectsShowcase({ variant = "home", exclude }: { varian
 
   const allButton = (
     <Button href="/works">
-      {c.all}
+      <span className="pw-all-long">{c.all}</span>
+      <span className="pw-all-short">{c.allShort}</span>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d={lang === "fa" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
       </svg>

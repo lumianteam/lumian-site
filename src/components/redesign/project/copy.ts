@@ -1,7 +1,7 @@
 /* All words on a project page, in both languages. */
 export const GV = {
   fa: {
-    visit: "مشاهده‌ی وب‌سایت",
+    visit: "مشاهده‌ی سایت",
     noLink: "نسخه‌ی عمومی به‌زودی",
     scroll: "اسکرول کنید",
     project: "پروژه",
@@ -50,7 +50,7 @@ export const GV = {
     ui: { nav: "ناوبری", hero: "هیرو", button: "دکمه", card: "کارت", form: "فرم", heading: "تیتر" } as Record<string, string>,
   },
   en: {
-    visit: "Visit website",
+    visit: "Visit site",
     noLink: "Public version coming soon",
     scroll: "Scroll",
     project: "Project",

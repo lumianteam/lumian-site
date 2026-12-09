@@ -475,11 +475,34 @@ html[data-theme="dark"] .pw-go {
 .pw-sec.is-more .pw-head__text {
   align-items: flex-start;
 }
-/* phones too: the button stays beside the title, just more compact */
+.pw-all-short {
+  display: none;
+}
+/* phones: the command line centred on its own line above, then the title
+   and a short "see all" button side by side */
 @media (max-width: 600px) {
   .pw-sec.is-more .pw-head {
-    align-items: flex-end;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px 12px;
+  }
+  .pw-sec.is-more .pw-head__text {
+    display: contents;
+  }
+  .pw-sec.is-more .pw-head .rd-kicker {
+    grid-column: 1 / -1;
+    justify-self: center;
+    white-space: nowrap;
+  }
+  .pw-sec.is-more .pw-head .rd-h2 {
+    margin: 0;
+  }
+  .pw-sec.is-more .pw-all-long {
+    display: none;
+  }
+  .pw-sec.is-more .pw-all-short {
+    display: inline;
   }
   .pw-sec.is-more .pw-head .rd-btn {
     flex: none;
