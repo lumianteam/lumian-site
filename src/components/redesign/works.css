@@ -27,7 +27,7 @@
   --soft: rgba(244, 247, 246, 0.85);
 }
 html[data-theme="dark"] .rd.wo {
-  --base: #061112;
+  --base: #0b0e12;
   --soft: rgba(255, 255, 255, 0.05);
 }
 

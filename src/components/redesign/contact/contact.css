@@ -6,7 +6,7 @@
   background: var(--panel);
 }
 html[data-theme="dark"] .ct {
-  background: #0a1719;
+  background: #101418;
 }
 
 /* ---------- hero ---------- */
@@ -80,7 +80,7 @@ html[data-theme="dark"] .ct {
     box-shadow 0.4s;
 }
 html[data-theme="dark"] .ct-way a {
-  background: #0f1e20;
+  background: #161a1f;
 }
 .ct-way a:hover {
   border-color: rgba(var(--ac), 0.45);
@@ -275,7 +275,7 @@ html[data-theme="dark"] .ct-way a {
 }
 html[data-theme="dark"] .ct-team__hi,
 html[data-theme="dark"] .ct-team__hi::after {
-  background: #0f1e20;
+  background: #161a1f;
 }
 .ct-team__on {
   display: inline-flex;
@@ -334,7 +334,7 @@ html[data-theme="dark"] .ct-team__on {
   padding: 8px 8px 8px 16px;
 }
 html[data-theme="dark"] .ct-tg {
-  background: #0f1e20;
+  background: #161a1f;
 }
 .ct-tg:hover {
   border-color: rgba(var(--ac), 0.45);
@@ -361,7 +361,7 @@ html[data-theme="dark"] .ct-tg {
   box-shadow: 0 30px 60px -40px rgba(var(--shadow), 0.45);
 }
 html[data-theme="dark"] .ct-form {
-  background: #0f1e20;
+  background: #161a1f;
 }
 .ct-form__bar {
   display: flex;
@@ -466,7 +466,7 @@ html[data-theme="dark"] .ct-form__bar {
 }
 html[data-theme="dark"] .ct-step input,
 html[data-theme="dark"] .ct-step textarea {
-  background: #0a1719;
+  background: #101418;
 }
 .ct-step textarea {
   min-height: 92px;
@@ -510,7 +510,7 @@ html[data-theme="dark"] .ct-step textarea {
     background-color 0.2s;
 }
 html[data-theme="dark"] .ct-chips button {
-  background: #0a1719;
+  background: #101418;
 }
 .ct-chips button:hover {
   border-color: rgba(var(--ac), 0.45);
@@ -533,14 +533,14 @@ html[data-theme="dark"] .ct-chips button[aria-pressed="true"] {
   background: rgba(65, 205, 221, 0.12);
 }
 .ct-chips button[aria-pressed="true"] i {
-  border-color: #141a19;
-  background: #141a19;
+  border-color: #14171c;
+  background: #14171c;
   box-shadow: inset 0 0 0 2px var(--teal);
 }
 html[data-theme="dark"] .ct-chips button[aria-pressed="true"] i {
   border-color: var(--teal);
   background: var(--teal);
-  box-shadow: inset 0 0 0 2px #0a1719;
+  box-shadow: inset 0 0 0 2px #101418;
 }
 
 /* timeline: a segmented switch */
@@ -555,7 +555,7 @@ html[data-theme="dark"] .ct-chips button[aria-pressed="true"] i {
   background: var(--base);
 }
 html[data-theme="dark"] .ct-seg {
-  background: #0a1719;
+  background: #101418;
 }
 .ct-seg button {
   min-height: 34px;
@@ -573,7 +573,7 @@ html[data-theme="dark"] .ct-seg {
     color 0.2s;
 }
 .ct-seg button[aria-pressed="true"] {
-  background: #141a19;
+  background: #14171c;
   color: var(--teal);
 }
 
@@ -608,7 +608,7 @@ html[data-theme="dark"] .ct-seg {
   place-items: center;
   border-radius: 50%;
   background: var(--teal);
-  color: #062b2e;
+  color: #172530;
   font-size: 12px;
 }
 .ct-note.is-err {
@@ -735,7 +735,7 @@ html[data-theme="dark"] .ct-note.is-err {
     text-align: start;
   }
   html[data-theme="dark"] .ct-facts {
-    background: #0f1e20;
+    background: #161a1f;
   }
   .ct-brief {
     padding: 56px 16px 64px;

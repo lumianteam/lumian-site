@@ -26,7 +26,7 @@ export const NARROW = 760;
 
 /** the colour the page fades to while a project opens — the project hero's
     background (the site's own mint / dark teal, see .gv-hero) */
-export const heroBg = () => (document.documentElement.dataset.theme === "dark" ? "#0a1719" : "#e8f8f8");
+export const heroBg = () => (document.documentElement.dataset.theme === "dark" ? "#101418" : "#e8f8f8");
 export const DESKTOP_RATIO = 900 / 1440; // live desktop captures are 1440×900
 
 /** Where the hero's desktop screenshot sits (viewport px, page scrolled to

@@ -107,7 +107,7 @@ export const emptyProject = (): ProjectData => ({
   features: [],
   cover: { src: "", width: 1440, height: 900, alt: emptyL() },
   mobile: null,
-  theme: { accent: "#139ba9", second: "#e3f6f6", tint: "#e3f6f6", deep: "#131c1b", onAccent: "#ffffff" },
+  theme: { accent: "#139ba9", second: "#e3f6f6", tint: "#e3f6f6", deep: "#15191e", onAccent: "#ffffff" },
 });
 
 /** "۲ روز پیش"-style date for lists */

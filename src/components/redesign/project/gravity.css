@@ -15,15 +15,15 @@ html:has(.rd.gv) body {
   --base: #f7faf9;
   /* the site's own hero colours, not the project's palette */
   --hero-bg: #e8f8f8;
-  --hero-ink: #131c1d;
-  --dots: rgba(19, 28, 29, 0.07);
+  --hero-ink: #15191e;
+  --dots: rgba(21, 25, 30, 0.07);
   min-height: 100svh;
   background: var(--base);
 }
 html[data-theme="dark"] .rd.gv {
-  --base: #061112;
-  --hero-bg: #0a1719;
-  --hero-ink: #effafc;
+  --base: #0b0e12;
+  --hero-bg: #101418;
+  --hero-ink: #eef2f7;
   --dots: rgba(255, 255, 255, 0.06);
 }
 .gv svg {
@@ -231,7 +231,7 @@ html[data-theme="dark"] .gv-kick {
   transform-style: preserve-3d;
   box-shadow:
     0 0 0 1px rgba(0, 0, 0, 0.06),
-    0 30px 60px -30px rgba(10, 20, 20, 0.45),
+    0 30px 60px -30px rgba(14, 17, 22, 0.45),
     0 70px 120px -50px color-mix(in srgb, var(--pa) 55%, rgba(0, 0, 0, 0.4));
   will-change: transform;
 }
@@ -246,7 +246,7 @@ html[data-theme="dark"] .gv-kick {
   direction: ltr;
 }
 html[data-theme="dark"] .gv-bar {
-  background: #1a2426;
+  background: #1d2125;
   border-color: rgba(255, 255, 255, 0.06);
 }
 .gv-bar__dots {
@@ -323,7 +323,7 @@ html[data-theme="dark"] .gv-bar__url {
   background: rgba(255, 255, 255, 0.72);
   -webkit-backdrop-filter: blur(14px) saturate(1.3);
   backdrop-filter: blur(14px) saturate(1.3);
-  box-shadow: 0 24px 50px -26px rgba(10, 20, 20, 0.45);
+  box-shadow: 0 24px 50px -26px rgba(14, 17, 22, 0.45);
   animation: gv-float 7s ease-in-out infinite;
 }
 .gv-float:nth-child(2) {
@@ -336,7 +336,7 @@ html[data-theme="dark"] .gv-bar__url {
 }
 html[data-theme="dark"] .gv-float {
   border-color: rgba(255, 255, 255, 0.1);
-  background: rgba(20, 30, 31, 0.66);
+  background: rgba(23, 27, 32, 0.66);
 }
 @keyframes gv-float {
   50% { transform: translateY(-9px); }
@@ -356,7 +356,7 @@ html[data-theme="dark"] .gv-float {
   color: #354142;
 }
 html[data-theme="dark"] .gv-float figcaption {
-  color: #c4d5d7;
+  color: #c6cdd6;
 }
 .gv-float--palette span {
   display: flex;

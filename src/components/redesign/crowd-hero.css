@@ -40,14 +40,15 @@
   -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, #000 30%, transparent 75%);
   mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, #000 30%, transparent 75%);
 }
-html[data-theme="dark"] .sh .b1 { background: #0e4a50; opacity: 0.35; }
-html[data-theme="dark"] .sh .b2 { opacity: 0.12; }
-html[data-theme="dark"] .sh .b3 { background: #12324a; opacity: 0.35; }
+/* dark: faint blue light, not a green wash */
+html[data-theme="dark"] .sh .b1 { background: #13365a; opacity: 0.2; }
+html[data-theme="dark"] .sh .b2 { opacity: 0.06; }
+html[data-theme="dark"] .sh .b3 { background: #1a2a52; opacity: 0.2; }
 html[data-theme="dark"] .sh .dome {
   top: -70%;
-  background: radial-gradient(closest-side, rgba(65, 205, 221, 0.16), rgba(65, 205, 221, 0.05) 60%, transparent 100%);
+  background: radial-gradient(closest-side, rgba(70, 160, 235, 0.09), rgba(70, 160, 235, 0.025) 60%, transparent 100%);
 }
-html[data-theme="dark"] .sh .grid { opacity: 0.35; }
+html[data-theme="dark"] .sh .grid { opacity: 0.22; }
 @keyframes sh-d1 { to { transform: translate(9%, -7%) scale(1.08); } }
 @keyframes sh-d2 { to { transform: translate(-8%, -5%) scale(1.1); } }
 @keyframes sh-d3 { to { transform: translate(-7%, 6%) scale(1.06); } }
@@ -202,7 +203,7 @@ html[data-theme="dark"] .sh .btile {
   height: 32px;
   padding-inline: 6px 13px;
   border-radius: var(--r-pill);
-  background: #141a19;
+  background: #14171c;
   color: #e8f8f8;
   border: 1px solid transparent;
   box-shadow: 0 14px 30px -14px rgba(var(--shadow), 0.6);
@@ -212,7 +213,7 @@ html[data-theme="dark"] .sh .btile {
   transform-origin: 50% 0;
 }
 html[data-theme="dark"] .sh .cbox {
-  background: #0b1a1c;
+  background: #13161b;
   border-color: rgba(65, 205, 221, 0.35);
 }
 .sh .cbox .lab {
@@ -220,7 +221,7 @@ html[data-theme="dark"] .sh .cbox {
   padding: 0 9px;
   border-radius: var(--r-pill);
   background: var(--teal);
-  color: #062225;
+  color: #0f1e28;
   font: 600 11.5px/22px var(--font-fa), var(--font-sans), sans-serif;
 }
 .sh .cbox .line {
@@ -328,7 +329,7 @@ html[data-theme="dark"] .sh .pw.seen .im {
   width: 14px;
   height: 14px;
 }
-html[data-theme="dark"] .sh .ok svg path { stroke: #042023; }
+html[data-theme="dark"] .sh .ok svg path { stroke: #0d1c26; }
 .sh .pw.done .ok { transform: scale(1); }
 
 /* ---------- speech bubbles ---------- */

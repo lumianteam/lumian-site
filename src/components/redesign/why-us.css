@@ -10,7 +10,7 @@
   overflow: hidden;
 }
 html[data-theme="dark"] .wu {
-  background: #0a1719;
+  background: #101418;
 }
 .wu::before {
   /* the faint dot grid from the hero, fading out downward */
@@ -55,7 +55,7 @@ html[data-theme="dark"] .wu {
   will-change: transform;
 }
 html[data-theme="dark"] .wu-card {
-  background: #0f1e20;
+  background: #161a1f;
 }
 .wu-card:hover {
   translate: 0 -6px;
@@ -68,7 +68,7 @@ html[data-theme="dark"] .wu-card {
   place-items: center;
   width: 64px;
   height: 64px;
-  background: #141a19;
+  background: #14171c;
   clip-path: polygon(
     25% 0, 75% 0, 75% 6.25%, 87.5% 6.25%, 87.5% 12.5%, 93.75% 12.5%, 93.75% 25%, 100% 25%,
     100% 75%, 93.75% 75%, 93.75% 87.5%, 87.5% 87.5%, 87.5% 93.75%, 75% 93.75%, 75% 100%,

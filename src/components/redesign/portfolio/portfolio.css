@@ -168,7 +168,7 @@ html[data-theme="dark"] .pf-status.is-busy {
   background: var(--panel);
 }
 html[data-theme="dark"] .pf-sec.is-white {
-  background: #0a1719;
+  background: #101418;
 }
 .pf-sec > .rd-head {
   margin-bottom: clamp(32px, 4vw, 52px);
@@ -188,7 +188,7 @@ html[data-theme="dark"] .pf-sec.is-white {
   background: var(--base);
 }
 html[data-theme="dark"] .pf-box {
-  background: #0f1e20;
+  background: #161a1f;
 }
 .pf-box__head {
   display: flex;
@@ -283,7 +283,7 @@ html[data-theme="dark"] .pf-chips li {
 .pf-tools li {
   padding: 6px 10px;
   border-radius: var(--r-xs);
-  background: #141a19;
+  background: #14171c;
   color: var(--teal);
   font: 600 11.5px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -323,7 +323,7 @@ html[data-theme="dark"] .pf-chips li {
   box-shadow: 0 0 0 2px var(--teal);
 }
 html[data-theme="dark"] .pf-timeline__dot {
-  border-color: #0f1e20;
+  border-color: #161a1f;
 }
 .pf-timeline__top {
   display: flex;
@@ -373,8 +373,8 @@ html[data-theme="dark"] .pf-timeline__when {
 .pf-term {
   overflow: hidden;
   border-radius: var(--r-lg);
-  background: #141a19;
-  color: #c4d5d7;
+  background: #14171c;
+  color: #c6cdd6;
   font: 500 13.5px/1.9 ui-monospace, SFMono-Regular, Menlo, monospace;
   box-shadow: 0 30px 60px -30px rgba(var(--shadow), 0.6);
 }
@@ -423,7 +423,7 @@ html[data-theme="dark"] .pf-timeline__when {
   font-family: var(--font-fa), var(--font-sans), sans-serif;
   font-size: 14.5px;
   line-height: 1.7;
-  color: #effafc;
+  color: #eef2f7;
 }
 .pf-term ul li {
   display: flex;
@@ -464,7 +464,7 @@ html[data-theme="dark"] .pf-timeline__when {
   background: var(--panel);
 }
 html[data-theme="dark"] .pf-quote {
-  background: linear-gradient(160deg, rgba(65, 205, 221, 0.16), #0f1e20 60%);
+  background: linear-gradient(160deg, rgba(65, 205, 221, 0.16), #161a1f 60%);
 }
 .pf-quote__mark {
   position: absolute;
@@ -544,7 +544,7 @@ html[data-theme="dark"] .pf-quote {
     translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 html[data-theme="dark"] .pf-mate {
-  background: #0f1e20;
+  background: #161a1f;
 }
 .pf-mate:hover {
   translate: 0 -4px;

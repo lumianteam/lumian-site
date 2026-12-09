@@ -27,7 +27,7 @@
     box-shadow 0.4s;
 }
 html[data-theme="dark"] .gv-feat {
-  background: #0f1e20;
+  background: #161a1f;
 }
 .gv-feat:hover {
   border-color: rgba(var(--ac), 0.45);
@@ -45,7 +45,7 @@ html[data-theme="dark"] .gv-feat {
   place-items: center;
   width: 52px;
   height: 52px;
-  background: #141a19;
+  background: #14171c;
   clip-path: polygon(
     25% 0, 75% 0, 75% 6.25%, 87.5% 6.25%, 87.5% 12.5%, 93.75% 12.5%, 93.75% 25%, 100% 25%,
     100% 75%, 93.75% 75%, 93.75% 87.5%, 87.5% 87.5%, 87.5% 93.75%, 75% 93.75%, 75% 100%,
@@ -72,7 +72,7 @@ html[data-theme="dark"] .gv-feat__icon {
 }
 .gv-feat__no {
   /* the project's colour, deepened so light ones (lime…) stay readable */
-  color: color-mix(in srgb, var(--pa, var(--accent)) 65%, #141a19);
+  color: color-mix(in srgb, var(--pa, var(--accent)) 65%, #14171c);
   font: 700 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 html[data-theme="dark"] .gv-feat__no {

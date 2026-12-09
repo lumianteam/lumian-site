@@ -1,12 +1,13 @@
 /* Closing CTA: a full-width deep band with tapering pixel edges.
    Tokens and the shared Button come from redesign.css. */
 .cb {
-  --band: #141a19;
+  --band: #14171c;
   padding: clamp(50px, 7vw, 90px) 0;
   background: var(--panel);
 }
+/* dark: the reverse of light — a light band on the dark page */
 html[data-theme="dark"] .cb {
-  --band: #0f2f32;
+  --band: #e9eef4;
 }
 
 /* ---------- pixel edges ---------- */
@@ -234,4 +235,40 @@ html[data-theme="dark"] .cb {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* ---------- dark theme: dark ink on the light band ---------- */
+html[data-theme="dark"] .cb-band {
+  color: #14171c;
+}
+html[data-theme="dark"] .cb-cmd {
+  color: rgba(20, 23, 28, 0.55);
+}
+html[data-theme="dark"] .cb-cmd i {
+  color: #139ba9;
+}
+html[data-theme="dark"] .cb-caret {
+  background: #139ba9;
+}
+html[data-theme="dark"] .cb-lead {
+  color: rgba(20, 23, 28, 0.66);
+}
+html[data-theme="dark"] .cb-box {
+  box-shadow: 0 0 0 1px rgba(20, 23, 28, 0.08), 0 0 0 6px rgba(20, 23, 28, 0.05);
+}
+html[data-theme="dark"] .rd.cb [data-surface="dark"] .rd-btn.rd-btn--primary {
+  background: #14171c;
+  color: #fff;
+}
+html[data-theme="dark"] .rd.cb [data-surface="dark"] .rd-btn.rd-btn--primary:hover {
+  background: #14171c;
+  box-shadow: 0 0 0 4px rgba(19, 155, 169, 0.25);
+}
+html[data-theme="dark"] .rd.cb [data-surface="dark"] .rd-btn--secondary {
+  border-color: rgba(20, 23, 28, 0.14);
+  background: #fff;
+  color: #14171c;
+}
+html[data-theme="dark"] .rd.cb [data-surface="dark"] .rd-btn--secondary:hover {
+  background: #f6f8fb;
 }

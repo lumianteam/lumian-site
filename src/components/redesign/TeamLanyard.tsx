@@ -435,7 +435,7 @@ export default function TeamLanyard() {
                       {/* BACK */}
                       <div className="lt-face lt-back" inert={!isFlipped}>
                         <i className="lt-slot" aria-hidden="true" />
-                        <span className="lt-about" style={{ color: m.accent === "#141a19" ? undefined : m.accent }}>
+                        <span className="lt-about" style={{ color: m.accent === "#14171c" ? undefined : m.accent }}>
                           {c.about}
                         </span>
                         <p className="lt-name">{name}</p>

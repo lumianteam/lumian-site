@@ -156,10 +156,10 @@ html[data-theme="dark"] .pw-peep__im {
   font-size: 11px;
 }
 html[data-theme="dark"] .pw-say {
-  background: #0f1e20;
+  background: #161a1f;
 }
 html[data-theme="dark"] .pw-say::after {
-  background: #0f1e20;
+  background: #161a1f;
 }
 html[data-theme="dark"] .pw-say b {
   background: rgba(65, 205, 221, 0.15);
@@ -192,10 +192,10 @@ html[data-theme="dark"] .pw-say b {
     box-shadow 0.4s;
 }
 html[data-theme="dark"] .pw-card {
-  background: #0f1e20;
+  background: #161a1f;
 }
 html[data-theme="dark"] .pw-sec {
-  --notch-bg: #0f1e20;
+  --notch-bg: #161a1f;
 }
 @media (hover: hover) and (pointer: fine) {
   .pw-card:hover {
@@ -253,7 +253,7 @@ html[data-theme="dark"] .pw-sec {
   padding: 5px 11px;
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: var(--r-pill);
-  background: rgba(20, 26, 25, 0.42);
+  background: rgba(20, 23, 28, 0.42);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   color: #fff;
@@ -305,7 +305,7 @@ html[data-theme="dark"] .pw-sec {
   place-items: center;
   width: var(--disc);
   height: var(--disc);
-  background: #141a19;
+  background: #14171c;
   clip-path: polygon(
     25% 0, 75% 0, 75% 6.25%, 87.5% 6.25%, 87.5% 12.5%, 93.75% 12.5%, 93.75% 25%, 100% 25%,
     100% 75%, 93.75% 75%, 93.75% 87.5%, 87.5% 87.5%, 87.5% 93.75%, 75% 93.75%, 75% 100%,

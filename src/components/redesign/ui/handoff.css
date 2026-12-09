@@ -17,7 +17,7 @@
   z-index: 1000;
   overflow: hidden;
   background: #fff;
-  box-shadow: 0 40px 90px -40px rgba(20, 40, 42, 0.5);
+  box-shadow: 0 40px 90px -40px rgba(31, 35, 40, 0.5);
   pointer-events: none;
 }
 .po-img img {
