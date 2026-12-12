@@ -1,0 +1,28 @@
+# sudo studio — production stack. nginx on the host proxies:
+#   sudostudio.ir      -> 127.0.0.1:3300 (web)
+#   api.sudostudio.ir  -> 127.0.0.1:8300 (api)
+name: sudostudio
+
+services:
+  api:
+    build: ./backend
+    restart: unless-stopped
+    env_file: ./backend/.env
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/uploads:/app/uploads
+    ports:
+      - "127.0.0.1:8300:8000"
+
+  web:
+    # prebuilt: the server can't run `next build` (see deploy/web.Dockerfile)
+    build:
+      context: ./deploy
+      dockerfile: web.Dockerfile
+    restart: unless-stopped
+    environment:
+      API_INTERNAL_URL: http://api:8000
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:3300:3000"

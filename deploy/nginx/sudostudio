@@ -1,0 +1,74 @@
+# /etc/nginx/sites-available/sudostudio (linked in sites-enabled)
+#   sudostudio.ir (+www) -> web container on 127.0.0.1:3300
+#   api.sudostudio.ir    -> api container on 127.0.0.1:8300
+# Certificate: /etc/nginx/ssl/sudostudio.crt|key (Let's Encrypt via acme.sh, HTTP-01 webroot /var/www/acme;
+# a self-signed one stands in until DNS points here).
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name sudostudio.ir www.sudostudio.ir api.sudostudio.ir;
+    location /.well-known/acme-challenge/ { root /var/www/acme; }
+    location / { return 301 https://$host$request_uri; }
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name www.sudostudio.ir;
+    ssl_certificate     /etc/nginx/ssl/sudostudio.crt;
+    ssl_certificate_key /etc/nginx/ssl/sudostudio.key;
+    return 301 https://sudostudio.ir$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name sudostudio.ir;
+    ssl_certificate     /etc/nginx/ssl/sudostudio.crt;
+    ssl_certificate_key /etc/nginx/ssl/sudostudio.key;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    location /_next/static/ {
+        proxy_pass http://127.0.0.1:3300;
+        proxy_set_header Host $host;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:3300;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 120s;
+    }
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name api.sudostudio.ir;
+    ssl_certificate     /etc/nginx/ssl/sudostudio.crt;
+    ssl_certificate_key /etc/nginx/ssl/sudostudio.key;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    client_max_body_size 10m;  # uploads are capped at 5 MB by the API
+
+    location / {
+        proxy_pass http://127.0.0.1:8300;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+}
