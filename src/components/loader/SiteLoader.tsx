@@ -51,16 +51,15 @@ export default function SiteLoader() {
         .to(".sl-word span", { y: 0, opacity: 1, stagger: 0.04, duration: 0.35 }, "-=0.3")
         .to({}, { duration: 0.35 });
 
-      /* lift away once the page has loaded (and the intro has played) */
-      const lift = () =>
-        tl.then(() =>
-          gsap
-            .timeline({ onComplete: done })
-            .to(".sl-inner", { y: -24, opacity: 0, duration: 0.35, ease: "power2.in" })
-            .to(el, { yPercent: -100, duration: 0.75, ease: "power4.inOut" }, "-=0.1"),
-        );
-      if (document.readyState === "complete") lift();
-      else addEventListener("load", lift, { once: true });
+      /* lift away as soon as the intro has played. It doesn't wait for the
+         window "load" event: that waits for every image on the page, and the
+         page underneath is already rendered and usable by now. */
+      tl.then(() =>
+        gsap
+          .timeline({ onComplete: done })
+          .to(".sl-inner", { y: -24, opacity: 0, duration: 0.35, ease: "power2.in" })
+          .to(el, { yPercent: -100, duration: 0.75, ease: "power4.inOut" }, "-=0.1"),
+      );
     },
     { scope: root },
   );

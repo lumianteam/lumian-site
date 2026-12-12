@@ -196,7 +196,7 @@ export default function PortfolioPage({ data }: { data: Portfolio & { member: Te
               since={data.since}
               pillars={[data.pillars[0][lang], data.pillars[1][lang], data.pillars[2][lang]]}
               accent={m.accent}
-              site={`lumian.dev/team/${data.slug}`}
+              site={`sudostudio.ir/team/${data.slug}`}
               links={links}
             />
           </div>

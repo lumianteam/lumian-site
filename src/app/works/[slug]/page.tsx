@@ -4,7 +4,7 @@ import { LanguageProvider } from "@/i18n/LanguageProvider";
 import ProjectGravity from "@/components/redesign/project/ProjectGravity";
 import { getPortfolioProject, portfolioProjects } from "@/data/portfolio";
 import { projectKit } from "@/data/projectMedia";
-import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { ORG_ID, absoluteUrl, breadcrumbJsonLd, clip, jsonLdHtml, pageMeta } from "@/lib/seo";
 import RemoteProjects from "@/components/redesign/RemoteProjects";
 import { applyRemoteProjects, fetchRemoteProjects } from "@/data/remote";
 
@@ -33,28 +33,13 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const kit = projectKit(slug);
   if (!kit) return {};
   const { project, hero } = kit;
-  const title = `${project.name.fa} (${project.name.en}) — نمونه‌کار ${SITE_NAME}`;
-  return {
-    metadataBase: new URL(SITE_URL),
-    title,
-    description: project.summary.fa,
-    alternates: { canonical: `/works/${slug}` },
-    openGraph: {
-      type: "article",
-      url: `/works/${slug}`,
-      title: `${project.name.fa} — ${SITE_NAME}`,
-      description: project.summary.fa,
-      images: [{ url: hero.src, width: hero.w, height: hero.h, alt: project.cover.alt.fa }],
-      locale: "fa_IR",
-      alternateLocale: ["en_US"],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${project.name.en} — ${SITE_NAME}`,
-      description: project.summary.en,
-      images: [hero.src],
-    },
-  };
+  return pageMeta({
+    title: `${project.name.fa} (${project.name.en}) | نمونه‌کار طراحی سایت`,
+    description: clip(project.summary.fa),
+    path: `/works/${slug}`,
+    type: "article",
+    images: [{ url: hero.src, width: hero.w, height: hero.h, alt: project.cover.alt.fa }],
+  });
 }
 
 export default async function ProjectRoute({ params }: ProjectPageProps) {
@@ -64,23 +49,32 @@ export default async function ProjectRoute({ params }: ProjectPageProps) {
   if (!project) notFound();
 
   /* structured data so search engines read each project as a creative work */
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: project.name.en,
-    alternateName: project.name.fa,
-    description: project.summary.en,
-    url: `${SITE_URL}/works/${slug}`,
-    image: new URL(projectKit(slug)!.hero.src, SITE_URL).href,
-    genre: project.category.en,
-    creator: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-    ...(project.url ? { sameAs: project.url } : {}),
-  };
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      name: project.name.en,
+      alternateName: project.name.fa,
+      headline: project.name.fa,
+      description: project.summary.fa,
+      inLanguage: "fa-IR",
+      url: absoluteUrl(`/works/${slug}`),
+      image: absoluteUrl(projectKit(slug)!.hero.src),
+      genre: project.category.en,
+      creator: { "@id": ORG_ID },
+      ...(project.url ? { sameAs: project.url } : {}),
+    },
+    breadcrumbJsonLd([
+      { name: "سودو استودیو", path: "/" },
+      { name: "نمونه‌کارها", path: "/works" },
+      { name: project.name.fa, path: `/works/${slug}` },
+    ]),
+  ];
 
   return (
     <LanguageProvider lightOnlyFa={false} fallback="fa">
       <RemoteProjects projects={remote} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <ProjectGravity slug={slug} />
     </LanguageProvider>
   );

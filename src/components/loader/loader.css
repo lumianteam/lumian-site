@@ -8,7 +8,7 @@
   background: #fff;
   color: #101820;
   /* safety net: if script never runs, the screen still goes away */
-  animation: sl-away 0.5s ease 6s forwards;
+  animation: sl-away 0.5s ease 4s forwards;
 }
 html[data-theme="dark"] .sl {
   background: #0b0e12;

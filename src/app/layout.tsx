@@ -1,8 +1,18 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
 import InlineScript from "@/components/theme/InlineScript";
 import SiteLoader from "@/components/loader/SiteLoader";
+import {
+  SITE_DESCRIPTION,
+  SITE_KEYWORDS,
+  SITE_NAME,
+  SITE_NAME_FA,
+  SITE_TITLE,
+  SITE_URL,
+  jsonLdHtml,
+  organizationJsonLd,
+} from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -18,23 +28,6 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-// Maneli — hand-lettered Persian script for the display titles
-const maneli = localFont({
-  src: "../fonts/Maneli.ttf",
-  weight: "400",
-  variable: "--font-script",
-  display: "swap",
-});
-
-// tall condensed caps for the big English words on the service cards
-// (Bebas Neue, OFL — bundled locally too)
-const bebas = localFont({
-  src: "../fonts/BebasNeue-latin.woff2",
-  weight: "400",
-  variable: "--font-condensed",
-  display: "swap",
-});
-
 // IRANSansX (variable) — the Persian face, applied when the site is in فارسی.
 const iranSans = localFont({
   src: "../fonts/IRANSansXV.woff2",
@@ -43,16 +36,63 @@ const iranSans = localFont({
   display: "swap",
 });
 
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("sudo-loaded"))document.documentElement.classList.add("loader-seen");if(localStorage.getItem("lumian-lang")==="fa"){var d=document.documentElement;d.lang="fa";d.dir="rtl";d.dataset.lang="fa";d.setAttribute("data-theme","light")}}catch(e){}})()`;
+/* Runs before first paint: theme, the loader's once-per-visit flag, and the
+   visitor's language. The server renders Persian (the default), so only a
+   visitor who chose English waits for the swap (data-lang-pending hides the
+   page until React has applied it — see globals.css). */
+const THEME_SCRIPT = `(function(){try{var d=document.documentElement,t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}d.setAttribute("data-theme",t);if(sessionStorage.getItem("sudo-loaded"))d.classList.add("loader-seen");if(localStorage.getItem("lumian-lang")==="en"){d.lang="en";d.dir="ltr";d.dataset.lang="en";d.setAttribute("data-lang-pending","")}}catch(e){}})()`;
 
 export const metadata: Metadata = {
-  title: "sudo studio — Web Design & Development",
-  description:
-    "sudo studio designs and builds websites, online stores, admin panels, and automation tools — end to end, by one small senior team.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s — ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "technology",
+  formatDetection: { telephone: false, email: false, address: false },
+  openGraph: {
+    type: "website",
+    siteName: `${SITE_NAME_FA} | ${SITE_NAME}`,
+    locale: "fa_IR",
+    alternateLocale: ["en_US"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   // Renders <meta name="enamad" content="19901651" /> for eNamad verification.
   other: {
     enamad: "19901651",
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0e12" },
+  ],
 };
 
 export default function RootLayout({
@@ -62,9 +102,11 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="fa"
+      dir="rtl"
+      data-lang="fa"
       data-theme="dark"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${iranSans.variable} ${maneli.variable} ${bebas.variable}`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${iranSans.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -79,6 +121,8 @@ export default function RootLayout({
         className="min-h-screen bg-background text-foreground antialiased"
         suppressHydrationWarning
       >
+        {/* who the studio is, for search engines (every page) */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(organizationJsonLd()) }} />
         {/* the opening screen, once per visit */}
         <SiteLoader />
         {children}

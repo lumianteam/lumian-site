@@ -1635,10 +1635,12 @@ html.theme-switching *::after {
   background: #f08a12;
 }
 
-/* Persian visitors: keep the page hidden until the stored language has been
-   applied, so the English layout never flashes first. The animation is a
-   safety net that reveals the page anyway if scripts never run. */
-html[data-lang="fa"]:not([data-lang-ready]) body {
+/* The server renders Persian. A visitor who picked English (the inline
+   script marks them data-lang-pending) waits until React has swapped the
+   language, so the Persian layout never flashes first. Everyone else —
+   first-time visitors, search engines — sees the page from the first paint.
+   The animation is a safety net that reveals the page if scripts never run. */
+html[data-lang-pending]:not([data-lang-ready]) body {
   opacity: 0;
   animation: lang-reveal 0s linear 1.5s forwards;
 }

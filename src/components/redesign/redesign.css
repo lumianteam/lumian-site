@@ -51,10 +51,8 @@ html[data-theme="dark"] .rd {
   --soft: rgba(255, 255, 255, 0.05);
   --shadow: 0, 0, 0;
 }
-/* wait for the stored language before showing anything (no fa→en flash) */
-html:not([data-lang-ready]) .rd {
-  visibility: hidden;
-}
+/* (the wait for an English visitor's language lives in globals.css —
+   Persian pages are visible from the first paint) */
 .rd,
 .rd * {
   box-sizing: border-box;
