@@ -89,6 +89,21 @@ html[data-theme="dark"] .sh .grid { opacity: 0.22; }
   letter-spacing: -0.035em;
 }
 .sh h1 .w { display: inline-block; }
+/* the small keyword line that opens the h1 (what we do, for search engines
+   and for people) — a quiet subtitle above the big headline */
+.sh h1 .kw {
+  display: block;
+  margin-bottom: 0.35em;
+  font-size: clamp(15px, 1.5vw, 19px);
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.sh[lang="en"] h1 .kw {
+  font-family: var(--font-sans), sans-serif;
+  letter-spacing: 0.01em;
+}
 .sh h1 em {
   font-style: normal;
   color: var(--accent);

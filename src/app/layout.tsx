@@ -1,8 +1,20 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
 import InlineScript from "@/components/theme/InlineScript";
 import SiteLoader from "@/components/loader/SiteLoader";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  SITE_DESCRIPTION,
+  SITE_KEYWORDS,
+  SITE_NAME,
+  SITE_NAME_FA,
+  SITE_TITLE,
+  SITE_URL,
+  graph,
+  organizationLd,
+  websiteLd,
+} from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -43,16 +55,58 @@ const iranSans = localFont({
   display: "swap",
 });
 
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("sudo-loaded"))document.documentElement.classList.add("loader-seen");if(localStorage.getItem("lumian-lang")==="fa"){var d=document.documentElement;d.lang="fa";d.dir="rtl";d.dataset.lang="fa";d.setAttribute("data-theme","light")}}catch(e){}})()`;
+/* The server renders Persian (the default for new visitors), so <html> starts
+   as lang="fa" dir="rtl"; a visitor who picked English gets switched back
+   before first paint. */
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("sudo-loaded"))document.documentElement.classList.add("loader-seen");var l=localStorage.getItem("lumian-lang"),d=document.documentElement;if(l==="fa"){d.lang="fa";d.dir="rtl";d.dataset.lang="fa";d.setAttribute("data-theme","light")}else if(l==="en"){d.lang="en";d.dir="ltr"}}catch(e){}})()`;
+
+const GOOGLE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
 export const metadata: Metadata = {
-  title: "sudo studio — Web Design & Development",
-  description:
-    "sudo studio designs and builds websites, online stores, admin panels, and automation tools — end to end, by one small senior team.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME_FA}`,
+  },
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "technology",
+  // canonical/og:url are set per page — a canonical here would leak to every child route
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME_FA,
+    locale: "fa_IR",
+    alternateLocale: ["en_US"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  formatDetection: { telephone: false, email: false, address: false },
+  ...(GOOGLE_VERIFICATION ? { verification: { google: GOOGLE_VERIFICATION } } : {}),
   // Renders <meta name="enamad" content="19901651" /> for eNamad verification.
   other: {
     enamad: "19901651",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0e11" },
+  ],
 };
 
 export default function RootLayout({
@@ -62,7 +116,8 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="fa"
+      dir="rtl"
       data-theme="dark"
       className={`${inter.variable} ${spaceGrotesk.variable} ${iranSans.variable} ${maneli.variable} ${bebas.variable}`}
       suppressHydrationWarning
@@ -70,6 +125,8 @@ export default function RootLayout({
       <head>
         {/* Apply the saved (or system) theme before first paint — no flash. */}
         <InlineScript html={THEME_SCRIPT} />
+        {/* who we are, on every page: the studio and the site */}
+        <JsonLd data={graph(organizationLd(), websiteLd())} />
       </head>
       {/* Browser extensions inject attributes onto <body> before hydration
           (ColorZilla's cz-shortcut-listen, Grammarly's data-gr-*, …). Those

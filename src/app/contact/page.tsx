@@ -1,31 +1,42 @@
 import type { Metadata } from "next";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import ContactPage from "@/components/redesign/contact/ContactPage";
-import { CONTACT } from "@/data/contact";
-import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
+import { DEFAULT_OG_IMAGE, ORG_ID, WEBSITE_ID, abs, breadcrumbLd, graph } from "@/lib/seo";
+
+const TITLE = "تماس با ما و ثبت سفارش طراحی سایت";
+const DESCRIPTION =
+  "برای سفارش طراحی سایت، فروشگاه اینترنتی یا نرم‌افزار اختصاصی با سودو استودیو تماس بگیرید: تلفن، تلگرام یا ایمیل — یا چند خط درباره‌ی پروژه‌تان بنویسید.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: `تماس با ما — ${SITE_NAME}`,
-  description: "با سودو استودیو در تماس باشید: تلفن، تلگرام یا ایمیل — یا چند خط درباره‌ی پروژه‌تان بنویسید.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: "/contact" },
+  openGraph: { url: "/contact", type: "website", locale: "fa_IR", title: TITLE, description: DESCRIPTION, images: [DEFAULT_OG_IMAGE] },
 };
 
 export default function ContactRoute() {
-  /* structured data: how to reach the studio */
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: SITE_NAME,
-    url: SITE_URL,
-    email: CONTACT.email,
-    telephone: CONTACT.phone.tel,
-    sameAs: [CONTACT.telegram.url, CONTACT.linkedin],
-    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: CONTACT.email, telephone: CONTACT.phone.tel, availableLanguage: ["fa", "en"] },
-  };
+  /* the contact page points at the studio (its phone, email and socials live
+     on the Organization in the root layout) */
+  const jsonLd = graph(
+    {
+      "@type": "ContactPage",
+      "@id": abs("/contact#webpage"),
+      url: abs("/contact"),
+      name: TITLE,
+      description: DESCRIPTION,
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": ORG_ID },
+    },
+    breadcrumbLd([
+      ["خانه", "/"],
+      ["تماس با ما", "/contact"],
+    ]),
+  );
   return (
     <LanguageProvider lightOnlyFa={false} fallback="fa">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <main>
         <ContactPage />
       </main>

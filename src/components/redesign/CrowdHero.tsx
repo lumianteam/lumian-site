@@ -21,6 +21,8 @@ const SPRITE = { cols: 5, rows: 4, count: 19 };
 
 const COPY = {
   fa: {
+    /* small first line of the h1 — what we do, in the words people search for */
+    kw: "طراحی سایت و برنامه‌نویسی اختصاصی",
     l1: ["نیازت", "را", "بگو،"],
     pre: [] as string[],
     em: ["فراتر", "از", "انتظار"],
@@ -32,6 +34,7 @@ const COPY = {
     done: "تحویل شد ✓",
   },
   en: {
+    kw: "Web design & development studio",
     l1: ["Tell", "us", "what", "you", "need,"],
     pre: ["we", "build"],
     em: ["beyond", "expectations."],
@@ -557,7 +560,7 @@ export default function CrowdHero() {
     } else {
       anims.push(
         animate(root.querySelectorAll("h1 .w"), { opacity: [0, 1], y: [24, 0], filter: ["blur(10px)", "blur(0px)"] }, { duration: 0.9, ease: [0.2, 0.7, 0.2, 1], delay: stagger(0.06) }),
-        animate(root.querySelectorAll(".kick,.lead,.ctas"), { opacity: [0, 1], y: [14, 0] }, { duration: 0.8, ease: [0.2, 0.7, 0.2, 1], delay: stagger(0.1, { startDelay: 0.25 }) }),
+        animate(root.querySelectorAll(".kick,h1 .kw,.lead,.ctas"), { opacity: [0, 1], y: [14, 0] }, { duration: 0.8, ease: [0.2, 0.7, 0.2, 1], delay: stagger(0.1, { startDelay: 0.25 }) }),
         animate(btile, { scale: [0, 1], rotate: [rtl ? 30 : -30, 0] }, { type: "spring", stiffness: 300, damping: 16, delay: 0.6 }),
         animate(crowd, { opacity: [0, 1] }, { duration: 0.9 }),
       );
@@ -603,10 +606,12 @@ export default function CrowdHero() {
           <b>sudo</b> = superuser do
         </Kicker>
         <h1>
+          {/* the spaces keep words apart in the page text crawlers read */}
+          <span className="kw">{c.kw}</span>{" "}
           <span className="ph p1">
             <Words w={c.l1} />
           </span>
-          <br />
+          <br />{" "}
           {c.pre.length > 0 && (
             <>
               <Words w={c.pre} />{" "}

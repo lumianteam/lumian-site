@@ -5,6 +5,7 @@ import CrowdHero from "./CrowdHero";
 import WhyUs from "./WhyUs";
 import ProjectsShowcase from "./projects/ProjectsShowcase";
 import TeamLanyard from "./TeamLanyard";
+import Faq from "./Faq";
 import CtaBand from "./CtaBand";
 import SiteFooter from "./SiteFooter";
 
@@ -18,6 +19,7 @@ export default function RedesignHome() {
         <WhyUs />
         <ProjectsShowcase />
         <TeamLanyard />
+        <Faq />
         <CtaBand />
       </main>
       <SiteFooter />

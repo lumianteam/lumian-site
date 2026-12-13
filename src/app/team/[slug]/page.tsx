@@ -4,7 +4,8 @@ import { LanguageProvider } from "@/i18n/LanguageProvider";
 import PortfolioPage from "@/components/redesign/portfolio/PortfolioPage";
 import { portfolioSlugs } from "@/data/portfolios";
 import { loadPortfolio } from "@/data/remote";
-import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { ORG_ID, SITE_NAME_FA, WEBSITE_ID, abs, breadcrumbLd, graph } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,9 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = await loadPortfolio(slug);
   if (!p) return {};
-  const title = `${p.member.name.fa} (${p.member.name.en}) — ${SITE_NAME}`;
+  const title = `${p.member.name.fa} (${p.member.name.en}) — ${p.member.role.fa}`;
   return {
-    metadataBase: new URL(SITE_URL),
     title,
     description: p.headline.fa,
     alternates: { canonical: `/team/${slug}` },
@@ -45,21 +45,37 @@ export default async function PortfolioRoute({ params }: Props) {
   if (!data) notFound();
 
   /* structured data: a person who works for the studio */
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: data.member.name.en,
-    alternateName: data.member.name.fa,
-    jobTitle: data.member.role.en,
-    description: data.about.en,
-    url: `${SITE_URL}/team/${slug}`,
-    ...(data.photo ? { image: new URL(data.photo, SITE_URL).href } : {}),
-    worksFor: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-  };
+  const sameAs = Object.values(data.links ?? {}).filter((v): v is string => typeof v === "string" && /^https?:\/\//.test(v));
+  const jsonLd = graph(
+    {
+      "@type": "ProfilePage",
+      "@id": abs(`/team/${slug}#webpage`),
+      url: abs(`/team/${slug}`),
+      name: `${data.member.name.fa} — ${SITE_NAME_FA}`,
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": WEBSITE_ID },
+      mainEntity: {
+        "@type": "Person",
+        name: data.member.name.fa,
+        alternateName: data.member.name.en,
+        jobTitle: data.member.role.fa,
+        description: data.about.fa,
+        url: abs(`/team/${slug}`),
+        ...(data.photo ? { image: abs(data.photo) } : {}),
+        ...(sameAs.length ? { sameAs } : {}),
+        worksFor: { "@id": ORG_ID },
+      },
+    },
+    breadcrumbLd([
+      ["خانه", "/"],
+      ["تیم", "/team"],
+      [data.member.name.fa, `/team/${slug}`],
+    ]),
+  );
 
   return (
     <LanguageProvider lightOnlyFa={false} fallback="fa">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <main>
         <PortfolioPage data={data} />
       </main>
