@@ -5,11 +5,12 @@
    two link columns (services, studio), a contact column (phone, Telegram,
    email on the site's pixel icon tiles) with a "start a project" button,
    then a bottom row with a status note, copyright and a pixel "back to top"
-   button. A faint «sudo studio» wordmark sits behind the bottom edge. */
+   button. A halftone «Sudo Studio» wordmark (HalftoneWord) is cropped by the bottom edge. */
 import Link from "next/link";
 import { useLang } from "@/i18n/LanguageProvider";
 import { CONTACT } from "@/data/contact";
 import BoxMark from "./BoxMark";
+import HalftoneWord from "./HalftoneWord";
 import Button from "./ui/Button";
 import PixelIcon from "./ui/PixelIcon";
 import "./site-footer.css";
@@ -117,9 +118,7 @@ export default function SiteFooter() {
         </div>
       </div>
 
-      <p className="ft-word" aria-hidden="true" dir="ltr">
-        sudo studio
-      </p>
+      <HalftoneWord word="Sudo Studio" />
     </footer>
   );
 }
