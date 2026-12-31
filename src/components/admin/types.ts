@@ -110,8 +110,24 @@ export const emptyProject = (): ProjectData => ({
   theme: { accent: "#139ba9", second: "#e3f6f6", tint: "#e3f6f6", deep: "#15191e", onAccent: "#ffffff" },
 });
 
-/** "۲ روز پیش"-style date for lists */
-export function when(iso: string): string {
-  const d = new Date(iso.endsWith("Z") || iso.includes("+") ? iso : iso + "Z");
-  return d.toLocaleString("fa-IR", { dateStyle: "medium", timeStyle: "short" });
+/** the panel's sections */
+export type Tab = "home" | "leads" | "projects" | "users" | "portfolio" | "account";
+
+export const faNum = (n: number) => n.toLocaleString("fa-IR");
+
+/** the API sends UTC times, sometimes without the "Z" */
+export const toDate = (iso: string) => new Date(iso.endsWith("Z") || iso.includes("+") ? iso : iso + "Z");
+
+/** full date and time */
+export const when = (iso: string) => toDate(iso).toLocaleString("fa-IR", { dateStyle: "medium", timeStyle: "short" });
+
+/** "۲ روز پیش"-style date for lists, counted from `now` (ms) */
+export function ago(iso: string, now: number): string {
+  const min = Math.round((toDate(iso).getTime() - now) / 60000);
+  const rel = new Intl.RelativeTimeFormat("fa", { numeric: "auto" });
+  if (min > -1) return "همین حالا";
+  if (min > -60) return rel.format(min, "minute");
+  if (min > -60 * 24) return rel.format(Math.round(min / 60), "hour");
+  if (min > -60 * 24 * 30) return rel.format(Math.round(min / 60 / 24), "day");
+  return toDate(iso).toLocaleDateString("fa-IR", { dateStyle: "medium" });
 }

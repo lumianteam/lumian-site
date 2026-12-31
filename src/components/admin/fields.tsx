@@ -2,10 +2,74 @@
 
 import { useRef, useState } from "react";
 import { api } from "@/lib/api";
+import Icon from "./Icon";
 import ImageCropper from "./ImageCropper";
 import { emptyL, type L } from "./types";
 
 /* Small form pieces shared by every panel. */
+
+/** the top of a section: title, a line about it, and its buttons */
+export function PanelHead({ title, children, back, tools }: { title: string; children?: React.ReactNode; back?: { label: string; go: () => void }; tools?: React.ReactNode }) {
+  return (
+    <header className="adm-head">
+      <div>
+        {back && (
+          <button type="button" className="adm-back" onClick={back.go}>
+            <Icon name="back" />
+            {back.label}
+          </button>
+        )}
+        <h1>{title}</h1>
+        {children && <p>{children}</p>}
+      </div>
+      {tools && <div className="adm-head__tools">{tools}</div>}
+    </header>
+  );
+}
+
+/** grey bars in the shape of the list that is on its way */
+export function Loading({ rows = 4 }: { rows?: number }) {
+  return (
+    <div className="adm-skel" role="status" aria-label="در حال بارگذاری">
+      {Array.from({ length: rows }, (_, i) => (
+        <i key={i} />
+      ))}
+    </div>
+  );
+}
+
+/** a request failed: what happened, and a way to try again */
+export function Problem({ text, retry }: { text: string; retry?: () => void }) {
+  return (
+    <div className="adm-note is-err" role="alert">
+      {text}
+      {retry && (
+        <button type="button" className="adm-mini" onClick={retry}>
+          تلاش دوباره
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** nothing to show here yet */
+export function Empty({ title, children }: { title: string; children?: React.ReactNode }) {
+  return (
+    <div className="adm-none">
+      <b>{title}</b>
+      {children && <p>{children}</p>}
+    </div>
+  );
+}
+
+export function SearchBox({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) {
+  return (
+    <label className="adm-search">
+      <Icon name="search" />
+      <input type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={label} aria-label={label} />
+    </label>
+  );
+}
 
 export function Field({ label, hint, children, wide }: { label: string; hint?: string; children: React.ReactNode; wide?: boolean }) {
   return (
@@ -101,7 +165,8 @@ export function ListEditor<T>({
       <div className="adm-list__head">
         <span className="adm-field__label">{label}</span>
         <button type="button" className="adm-mini" onClick={() => onChange([...items, make()])}>
-          + {addLabel}
+          <Icon name="plus" />
+          {addLabel}
         </button>
       </div>
       {items.length === 0 && <p className="adm-empty">هنوز چیزی اضافه نشده.</p>}
@@ -110,13 +175,13 @@ export function ListEditor<T>({
           <div className="adm-list__body">{render(item, (v) => set(i, v), i)}</div>
           <div className="adm-list__tools">
             <button type="button" className="adm-icon" aria-label="بالا" onClick={() => move(i, -1)} disabled={i === 0}>
-              ↑
+              <Icon name="up" />
             </button>
             <button type="button" className="adm-icon" aria-label="پایین" onClick={() => move(i, 1)} disabled={i === items.length - 1}>
-              ↓
+              <Icon name="down" />
             </button>
             <button type="button" className="adm-icon is-danger" aria-label="حذف" onClick={() => onChange(items.filter((_, j) => j !== i))}>
-              ×
+              <Icon name="trash" />
             </button>
           </div>
         </div>
@@ -128,19 +193,21 @@ export function ListEditor<T>({
 /** comma-separated words ↔ string[] */
 export function Tags({ value, onChange, placeholder }: { value: string[]; onChange: (v: string[]) => void; placeholder?: string }) {
   const [draft, setDraft] = useState(value.join("، "));
+  const parse = (s: string) =>
+    s
+      .split(/[,،]/)
+      .map((w) => w.trim())
+      .filter(Boolean);
+  /* the row was moved or replaced: show what it holds now, not the old text */
+  const shown = parse(draft).join("|") === value.join("|") ? draft : value.join("، ");
   return (
     <input
       className="adm-input"
-      value={draft}
+      value={shown}
       placeholder={placeholder}
       onChange={(e) => {
         setDraft(e.target.value);
-        onChange(
-          e.target.value
-            .split(/[,،]/)
-            .map((s) => s.trim())
-            .filter(Boolean),
-        );
+        onChange(parse(e.target.value));
       }}
     />
   );
@@ -174,7 +241,7 @@ export function ImageUpload({ value, onChange, token, label, onSize, aspect }: {
       }
       onChange(url);
     } catch (e) {
-      setErr(e instanceof Error ? e.message : "آپلود نشد");
+      setErr(errText(e));
     } finally {
       setBusy(false);
       if (input.current) input.current.value = "";
@@ -189,7 +256,7 @@ export function ImageUpload({ value, onChange, token, label, onSize, aspect }: {
             // eslint-disable-next-line @next/next/no-img-element -- any host, preview only
             <img src={value} alt="" />
           ) : (
-            <span aria-hidden="true">＋</span>
+            <Icon name="image" />
           )}
         </div>
         <div className="adm-upload__tools">
@@ -204,7 +271,7 @@ export function ImageUpload({ value, onChange, token, label, onSize, aspect }: {
           <input ref={input} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={(e) => choose(e.target.files?.[0])} />
         </div>
       </div>
-      <span className="adm-field__hint">{err || (aspect ? "PNG، JPG یا WebP — بعد از انتخاب، برشش می‌دهید" : "PNG، JPG یا WebP — حداکثر ۵ مگابایت")}</span>
+      <span className={`adm-field__hint${err ? " is-err" : ""}`} role={err ? "alert" : undefined}>{err || (aspect ? "PNG، JPG یا WebP — بعد از انتخاب، برشش می‌دهید" : "PNG، JPG یا WebP — حداکثر ۵ مگابایت")}</span>
       {cropping && aspect && (
         <ImageCropper
           file={cropping}
@@ -220,8 +287,8 @@ export function ImageUpload({ value, onChange, token, label, onSize, aspect }: {
   );
 }
 
-/** a save bar with a status line */
-export function SaveBar({ saving, msg, error, label = "ذخیره", children }: { saving: boolean; msg?: string; error?: string; label?: string; children?: React.ReactNode }) {
+/** the save button of a form, with its error and an "unsaved" note */
+export function SaveBar({ saving, dirty, error, label = "ذخیره", children }: { saving: boolean; dirty?: boolean; error?: string; label?: string; children?: React.ReactNode }) {
   return (
     <div className="adm-savebar">
       <button type="submit" className="rd-btn rd-btn--primary rd-btn--md" disabled={saving}>
@@ -232,16 +299,35 @@ export function SaveBar({ saving, msg, error, label = "ذخیره", children }: 
         <span className="adm-status is-err" role="alert">
           {error}
         </span>
-      ) : msg ? (
-        <span className="adm-status is-ok" role="status">
-          ✓ {msg}
-        </span>
+      ) : dirty ? (
+        <span className="adm-status is-wait">تغییرات ذخیره نشده</span>
       ) : null}
     </div>
   );
 }
 
-export const errText = (e: unknown) => (e instanceof Error ? e.message : "خطایی پیش آمد");
+/* the API answers in English; these are the answers people actually meet */
+const ANSWERS: [string, string][] = [
+  ["wrong username or password", "نام کاربری یا رمز عبور درست نیست."],
+  ["account is disabled", "این حساب غیرفعال است. از مدیر سامانه بخواهید فعالش کند."],
+  ["session expired", "نشست شما تمام شده است. صفحه را تازه کنید و دوباره وارد شوید."],
+  ["account not available", "این حساب دیگر در دسترس نیست."],
+  ["current password is wrong", "رمز فعلی درست نیست."],
+  ["portfolio address is taken", "این آدرس پورتفولیو را کس دیگری دارد. آدرس دیگری انتخاب کنید."],
+  ["project with that address exists", "پروژه‌ی دیگری با این آدرس هست. آدرس دیگری انتخاب کنید."],
+  ["username is taken", "این نام کاربری قبلاً ثبت شده است."],
+  ["use lowercase letters", "آدرس فقط می‌تواند حروف کوچک انگلیسی، عدد و خط تیره داشته باشد؛ مثلاً sara-ahmadi."],
+  ["only PNG", "فقط تصویر PNG، JPG یا WebP پذیرفته می‌شود."],
+  ["larger than 5 MB", "حجم تصویر بیشتر از ۵ مگابایت است."],
+  ["valid image", "این فایل تصویر سالمی نیست."],
+  ["at least 8 characters", "رمز باید دست‌کم ۸ نویسه داشته باشد."],
+  ["Failed to fetch", "ارتباط با سرور برقرار نشد. اینترنت را بررسی کنید و دوباره بزنید."],
+];
+
+export function errText(e: unknown) {
+  const raw = e instanceof Error ? e.message : "";
+  return ANSWERS.find(([en]) => raw.includes(en))?.[1] ?? (raw || "خطایی پیش آمد. دوباره امتحان کنید.");
+}
 
 /** a password box with an eye button that shows / hides what's typed */
 export function Password({ value, onChange, autoComplete, minLength, required = true }: { value: string; onChange: (v: string) => void; autoComplete: string; minLength?: number; required?: boolean }) {

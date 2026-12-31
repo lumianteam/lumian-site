@@ -3,33 +3,48 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import BoxMark from "@/components/redesign/BoxMark";
+import { useTheme } from "@/components/theme/ThemeToggle";
 import { ApiError, api } from "@/lib/api";
-import { Field, Password, SaveBar, Text, errText } from "./fields";
+import Account from "./Account";
+import Feedback, { useFeedback } from "./feedback";
+import Icon, { type IconName } from "./Icon";
 import LeadsPanel from "./LeadsPanel";
+import Login from "./Login";
+import Overview from "./Overview";
 import PortfolioEditor from "./PortfolioEditor";
 import ProjectsPanel from "./ProjectsPanel";
 import UsersPanel from "./UsersPanel";
-import { LEAD_STATUSES, STATUS_LABEL, type Stats, type User } from "./types";
+import { faNum, type LeadStatus, type Tab, type User } from "./types";
+import { useLeads } from "./useLeads";
 import "@/components/redesign/redesign.css";
 import "./admin.css";
 
 const KEY = "sudo-admin-token";
 
-type Tab = "home" | "leads" | "users" | "projects" | "portfolio" | "account";
+const TABS: Record<Tab, { label: string; short: string; icon: IconName }> = {
+  home: { label: "داشبورد", short: "داشبورد", icon: "home" },
+  leads: { label: "درخواست‌ها", short: "درخواست‌ها", icon: "inbox" },
+  projects: { label: "پروژه‌ها", short: "پروژه‌ها", icon: "folder" },
+  users: { label: "کاربران", short: "کاربران", icon: "users" },
+  portfolio: { label: "پورتفولیوی من", short: "پورتفولیو", icon: "card" },
+  account: { label: "حساب من", short: "حساب", icon: "lock" },
+};
+const ADMIN_TABS: Tab[] = ["home", "leads", "projects", "users", "account"];
+const MEMBER_TABS: Tab[] = ["portfolio", "account"];
+const tabsFor = (u: User) => (u.role === "admin" ? ADMIN_TABS : MEMBER_TABS);
+
+/* the open section is kept in the address (/login#leads), so a refresh or a
+   saved link comes back to it */
+const startTab = (u: User): Tab => {
+  const wanted = location.hash.slice(1) as Tab;
+  return tabsFor(u).includes(wanted) ? wanted : tabsFor(u)[0];
+};
 
 /* The studio's back office: members edit their portfolio, the admin also
    follows up customer requests, manages accounts and adds projects. */
 export default function AdminApp() {
-  const [token, setToken] = useState<string | null>(null);
-  const [me, setMe] = useState<User | null>(null);
+  const [session, setSession] = useState<{ token: string; me: User } | null>(null);
   const [booting, setBooting] = useState(true);
-  const [tab, setTab] = useState<Tab>("home");
-
-  const signOut = useCallback(() => {
-    localStorage.removeItem(KEY);
-    setToken(null);
-    setMe(null);
-  }, []);
 
   // pick up a session saved in this browser
   useEffect(() => {
@@ -40,246 +55,128 @@ export default function AdminApp() {
       return;
     }
     api<User>("/api/auth/me", { token: saved })
-      .then((u) => {
-        setToken(saved);
-        setMe(u);
-        setTab(u.role === "admin" ? "home" : "portfolio");
-      })
+      .then((me) => setSession({ token: saved, me }))
       .catch((e) => {
         if (e instanceof ApiError && (e.status === 401 || e.status === 403)) localStorage.removeItem(KEY);
       })
       .finally(() => setBooting(false));
   }, []);
 
-  if (booting) {
-    return (
-      <div className="rd adm adm-center" dir="rtl">
-        <p className="adm-empty">در حال بارگذاری…</p>
-      </div>
-    );
-  }
-
-  if (!token || !me) {
-    return (
-      <Login
-        onIn={(t, u) => {
-          localStorage.setItem(KEY, t);
-          setToken(t);
-          setMe(u);
-          setTab(u.role === "admin" ? "home" : "portfolio");
-        }}
-      />
-    );
-  }
-
-  const isAdmin = me.role === "admin";
-  const tabs: [Tab, string][] = isAdmin
-    ? [
-        ["home", "داشبورد"],
-        ["leads", "درخواست‌ها"],
-        ["projects", "پروژه‌ها"],
-        ["users", "کاربران"],
-        ["account", "حساب من"],
-      ]
-    : [
-        ["portfolio", "پورتفولیوی من"],
-        ["account", "حساب من"],
-      ];
-
   return (
     <div className="rd adm" dir="rtl" lang="fa">
+      <Feedback>
+        {booting ? (
+          <div className="adm-boot" role="status" aria-label="در حال بارگذاری">
+            <BoxMark tone="auto" />
+          </div>
+        ) : session ? (
+          <Shell
+            token={session.token}
+            me={session.me}
+            onOut={() => {
+              localStorage.removeItem(KEY);
+              setSession(null);
+            }}
+          />
+        ) : (
+          <Login
+            onIn={(token, me) => {
+              localStorage.setItem(KEY, token);
+              setSession({ token, me });
+            }}
+          />
+        )}
+      </Feedback>
+    </div>
+  );
+}
+
+export type Go = (tab: Tab, focus?: { lead?: number; status?: LeadStatus; create?: boolean }) => void;
+
+function Shell({ token, me, onOut }: { token: string; me: User; onOut: () => void }) {
+  const isAdmin = me.role === "admin";
+  const tabs = tabsFor(me);
+  const { leave } = useFeedback();
+  const { theme, toggle } = useTheme();
+  const leads = useLeads(token, isAdmin);
+  const fresh = leads.list?.filter((l) => l.status === "new").length ?? 0;
+  /* `n` changes on every move, so a section always opens clean */
+  const [view, setView] = useState<{ tab: Tab; focus?: Parameters<Go>[1]; n: number }>(() => ({ tab: startTab(me), n: 0 }));
+  const { tab, focus } = view;
+
+  const go: Go = useCallback(
+    async (next, f) => {
+      if (!(await leave())) return;
+      setView((v) => ({ tab: next, focus: f, n: v.n + 1 }));
+      history.replaceState(null, "", `#${next}`);
+      scrollTo({ top: 0, behavior: "instant" });
+    },
+    [leave],
+  );
+
+  const signOut = async () => {
+    if (await leave()) onOut();
+  };
+
+  const name = me.name?.fa || me.username;
+  const dark = theme === "dark";
+  const themeLabel = dark ? "حالت روشن" : "حالت تاریک";
+
+  return (
+    <div className="adm-shell">
       <aside className="adm-side">
         <Link className="adm-brand" href="/" aria-label="sudo studio — صفحه‌ی اصلی">
-          <BoxMark tone="auto" />
-          <span>
-            sudo <b>studio</b>
-          </span>
+          <BoxMark tone="light" />
+          <span>sudo studio</span>
         </Link>
-        <nav className="adm-nav" aria-label="بخش‌ها">
-          {tabs.map(([k, label]) => (
-            <button key={k} type="button" className={tab === k ? "is-on" : ""} aria-current={tab === k ? "page" : undefined} onClick={() => setTab(k)}>
-              {label}
+
+        <nav className="adm-nav" aria-label="بخش‌های پنل">
+          {tabs.map((k) => (
+            <button key={k} type="button" aria-current={tab === k ? "page" : undefined} onClick={() => go(k)}>
+              <Icon name={TABS[k].icon} />
+              <span className="adm-nav__long">{TABS[k].label}</span>
+              <span className="adm-nav__short">{TABS[k].short}</span>
+              {k === "leads" && fresh > 0 && (
+                <b className="adm-nav__count" aria-label={`${faNum(fresh)} درخواست جدید`}>
+                  {faNum(fresh)}
+                </b>
+              )}
             </button>
           ))}
         </nav>
-        <div className="adm-me">
-          <span className="adm-avatar" aria-hidden="true">
-            {(me.name?.fa || me.username).slice(0, 1)}
-          </span>
-          <div>
-            <b>{me.name?.fa || me.username}</b>
-            <span>{isAdmin ? "مدیر سامانه" : "عضو تیم"}</span>
-          </div>
-          <button type="button" className="adm-mini is-ghost" onClick={signOut}>
-            خروج
+
+        <div className="adm-side__foot">
+          <a className="adm-side__link" href="/" target="_blank" rel="noreferrer">
+            <Icon name="globe" />
+            <span>دیدن سایت</span>
+          </a>
+          <button type="button" className="adm-side__link" onClick={toggle} aria-label={themeLabel}>
+            <Icon name={dark ? "sun" : "moon"} />
+            <span>{themeLabel}</span>
           </button>
+          <div className="adm-me">
+            <span className="adm-avatar" aria-hidden="true">
+              {name.slice(0, 1)}
+            </span>
+            <div>
+              <b>{name}</b>
+              <span>{isAdmin ? "مدیر سامانه" : "عضو تیم"}</span>
+            </div>
+            <button type="button" className="adm-side__out" onClick={signOut} aria-label="خروج از حساب" title="خروج از حساب">
+              <Icon name="out" />
+            </button>
+          </div>
         </div>
       </aside>
 
-      <main className="adm-main">
-        {tab === "home" && isAdmin && <Overview token={token} go={setTab} />}
-        {tab === "leads" && isAdmin && <LeadsPanel token={token} />}
-        {tab === "projects" && isAdmin && <ProjectsPanel token={token} />}
-        {tab === "users" && isAdmin && <UsersPanel token={token} me={me} />}
+      <main className="adm-main" key={view.n}>
+        {tab === "home" && isAdmin && <Overview token={token} name={name} leads={leads} go={go} />}
+        {tab === "leads" && isAdmin && <LeadsPanel leads={leads} focus={focus} />}
+        {tab === "projects" && isAdmin && <ProjectsPanel token={token} create={focus?.create} />}
+        {tab === "users" && isAdmin && <UsersPanel token={token} me={me} create={focus?.create} />}
         {tab === "portfolio" && <PortfolioEditor token={token} path="/api/me/portfolio" title="پورتفولیوی من" />}
         {tab === "account" && <Account token={token} me={me} />}
       </main>
     </div>
-  );
-}
-
-function Login({ onIn }: { onIn: (token: string, user: User) => void }) {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setBusy(true);
-    setError("");
-    try {
-      const r = await api<{ token: string; user: User }>("/api/auth/login", { method: "POST", json: { username: username.trim(), password } });
-      onIn(r.token, r.user);
-    } catch (err) {
-      setError(err instanceof ApiError && err.status === 401 ? "نام کاربری یا رمز عبور درست نیست." : errText(err));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <div className="rd adm adm-center" dir="rtl" lang="fa">
-      <form className="adm-login" onSubmit={submit}>
-        <div className="adm-login__bar" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <span dir="ltr">~/sudo/login</span>
-        </div>
-        <div className="adm-login__body">
-          <Link className="adm-brand" href="/">
-            <BoxMark tone="auto" />
-            <span>
-              sudo <b>studio</b>
-            </span>
-          </Link>
-          <h1>ورود به پنل</h1>
-          <p>اعضای تیم و مدیر سامانه با نام کاربری و رمز خودشان وارد می‌شوند.</p>
-          <Field label="نام کاربری">
-            <Text value={username} onChange={setUsername} dir="ltr" required autoComplete="username" />
-          </Field>
-          <Field label="رمز عبور">
-            <Password value={password} onChange={setPassword} autoComplete="current-password" />
-          </Field>
-          {error && (
-            <p className="adm-status is-err" role="alert">
-              {error}
-            </p>
-          )}
-          <button type="submit" className="rd-btn rd-btn--primary rd-btn--md adm-login__go" disabled={busy}>
-            {busy ? "در حال ورود…" : "ورود"}
-          </button>
-        </div>
-      </form>
-    </div>
-  );
-}
-
-function Overview({ token, go }: { token: string; go: (t: Tab) => void }) {
-  const [s, setS] = useState<Stats | null>(null);
-  useEffect(() => {
-    let on = true;
-    api<Stats>("/api/admin/stats", { token })
-      .then((r) => on && setS(r))
-      .catch(() => {});
-    return () => {
-      on = false;
-    };
-  }, [token]);
-  const fa = (n: number | undefined) => (n ?? 0).toLocaleString("fa-IR");
-  return (
-    <section className="adm-panel">
-      <header className="adm-panel__head">
-        <div>
-          <h2>داشبورد</h2>
-          <p>نگاهی سریع به درخواست‌ها، تیم و پروژه‌ها.</p>
-        </div>
-      </header>
-      <div className="adm-stats">
-        <button type="button" className="adm-stat is-hot" onClick={() => go("leads")}>
-          <span>درخواست‌های جدید</span>
-          <b>{fa(s?.leads_by_status.new)}</b>
-          <small>از {fa(s?.leads)} درخواست</small>
-        </button>
-        <button type="button" className="adm-stat" onClick={() => go("users")}>
-          <span>کاربران</span>
-          <b>{fa(s?.users)}</b>
-          <small>{fa(s?.portfolios)} پورتفولیو</small>
-        </button>
-        <button type="button" className="adm-stat" onClick={() => go("projects")}>
-          <span>پروژه‌های تعریف‌شده</span>
-          <b>{fa(s?.projects)}</b>
-          <small>از پنل</small>
-        </button>
-      </div>
-      <div className="adm-card">
-        <h3 className="adm-card__title">مسیر پیگیری</h3>
-        <div className="adm-funnel">
-          {LEAD_STATUSES.map((st) => (
-            <div key={st} className={`adm-funnel__step is-${st}`}>
-              <b>{fa(s?.leads_by_status[st])}</b>
-              <span>{STATUS_LABEL[st]}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Account({ token, me }: { token: string; me: User }) {
-  const [current, setCurrent] = useState("");
-  const [next, setNext] = useState("");
-  const [saving, setSaving] = useState(false);
-  const [msg, setMsg] = useState("");
-  const [error, setError] = useState("");
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSaving(true);
-    setError("");
-    setMsg("");
-    try {
-      await api("/api/auth/password", { method: "POST", token, json: { current, new: next } });
-      setCurrent("");
-      setNext("");
-      setMsg("رمز عوض شد");
-    } catch (err) {
-      setError(err instanceof ApiError && err.status === 400 ? "رمز فعلی درست نیست." : errText(err));
-    } finally {
-      setSaving(false);
-    }
-  };
-  return (
-    <section className="adm-panel">
-      <header className="adm-panel__head">
-        <div>
-          <h2>حساب من</h2>
-          <p dir="auto">
-            وارد شده با <b dir="ltr">@{me.username}</b>
-          </p>
-        </div>
-      </header>
-      <form className="adm-card adm-grid" onSubmit={submit}>
-        <h3 className="adm-card__title is-wide">تغییر رمز عبور</h3>
-        <Field label="رمز فعلی">
-          <Password value={current} onChange={setCurrent} autoComplete="current-password" />
-        </Field>
-        <Field label="رمز تازه" hint="حداقل ۸ نویسه">
-          <Password value={next} onChange={setNext} minLength={8} autoComplete="new-password" />
-        </Field>
-        <SaveBar saving={saving} msg={msg} error={error} label="تغییر رمز" />
-      </form>
-    </section>
   );
 }

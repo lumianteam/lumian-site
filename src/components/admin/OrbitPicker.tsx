@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { portfolioProjects } from "@/data/portfolio";
-import { errText } from "./fields";
+import { useFeedback } from "./feedback";
+import { Loading, errText } from "./fields";
 import type { Project } from "./types";
 
 const MAX = 6;
@@ -18,7 +19,7 @@ export default function OrbitPicker({ token, projects }: { token: string; projec
   const [picked, setPicked] = useState<string[] | null>(null);
   const [custom, setCustom] = useState(false); // false: the site's built-in orbit
   const [saving, setSaving] = useState(false);
-  const [msg, setMsg] = useState("");
+  const { toast } = useFeedback();
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -42,7 +43,6 @@ export default function OrbitPicker({ token, projects }: { token: string; projec
 
   const toggle = (slug: string) => {
     if (!picked) return;
-    setMsg("");
     setError("");
     if (picked.includes(slug)) setPicked(picked.filter((s) => s !== slug));
     else if (picked.length < MAX) setPicked([...picked, slug]);
@@ -57,7 +57,7 @@ export default function OrbitPicker({ token, projects }: { token: string; projec
       const r = await api<{ slugs: string[] }>("/api/admin/settings/works-orbit", { method: "PUT", token, json: { slugs: picked } });
       setPicked(r.slugs);
       setCustom(true);
-      setMsg("ذخیره شد — تا نیم دقیقه‌ی دیگر روی سایت می‌آید");
+      toast("ذخیره شد؛ تا نیم دقیقه‌ی دیگر روی سایت می‌آید");
     } catch (e) {
       setError(errText(e));
     } finally {
@@ -72,7 +72,7 @@ export default function OrbitPicker({ token, projects }: { token: string; projec
       await api("/api/admin/settings/works-orbit", { method: "DELETE", token });
       setCustom(false);
       setPicked(["buddy", "tennisor", "tog-academy", "vakilvakil", "discant", "pet-online"]);
-      setMsg("به حالت پیش‌فرض سایت برگشت");
+      toast("به حالت پیش‌فرض سایت برگشت");
     } catch (e) {
       setError(errText(e));
     } finally {
@@ -84,7 +84,7 @@ export default function OrbitPicker({ token, projects }: { token: string; projec
     <div className="adm-card adm-orbit">
       <div className="adm-orbit__head">
         <div>
-          <h3 className="adm-card__title">مدار بالای صفحه‌ی نمونه‌کارها</h3>
+          <h2 className="adm-card__title">پروژه‌های بالای صفحه‌ی نمونه‌کارها</h2>
           <p className="adm-field__hint">
             پروژه‌هایی که دور تیتر می‌چرخند — حداکثر {fa(MAX)} تا، به همان ترتیبی که انتخاب می‌کنید.
             {!custom && " الان حالت پیش‌فرض سایت نمایش داده می‌شود."}
@@ -95,7 +95,7 @@ export default function OrbitPicker({ token, projects }: { token: string; projec
         </span>
       </div>
 
-      {picked === null && !error && <p className="adm-empty">در حال بارگذاری…</p>}
+      {picked === null && !error && <Loading rows={2} />}
       {picked && (
         <div className="adm-orbit__grid">
           {choices.map((c) => {
@@ -116,22 +116,18 @@ export default function OrbitPicker({ token, projects }: { token: string; projec
 
       <div className="adm-row">
         <button type="button" className="rd-btn rd-btn--primary rd-btn--sm" onClick={save} disabled={saving || !picked?.length}>
-          {saving ? "در حال ذخیره…" : "ذخیره‌ی مدار"}
+          {saving ? "در حال ذخیره…" : "ذخیره‌ی انتخاب"}
         </button>
         {custom && (
           <button type="button" className="adm-mini is-ghost" onClick={reset} disabled={saving}>
             برگشت به پیش‌فرض
           </button>
         )}
-        {error ? (
+        {error && (
           <span className="adm-status is-err" role="alert">
             {error}
           </span>
-        ) : msg ? (
-          <span className="adm-status is-ok" role="status">
-            ✓ {msg}
-          </span>
-        ) : null}
+        )}
       </div>
     </div>
   );
