@@ -48,6 +48,7 @@ export type ProjectTheme = {
 };
 
 const THEMES: Record<string, ProjectTheme> = {
+  rahdari: { accent: "#007d7a", second: "#dff1ef", tint: "#ecf6f5", deep: "#061d1c", onAccent: "#ffffff" },
   buddy: { accent: "#1f7a4d", second: "#dceb8a", tint: "#eef5ea", deep: "#0c1712", onAccent: "#ffffff" },
   tennisor: { accent: "#c5e03a", second: "#d2643c", tint: "#f1f5df", deep: "#0a0b08", onAccent: "#10140a" },
   "tog-academy": { accent: "#7a1528", second: "#d9a86c", tint: "#f7eeee", deep: "#22060d", onAccent: "#ffffff" },
@@ -63,6 +64,7 @@ const THEMES: Record<string, ProjectTheme> = {
 /* the colour at the top of each mobile screen, so the phone's status bar
    continues the app's own header */
 const STATUS_BAR: Record<string, string> = {
+  rahdari: "#ecf5f5",
   buddy: "#f2f6eb",
   tennisor: "#090909",
   "tog-academy": "#4c0217",

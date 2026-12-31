@@ -851,7 +851,93 @@ const discant: PortfolioProject = {
   gallery: [],
 };
 
+const rahdari: PortfolioProject = {
+  slug: "rahdari",
+  shot: { full: "/images/projects/rahdari/dashboard.webp", thumb: "/images/projects/rahdari/dashboard-thumb.webp" },
+  name: { en: "Rahdari", fa: "راهداری" },
+  category: {
+    en: "GovTech · Road Contract Management",
+    fa: "فناوری دولتی · مدیریت قراردادهای راهداری",
+  },
+  summary: {
+    en: "A contract-management system for road maintenance offices: contracts and routes, progress, statements and payments, bitumen and site teams in one role-based dashboard.",
+    fa: "سامانه‌ی مدیریت قراردادهای ادارات راهداری: قراردادها و مسیرها، پیشرفت پروژه، صورت‌وضعیت و پرداخت، قیر و نیروهای کارگاه در یک داشبورد مبتنی بر نقش.",
+  },
+  overview: {
+    en: "Rahdari follows every road contract from signing to handover. Managers see financial, time and physical progress on live gauges and a project Gantt chart; supervisors file daily performance reports, track route handover, work orders and extensions; and finance follows statements, payments and the bitumen balance of each contract.",
+    fa: "راهداری هر قرارداد راه را از امضا تا تحویل دنبال می‌کند. مدیران پیشرفت ریالی، زمانی و فیزیکی را روی نمودارهای زنده و گانت پروژه‌ها می‌بینند؛ ناظران گزارش عملکرد روزانه ثبت می‌کنند و تحویل مسیر، دستورکار و تمدید را پیگیری می‌کنند؛ و واحد مالی صورت‌وضعیت‌ها، پرداخت‌ها و موازنه‌ی قیر هر قرارداد را در اختیار دارد.",
+  },
+  challenge: {
+    en: "Road contracts pass through many hands — office heads, resident and chief supervisors, contract review, bitumen and finance experts — and their papers, delays and payments were spread across letters and spreadsheets.",
+    fa: "قراردادهای راه از دست افراد زیادی می‌گذرند (رییس اداره، ناظر مقیم و سرناظر، پیمان رسیدگی، کارشناس قیر و مالی) و مدارک، تأخیرها و پرداخت‌هایشان میان نامه‌ها و فایل‌های اکسل پراکنده بود.",
+  },
+  solution: {
+    en: "One RTL web app with eleven roles and fine-grained permissions, per-office scoping, map-based contract records, approval flows for every document and notifications that tell each person what's waiting for them.",
+    fa: "یک وب‌اپلیکیشن راست‌چین با یازده نقش و دسترسی‌های دقیق، تفکیک اطلاعات بر اساس اداره، پرونده‌ی قرارداد همراه با نقشه‌ی مسیر، گردش تأیید برای هر سند و اعلان‌هایی که به هر نفر می‌گوید چه کاری منتظر اوست.",
+  },
+  services: [
+    { en: "Product design", fa: "طراحی محصول" },
+    { en: "Web application", fa: "وب‌اپلیکیشن" },
+    { en: "Management dashboard", fa: "داشبورد مدیریتی" },
+    { en: "Backend & API", fa: "بک‌اند و API" },
+  ],
+  features: [
+    {
+      title: { en: "Contract records & route maps", fa: "پرونده‌ی قرارداد و نقشه‌ی مسیر" },
+      description: {
+        en: "Every contract with its contractor, office, route on the map, files, schedule and extensions.",
+        fa: "هر قرارداد با پیمانکار، اداره، مسیر روی نقشه، مدارک، برنامه‌ی زمانی و تمدیدها.",
+      },
+    },
+    {
+      title: { en: "Executive dashboard", fa: "داشبورد مدیریتی" },
+      description: {
+        en: "Financial, time and physical progress gauges, a project Gantt chart and delay alerts across all contracts.",
+        fa: "نمودار پیشرفت ریالی، زمانی و فیزیکی، گانت پروژه‌ها و هشدار تأخیر برای همه‌ی قراردادها.",
+      },
+    },
+    {
+      title: { en: "Statements & payments", fa: "صورت‌وضعیت و پرداخت" },
+      description: {
+        en: "Statements, adjustments and payments with approval steps and a running balance of what's still owed.",
+        fa: "صورت‌وضعیت، تعدیل و پرداخت‌ها با مراحل تأیید و نمایش مانده‌ی مطالبات.",
+      },
+    },
+    {
+      title: { en: "Bitumen material inventory", fa: "موازنه‌ی مصالح قیر" },
+      description: {
+        en: "Bitumen allocated, delivered and still due for each contract, tracked in tonnes.",
+        fa: "قیر تخصیص‌یافته، تحویل‌شده و باقی‌مانده‌ی هر قرارداد به تن.",
+      },
+    },
+    {
+      title: { en: "Staff attendance & daily reports", fa: "حضور و غیاب و گزارش روزانه" },
+      description: {
+        en: "Location-checked attendance for site staff and daily performance reports priced from the activity catalog.",
+        fa: "حضور و غیاب نیروهای کارگاه با کنترل موقعیت و گزارش عملکرد روزانه بر پایه‌ی کاتالوگ فعالیت‌ها.",
+      },
+    },
+    {
+      title: { en: "Role-based approvals", fa: "گردش تأیید مبتنی بر نقش" },
+      description: {
+        en: "Eleven roles, per-office access and notifications for route handover, work orders and temporary handover.",
+        fa: "یازده نقش، دسترسی به تفکیک اداره و اعلان برای تحویل مسیر، دستورکار و تحویل موقت.",
+      },
+    },
+  ],
+  cover: {
+    src: "/images/projects/rahdari/dashboard.webp",
+    width: 2000,
+    height: 1250,
+    alt: { en: "Rahdari road contract management dashboard", fa: "داشبورد سامانه‌ی مدیریت قراردادهای راهداری" },
+  },
+  gallery: [
+    { src: "/images/projects/rahdari/contracts.webp", width: 2000, height: 1250, alt: { en: "Contracts with route maps", fa: "فهرست قراردادها همراه با نقشه‌ی مسیر" } },
+  ],
+};
+
 export const portfolioProjects = [
+  rahdari,
   buddy,
   tennisor,
   togAcademy,

@@ -14,7 +14,7 @@
    Phones (and reduced motion) get a still row you swipe instead.
    Clicking flies the screenshot into the project page, the same way the
    works page opens a project (handoff.ts).
-   variant "home": the six selected projects. variant "more": at the foot
+   variant "home": the selected projects (SLUGS). variant "more": at the foot
    of a project page, every other project (`exclude` = the one being
    viewed), a little more compact, titled "More projects".
    variant "all": the foot of the works page — every project (built-in and
@@ -28,7 +28,7 @@ import { Kicker } from "../ui/SectionHeader";
 import { heroBg, openProject } from "../handoff";
 import "./projects.css";
 
-const SLUGS = ["buddy", "tennisor", "tog-academy", "vakilvakil", "discant", "pet-online"];
+const SLUGS = ["rahdari", "buddy", "tennisor", "tog-academy", "vakilvakil", "discant", "pet-online"];
 
 const COPY = {
   fa: { kick: "$ ls ~/projects", title: "نمونه پروژه‌ها", more: "پروژه‌های دیگر", everything: "همه‌ی پروژه‌ها", all: "مشاهده‌ی همه‌ی پروژه‌ها", allShort: "مشاهده‌ی همه", view: "مشاهده‌ی پروژه" },
@@ -38,6 +38,7 @@ const COPY = {
 /* who peeks over each card (a cell of the hero's sprite, 5 × 4) and what
    they say about the product on hover */
 export const PEEPS: Record<string, { cell: number; say: { fa: string; en: string } }> = {
+  rahdari: { cell: 3, say: { fa: "صورت‌وضعیت تأیید شد!", en: "Statement approved!" } },
   buddy: { cell: 9, say: { fa: "حساب پروژه‌هام بالاخره مرتب شد!", en: "My projects finally add up!" } },
   tennisor: { cell: 7, say: { fa: "زمین ساعت ۶ رو گرفتم!", en: "Got the 6 pm court!" } },
   "tog-academy": { cell: 10, say: { fa: "دوره‌ی عکاسی رو خریدم.", en: "Bought the photo course." } },
