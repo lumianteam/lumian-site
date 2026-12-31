@@ -7,6 +7,7 @@
    rendered twice so the loop has no seam) and stops under a finger.
    Icons: line icons in our teal on a deep, pixel-stepped tile. */
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { gsap } from "@/lib/gsap";
 import { useLang } from "@/i18n/LanguageProvider";
 import SectionHeader from "./ui/SectionHeader";
@@ -50,6 +51,15 @@ const ICONS = {
   bot: <path d="M6 9h12v10H6zM12 5v4M9.5 13.5h.01M14.5 13.5h.01M10 16.5h4M4 13v2M20 13v2M12 4.5h.01" />,
   pen: <path d="M5 19c4-1 6-3 8-7l3-3-3-3-3 3c-4 2-6 4-7 8zM13 6l5 5M5 19l4.5-4.5" />,
   team: <path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.5M17.5 14a5 5 0 0 1 3 5" />,
+};
+
+/* where each reason leads (brand work has no page of its own yet) */
+const HREF: Partial<Record<keyof typeof ICONS, string>> = {
+  spark: "/services/ui-ux-design",
+  code: "/services/web-design",
+  server: "/services/web-development",
+  bot: "/services/telegram-bot",
+  team: "/team",
 };
 
 export default function WhyUs() {
@@ -111,7 +121,7 @@ export default function WhyUs() {
               <span className="wu-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24">{ICONS[r.icon]}</svg>
               </span>
-              <h3>{r.title}</h3>
+              <h3>{HREF[r.icon] ? <Link href={HREF[r.icon]!} tabIndex={i >= c.reasons.length ? -1 : undefined}>{r.title}</Link> : r.title}</h3>
               <p>{r.desc}</p>
             </li>
           ))}

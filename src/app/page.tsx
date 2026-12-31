@@ -1,8 +1,8 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import RedesignHome from "@/components/redesign/RedesignHome";
 import JsonLd from "@/components/seo/JsonLd";
 import { HOME_FAQ } from "@/components/redesign/faqData";
-import { ORG_ID, SITE_DESCRIPTION, SITE_TITLE, SITE_URL, WEBSITE_ID, graph } from "@/lib/seo";
+import { ORG_ID, SITE_DESCRIPTION, SITE_TITLE, SITE_URL, WEBSITE_ID, faqLd, graph } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: { absolute: SITE_TITLE },
@@ -25,16 +25,7 @@ export default function Page() {
             isPartOf: { "@id": WEBSITE_ID },
             about: { "@id": ORG_ID },
           },
-          {
-            "@type": "FAQPage",
-            "@id": `${SITE_URL}/#faq`,
-            inLanguage: "fa-IR",
-            mainEntity: HOME_FAQ.fa.map((q) => ({
-              "@type": "Question",
-              name: q.q,
-              acceptedAnswer: { "@type": "Answer", text: q.a },
-            })),
-          },
+          faqLd("/", HOME_FAQ.fa),
         )}
       />
       <RedesignHome />

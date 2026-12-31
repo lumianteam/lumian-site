@@ -9,6 +9,7 @@
 import Link from "next/link";
 import { useLang } from "@/i18n/LanguageProvider";
 import { CONTACT } from "@/data/contact";
+import { SERVICES } from "@/data/services";
 import BoxMark from "./BoxMark";
 import HalftoneWord from "./HalftoneWord";
 import Button from "./ui/Button";
@@ -16,9 +17,13 @@ import PixelIcon from "./ui/PixelIcon";
 import "./site-footer.css";
 
 const COPY = {
-  fa: { contact: "ارتباط با ما", phone: "تلفن", telegram: "تلگرام", email: "ایمیل", start: "شروع پروژه", top: "بازگشت به بالا", year: "۱۴۰۵" },
-  en: { contact: "Get in touch", phone: "Phone", telegram: "Telegram", email: "Email", start: "Start a project", top: "Back to top", year: "2026" },
+  fa: { contact: "ارتباط با ما", phone: "تلفن", telegram: "تلگرام", email: "ایمیل", start: "شروع پروژه", top: "بازگشت به بالا", year: "۱۴۰۵", all: "همه‌ی خدمات" },
+  en: { contact: "Get in touch", phone: "Phone", telegram: "Telegram", email: "Email", start: "Start a project", top: "Back to top", year: "2026", all: "All services" },
 } as const;
+
+/* the services people look for most; the rest are one click away in /services */
+const LISTED = ["web-design", "online-store", "web-development", "custom-software", "telegram-bot", "seo", "website-cost"];
+const listed = SERVICES.filter((s) => LISTED.includes(s.slug));
 
 export default function SiteFooter() {
   const { lang, t } = useLang();
@@ -28,12 +33,7 @@ export default function SiteFooter() {
   const cols = [
     {
       title: f.services,
-      links: [
-        [f.links.web, "/#services"],
-        [f.links.data, "/#services"],
-        [f.links.scraping, "/#services"],
-        [f.links.automation, "/#services"],
-      ],
+      links: [...listed.map((s) => [s.name[lang], `/services/${s.slug}`]), [c.all, "/services"]],
     },
     {
       title: f.studio,

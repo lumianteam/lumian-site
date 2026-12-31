@@ -16,6 +16,19 @@ const PATHS = {
   clock: <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" />,
   send: <path d="M4 12l16-8-6 16-2.5-6.5zM11.5 13.5L20 4" />,
   up: <path d="M12 19V5M6 11l6-6 6 6" />,
+  /* the service pages (data/services.ts) */
+  browser: <path d="M3 5h18v14H3zM3 9.5h18M6 7.3h.01M8.5 7.3h.01" />,
+  building: <path d="M5 20V4h9v16M14 9h5v11M3 20h18M8 8h3M8 12h3M8 16h3" />,
+  cart: <path d="M3 4h2.5l2 11h10l2-8H6.3M9 19.5h.01M16 19.5h.01" />,
+  code: <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />,
+  gear: <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2" />,
+  app: <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.5 13.5v6M13.5 16.5h6" />,
+  panel: <path d="M3 4h18v16H3zM9 4v16M12.5 15v-3M15.5 15V8.5M18 15v-4" />,
+  pen: <path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19zM13.5 7l3.5 3.5" />,
+  bot: <path d="M5 9h14v10H5zM12 5v4M9 13.5h.01M15 13.5h.01M10 16.5h4M12 4.5h.01M3 13v2M21 13v2" />,
+  chart: <path d="M4 19h16M5 15l4.5-5 3.5 3L20 6M15.5 6H20v4.5" />,
+  shield: <path d="M12 3l7.5 3v5.5c0 4.5-3 7.8-7.5 9.5-4.500-1.700-7.500-5-7.500-9.500V6zM8.800 12l2.200 2.200 4.200-4.400" />,
+  tag: <path d="M4 4h8l8.500 8.500-8 8L4 12zM8 8h.01" />,
 } as const;
 
 export type PixelIconName = keyof typeof PATHS;

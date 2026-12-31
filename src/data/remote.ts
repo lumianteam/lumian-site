@@ -13,6 +13,7 @@ const blank: L = { fa: "", en: "" };
 export type ApiProject = {
   slug: string;
   sort: number;
+  updated_at: string;
   data: {
     name: L;
     category: L;
@@ -120,8 +121,7 @@ export async function loadPortfolio(slug: string): Promise<(Portfolio & { member
   };
 }
 
-/** server: every published portfolio's address */
-export async function remotePortfolioSlugs(): Promise<string[]> {
-  const list = await apiSafe<{ slug: string }[]>("/api/portfolios", 30);
-  return list?.map((p) => p.slug) ?? [];
+/** server: every published portfolio's address and last change */
+export async function remotePortfolios() {
+  return (await apiSafe<{ slug: string; updated_at: string }[]>("/api/portfolios", 30)) ?? [];
 }

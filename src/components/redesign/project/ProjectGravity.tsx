@@ -6,11 +6,13 @@
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/i18n/LanguageProvider";
 import { projectKit } from "@/data/projectMedia";
+import { servicesOf } from "@/data/services";
 import SiteNav from "../SiteNav";
 import { clearHandoff, peekHandoff } from "../handoff";
 import GravityHero from "./GravityHero";
 import Features from "./Features";
 import ProjectsShowcase from "../projects/ProjectsShowcase";
+import ServiceLinks from "../services/ServiceLinks";
 import SiteFooter from "../SiteFooter";
 import "../redesign.css";
 import "../works.css";
@@ -47,6 +49,7 @@ export default function ProjectGravity({ slug }: { slug: string }) {
       <main>
         <GravityHero kit={kit} heroSrc={hero.src} ratio={hero.ratio} lang={lang} />
         <Features kit={kit} lang={lang} />
+        <ServiceLinks title={lang === "fa" ? "خدمات مرتبط" : "Related services"} slugs={servicesOf(slug).map((s) => s.slug)} />
         {/* the rest of our work, in the same drifting row as the home page */}
         <ProjectsShowcase variant="more" exclude={slug} />
       </main>

@@ -52,7 +52,6 @@ export default function ProjectsIndex() {
   const kits = portfolioProjects.map((p) => projectKit(p.slug)).filter((k): k is ProjectKit => !!k);
   const [hover, setHover] = useState<number | null>(null);
   const [all, setAll] = useState(false);
-  const shown = all ? kits : kits.slice(0, FIRST);
   const root = useRef<HTMLElement>(null);
   const float = useRef<HTMLDivElement>(null);
   const target = useRef({ x: 0, y: 0 });
@@ -128,8 +127,10 @@ export default function ProjectsIndex() {
       </header>
 
       <ol className="pi-list">
-        {shown.map((k, i) => (
-          <li key={k.project.slug} className={i >= FIRST ? "is-new" : undefined} style={{ "--d": i - FIRST } as React.CSSProperties}>
+        {/* every link is in the page from the start (search engines follow
+            them); the button only reveals the rest */}
+        {kits.map((k, i) => (
+          <li key={k.project.slug} hidden={!all && i >= FIRST} className={i >= FIRST ? "is-new" : undefined} style={{ "--d": i - FIRST } as React.CSSProperties}>
             <a
               className={`pi-row${hover === i ? " is-on" : ""}${hover !== null && hover !== i ? " is-dim" : ""}`}
               href={`/works/${k.project.slug}`}

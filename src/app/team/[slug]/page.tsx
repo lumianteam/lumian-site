@@ -4,7 +4,7 @@ import { LanguageProvider } from "@/i18n/LanguageProvider";
 import PortfolioPage from "@/components/redesign/portfolio/PortfolioPage";
 import { portfolioSlugs } from "@/data/portfolios";
 import { loadPortfolio } from "@/data/remote";
-import { ORG_ID, SITE_NAME_FA, WEBSITE_ID, abs, breadcrumbLd, graph } from "@/lib/seo";
+import { DEFAULT_OG_IMAGE, ORG_ID, SITE_NAME_FA, WEBSITE_ID, abs, breadcrumbLd, graph, memberTitle, metaText } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -22,17 +22,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = await loadPortfolio(slug);
   if (!p) return {};
-  const title = `${p.member.name.fa} (${p.member.name.en}) — ${p.member.role.fa}`;
+  const title = memberTitle(p.member.name, p.member.role);
+  const description = metaText(`${p.member.name.fa}، ${p.member.role.fa} در ${SITE_NAME_FA}. ${p.about.fa || p.headline.fa}`);
   return {
     title,
-    description: p.headline.fa,
+    description,
     alternates: { canonical: `/team/${slug}` },
     openGraph: {
       type: "profile",
       url: `/team/${slug}`,
       title,
-      description: p.headline.fa,
-      ...(p.photo ? { images: [{ url: p.photo, width: 600, height: 800, alt: p.member.name.fa }] } : {}),
+      description,
+      images: [p.photo ? { url: p.photo, width: 600, height: 800, alt: p.member.name.fa } : DEFAULT_OG_IMAGE],
       locale: "fa_IR",
       alternateLocale: ["en_US"],
     },

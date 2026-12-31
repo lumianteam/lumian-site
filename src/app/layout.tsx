@@ -30,12 +30,14 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-// Maneli — hand-lettered Persian script for the display titles
+// Maneli — hand-lettered Persian script for the display titles. No page uses
+// it right now, so it is not preloaded (274 KB); it loads when something asks.
 const maneli = localFont({
   src: "../fonts/Maneli.ttf",
   weight: "400",
   variable: "--font-script",
   display: "swap",
+  preload: false,
 });
 
 // tall condensed caps for the big English words on the service cards
@@ -45,6 +47,7 @@ const bebas = localFont({
   weight: "400",
   variable: "--font-condensed",
   display: "swap",
+  preload: false,
 });
 
 // IRANSansX (variable) — the Persian face, applied when the site is in فارسی.
@@ -57,8 +60,12 @@ const iranSans = localFont({
 
 /* The server renders Persian (the default for new visitors), so <html> starts
    as lang="fa" dir="rtl"; a visitor who picked English gets switched back
-   before first paint. */
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);if(sessionStorage.getItem("sudo-loaded"))document.documentElement.classList.add("loader-seen");var l=localStorage.getItem("lumian-lang"),d=document.documentElement;if(l==="fa"){d.lang="fa";d.dir="rtl";d.dataset.lang="fa";d.setAttribute("data-theme","light")}else if(l==="en"){d.lang="en";d.dir="ltr"}}catch(e){}})()`;
+   before first paint.
+   Pages stay hidden until the saved language is known (redesign.css). On a
+   first visit in Persian there's nothing to wait for, so the server's HTML
+   paints right away under the opening screen: search engines and slow phones
+   get the text without waiting for the scripts. */
+const THEME_SCRIPT = `(function(){try{var d=document.documentElement,t=localStorage.getItem("theme"),l=localStorage.getItem("lumian-lang"),seen=sessionStorage.getItem("sudo-loaded");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}d.setAttribute("data-theme",t);if(seen)d.classList.add("loader-seen");if(l==="en"){d.lang="en";d.dir="ltr"}else{if(l==="fa")d.dataset.lang="fa";if(!seen)d.setAttribute("data-lang-ready","")}}catch(e){}})()`;
 
 const GOOGLE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
@@ -125,6 +132,10 @@ export default function RootLayout({
       <head>
         {/* Apply the saved (or system) theme before first paint — no flash. */}
         <InlineScript html={THEME_SCRIPT} />
+        {/* without scripts there's no saved language to wait for: show the page */}
+        <noscript>
+          <style>{"html .rd{visibility:visible!important}.sl{display:none!important}"}</style>
+        </noscript>
         {/* who we are, on every page: the studio and the site */}
         <JsonLd data={graph(organizationLd(), websiteLd())} />
       </head>

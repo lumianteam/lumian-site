@@ -4,7 +4,7 @@ import { LanguageProvider } from "@/i18n/LanguageProvider";
 import ProjectGravity from "@/components/redesign/project/ProjectGravity";
 import { getPortfolioProject, portfolioProjects } from "@/data/portfolio";
 import { projectKit } from "@/data/projectMedia";
-import { ORG_ID, SITE_NAME, SITE_NAME_FA, WEBSITE_ID, abs, breadcrumbLd, graph } from "@/lib/seo";
+import { ORG_ID, SITE_NAME, SITE_NAME_FA, WEBSITE_ID, abs, breadcrumbLd, graph, projectTitle } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import RemoteProjects from "@/components/redesign/RemoteProjects";
 import { applyRemoteProjects, fetchRemoteProjects } from "@/data/remote";
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const kit = projectKit(slug);
   if (!kit) return {};
   const { project, hero } = kit;
-  const title = `${project.name.fa} (${project.name.en}) — نمونه‌کار ${project.category.fa}`;
+  const title = projectTitle(project.name, project.category);
   return {
     title,
     description: project.summary.fa,

@@ -151,7 +151,7 @@ const lawyerPlatform: PortfolioProject = {
 
 const salamatab: PortfolioProject = {
   slug: "salamatab",
-  shot: { full: "/images/projects/salamatab/poster.png", thumb: "/images/projects/salamatab/poster-thumb.webp" },
+  shot: { full: "/images/projects/salamatab/poster.webp", thumb: "/images/projects/salamatab/poster-thumb.webp" },
   name: {
     en: "Salamatab",
     fa: "سلامطب",
@@ -227,7 +227,7 @@ const salamatab: PortfolioProject = {
     },
   ],
   cover: {
-    src: "/images/projects/salamatab/poster.png",
+    src: "/images/projects/salamatab/poster.webp",
     width: 1536,
     height: 1024,
     alt: {
@@ -330,7 +330,7 @@ const tennisor: PortfolioProject = {
 
 const pishfactor: PortfolioProject = {
   slug: "pishfactor",
-  shot: { full: "/images/projects/pishfactor.png", thumb: "/images/projects/pishfactor/poster-thumb.webp" },
+  shot: { full: "/images/projects/pishfactor/poster.webp", thumb: "/images/projects/pishfactor/poster-thumb.webp" },
   name: {
     en: "Proforma System",
     fa: "سامانه ثبت پیش‌فاکتور",
@@ -406,7 +406,7 @@ const pishfactor: PortfolioProject = {
     },
   ],
   cover: {
-    src: "/images/projects/pishfactor.png",
+    src: "/images/projects/pishfactor/poster.webp",
     width: 1448,
     height: 1086,
     alt: {
@@ -419,7 +419,7 @@ const pishfactor: PortfolioProject = {
 
 const gameAccountBot: PortfolioProject = {
   slug: "game-account-bot",
-  shot: { full: "/images/projects/game-account-bot/poster.png", thumb: "/images/projects/game-account-bot/poster-thumb.webp" },
+  shot: { full: "/images/projects/game-account-bot/poster.webp", thumb: "/images/projects/game-account-bot/poster-thumb.webp" },
   name: {
     en: "Game Store Bot",
     fa: "فروشگاه‌بازی",
@@ -495,7 +495,7 @@ const gameAccountBot: PortfolioProject = {
     },
   ],
   cover: {
-    src: "/images/projects/game-account-bot/poster.png",
+    src: "/images/projects/game-account-bot/poster.webp",
     width: 1536,
     height: 1024,
     alt: {
@@ -508,7 +508,7 @@ const gameAccountBot: PortfolioProject = {
 
 const atrak: PortfolioProject = {
   slug: "atrak",
-  shot: { full: "/images/projects/atrak/poster.png", thumb: "/images/projects/atrak/poster-thumb.webp" },
+  shot: { full: "/images/projects/atrak/poster.webp", thumb: "/images/projects/atrak/poster-thumb.webp" },
   name: {
     en: "Atrak",
     fa: "سامانه اترک",
@@ -584,7 +584,7 @@ const atrak: PortfolioProject = {
     },
   ],
   cover: {
-    src: "/images/projects/atrak/poster.png",
+    src: "/images/projects/atrak/poster.webp",
     width: 1536,
     height: 1024,
     alt: {

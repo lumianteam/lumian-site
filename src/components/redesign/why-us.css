@@ -42,6 +42,7 @@ html[data-theme="dark"] .wu {
   will-change: transform;
 }
 .wu-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -96,6 +97,13 @@ html[data-theme="dark"] .wu-icon {
   margin: 22px 0 0;
   font-size: 18px;
   font-weight: 700;
+}
+/* the whole card is the link */
+.wu-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
 }
 .wu-card p {
   margin: 10px 0 0;
