@@ -32,7 +32,10 @@ New-Item -ItemType Directory -Force "$web\.next\static" | Out-Null
 Copy-Item .next\standalone\* $web -Recurse -Force
 Copy-Item .next\standalone\.next $web -Recurse -Force
 Copy-Item .next\static\* "$web\.next\static" -Recurse -Force
-Copy-Item public "$web\public" -Recurse -Force
+# the standalone output may already hold a partial public/ (files traced at build time,
+# e.g. the logo the OG image reads): merge into it, or public would end up in public/public
+New-Item -ItemType Directory -Force "$web\public" | Out-Null
+Copy-Item public\* "$web\public" -Recurse -Force
 $sharpWin = Join-Path $web "node_modules\@img\sharp-win32-x64"
 if (Test-Path $sharpWin) { Remove-Item -Recurse -Force $sharpWin }
 Invoke-Native "tar web" { tar -czf "$Tmp\web.tgz" -C $web . }
